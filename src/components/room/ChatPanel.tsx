@@ -313,8 +313,8 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
                                                     <span className="text-[10px] text-white/40">{formatTime(msg.created_at)}</span>
                                                 </div>
                                                 <div className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed ${isOwnMessage
-                                                    ? 'liquid-btn-accent text-white rounded-br-sm shadow-[0_4px_16px_rgba(229,9,20,0.4)]'
-                                                    : 'liquid-glass-card text-white rounded-bl-sm border-white/15'
+                                                    ? 'liquid-btn-accent text-white rounded-2xl rounded-br-sm'
+                                                    : 'liquid-glass-card text-white rounded-2xl rounded-bl-sm border-white/15'
                                                     }`}>
                                                     {msg.content}
                                                 </div>
@@ -336,7 +336,7 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
                         <button
                             key={emoji}
                             onClick={() => handleQuickReaction(emoji)}
-                            className="p-1.5 liquid-glass-pill rounded-xl hover:scale-125 transition-transform text-lg cursor-pointer"
+                            className="p-1.5 liquid-glass-pill rounded-full hover:scale-125 transition-transform text-lg cursor-pointer"
                         >
                             {emoji}
                         </button>
@@ -349,7 +349,7 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
                 <div className="flex items-center gap-2">
                     <button
                         type="button"
-                        className="p-2 liquid-glass-pill rounded-xl text-white/50 hover:text-white transition-colors"
+                        className="w-9 h-9 liquid-glass-pill rounded-full flex items-center justify-center text-white/50 hover:text-white transition-colors shrink-0"
                     >
                         <Smile className="w-4 h-4" />
                     </button>
@@ -359,13 +359,13 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Send a message..."
                         disabled={isSending}
-                        className="flex-1 px-4 py-2.5 liquid-glass-pill rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 outline-none focus:border-accent transition-all disabled:opacity-50"
+                        className="flex-1 px-4 py-2.5 liquid-glass-input rounded-full text-xs sm:text-sm text-white placeholder:text-white/30 outline-none disabled:opacity-50"
                     />
                     <button
                         type="submit"
                         disabled={!message.trim() || isSending}
-                        className={`p-2.5 rounded-xl transition-all ${message.trim() && !isSending
-                            ? 'liquid-btn-accent text-white shadow-lg cursor-pointer hover:scale-105'
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-all shrink-0 ${message.trim() && !isSending
+                            ? 'liquid-btn-accent text-white cursor-pointer'
                             : 'liquid-glass-pill text-white/30 opacity-50 cursor-not-allowed'
                             }`}
                     >

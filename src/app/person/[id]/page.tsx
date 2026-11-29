@@ -187,7 +187,7 @@ function PersonPageContent() {
                 {/* Back button */}
                 <button
                     onClick={() => router.back()}
-                    className="liquid-glass-pill inline-flex items-center gap-2 mb-6 px-4 py-2 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+                    className="liquid-glass-pill rounded-full inline-flex items-center gap-2 mb-6 px-4 py-2 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                 >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Back</span>
@@ -220,11 +220,11 @@ function PersonPageContent() {
                         {/* Profile Info */}
                         <div className="flex-1 min-w-0">
                             <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
-                                <span className="liquid-btn-accent px-3 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow-sm">
+                                <span className="liquid-btn-accent rounded-full px-3.5 py-1 text-[10px] font-black uppercase tracking-widest text-white">
                                     {person.known_for_department || 'Actor'}
                                 </span>
                                 {person.popularity > 0 && (
-                                    <span className="liquid-glass-pill flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-wider text-yellow-400">
+                                    <span className="liquid-glass-pill rounded-full flex items-center gap-1.5 px-3 py-1 text-[11px] font-bold tracking-wider text-yellow-400">
                                         <TrendingUp className="w-3.5 h-3.5 text-yellow-400" />
                                         Popularity: {person.popularity.toFixed(1)}
                                     </span>
@@ -236,15 +236,15 @@ function PersonPageContent() {
                             </h1>
 
                             {/* Birth & Origin Metadata */}
-                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs text-white/70 mb-4 font-semibold uppercase tracking-wider">
+                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-white/75 mb-4 font-semibold uppercase tracking-wider">
                                 {ageString && (
-                                    <span className="liquid-glass-pill flex items-center gap-1.5 px-3 py-1">
+                                    <span className="liquid-glass-pill rounded-full flex items-center gap-1.5 px-3 py-1">
                                         <Calendar className="w-3.5 h-3.5 text-accent" />
                                         {ageString}
                                     </span>
                                 )}
                                 {person.place_of_birth && (
-                                    <span className="liquid-glass-pill flex items-center gap-1.5 px-3 py-1">
+                                    <span className="liquid-glass-pill rounded-full flex items-center gap-1.5 px-3 py-1">
                                         <MapPin className="w-3.5 h-3.5 text-accent" />
                                         {person.place_of_birth}
                                     </span>
@@ -275,15 +275,15 @@ function PersonPageContent() {
 
                             {/* Quick Stats Summary */}
                             <div className="flex flex-wrap items-center gap-2.5 mt-6 pt-5 border-t border-white/10">
-                                <div className="liquid-glass-pill flex items-center gap-2 px-3.5 py-1.5">
+                                <div className="liquid-glass-pill rounded-full flex items-center gap-2 px-3.5 py-1.5">
                                     <Sparkles className="w-3.5 h-3.5 text-accent" />
                                     <span className="text-xs font-bold text-white">{counts.all} Total Credits</span>
                                 </div>
-                                <div className="liquid-glass-pill flex items-center gap-2 px-3.5 py-1.5">
+                                <div className="liquid-glass-pill rounded-full flex items-center gap-2 px-3.5 py-1.5">
                                     <Film className="w-3.5 h-3.5 text-accent" />
                                     <span className="text-xs font-bold text-white">{counts.movies} Movies</span>
                                 </div>
-                                <div className="liquid-glass-pill flex items-center gap-2 px-3.5 py-1.5">
+                                <div className="liquid-glass-pill rounded-full flex items-center gap-2 px-3.5 py-1.5">
                                     <Tv className="w-3.5 h-3.5 text-accent" />
                                     <span className="text-xs font-bold text-white">{counts.tv} TV Shows</span>
                                 </div>
@@ -300,7 +300,7 @@ function PersonPageContent() {
                         <div>
                             <h2 className="text-xl sm:text-2xl font-black uppercase text-white tracking-tight flex items-center gap-2.5">
                                 <span className="w-1.5 h-6 bg-accent rounded-full"></span>
-                                Filmography & Appearances
+                                Filmography &amp; Appearances
                             </h2>
                             <p className="text-xs font-medium text-white/50 mt-1">
                                 Showing {filteredCredits.length} titles starring {person.name}
@@ -310,12 +310,12 @@ function PersonPageContent() {
                         {/* Category Filter Tabs & Sort Picker */}
                         <div className="flex flex-wrap items-center gap-2.5">
                             {/* Filter Tabs */}
-                            <div className="liquid-glass-panel rounded-full p-1 flex items-center gap-1">
+                            <div className="liquid-glass-track rounded-full p-1 flex items-center gap-1">
                                 <button
                                     onClick={() => setActiveTab('all')}
                                     className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                         activeTab === 'all'
-                                            ? 'liquid-btn-accent text-white shadow-sm'
+                                            ? 'liquid-btn-accent text-white'
                                             : 'text-white/60 hover:text-white'
                                     }`}
                                 >
@@ -325,7 +325,7 @@ function PersonPageContent() {
                                     onClick={() => setActiveTab('movie')}
                                     className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                         activeTab === 'movie'
-                                            ? 'liquid-btn-accent text-white shadow-sm'
+                                            ? 'liquid-btn-accent text-white'
                                             : 'text-white/60 hover:text-white'
                                     }`}
                                 >
@@ -335,7 +335,7 @@ function PersonPageContent() {
                                     onClick={() => setActiveTab('tv')}
                                     className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                         activeTab === 'tv'
-                                            ? 'liquid-btn-accent text-white shadow-sm'
+                                            ? 'liquid-btn-accent text-white'
                                             : 'text-white/60 hover:text-white'
                                     }`}
                                 >
@@ -344,7 +344,7 @@ function PersonPageContent() {
                             </div>
 
                             {/* Sort Dropdown */}
-                            <div className="liquid-glass-pill flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-white/80">
+                            <div className="liquid-glass-pill rounded-full flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white/80">
                                 <span className="text-white/40 text-[10px]">Sort:</span>
                                 <select
                                     value={sortBy}
@@ -402,14 +402,14 @@ function PersonPageContent() {
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none" />
 
                                             {/* Top Badges */}
-                                            <div className="absolute top-2 left-2 flex flex-col gap-1 z-10">
-                                                <span className="liquid-glass-pill px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-white/90">
+                                            <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
+                                                <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white/90">
                                                     {mediaType === 'tv' ? 'TV' : 'MOVIE'}
                                                 </span>
                                             </div>
 
                                             {rating && (
-                                                <div className="absolute top-2 right-2 flex items-center gap-1 liquid-glass-pill px-2 py-0.5 text-[10px] font-black text-yellow-400 z-10">
+                                                <div className="absolute top-2.5 right-2.5 flex items-center gap-1 liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-black text-yellow-400 z-10">
                                                     <Star className="w-3 h-3 fill-yellow-400" />
                                                     {rating}
                                                 </div>
@@ -417,7 +417,7 @@ function PersonPageContent() {
 
                                             {/* Hover Play Button */}
                                             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 pointer-events-none z-10">
-                                                <div className="w-12 h-12 rounded-full liquid-btn-accent flex items-center justify-center text-white shadow-xl shadow-accent/50 group-hover:scale-110 transition-transform">
+                                                <div className="w-12 h-12 rounded-full liquid-btn-accent flex items-center justify-center text-white group-hover:scale-105 transition-transform">
                                                     <Play className="w-5 h-5 fill-white ml-0.5" />
                                                 </div>
                                             </div>

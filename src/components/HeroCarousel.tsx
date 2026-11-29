@@ -20,7 +20,7 @@ function HeroSlide({ movie, isActive }: HeroSlideProps) {
             : '';
 
     return (
-        <div className={`absolute inset-0 transition-opacity duration-1000 ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}>
+        <div className={`absolute inset-0 transition-opacity duration-700 ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
             {/* Background Image */}
             <div className="absolute inset-0">
                 <Image
@@ -55,22 +55,22 @@ function HeroSlide({ movie, isActive }: HeroSlideProps) {
                         {/* Metadata Row */}
                         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-4 animate-fade-in text-xs sm:text-sm font-semibold">
                             {movie.vote_average > 0 && (
-                                <span className="liquid-glass-pill flex items-center gap-1.5 text-yellow-400 px-2.5 py-1 text-xs font-bold">
+                                <span className="liquid-glass-pill rounded-full flex items-center gap-1.5 text-yellow-400 px-3 py-1 text-xs font-bold">
                                     <Star className="w-3.5 h-3.5 fill-yellow-400" />
                                     {movie.vote_average.toFixed(1)}
                                 </span>
                             )}
                             {releaseYear && (
-                                <span className="liquid-glass-pill text-white/80 px-2.5 py-1 text-xs">
+                                <span className="liquid-glass-pill rounded-full text-white/90 px-3 py-1 text-xs">
                                     {releaseYear}
                                 </span>
                             )}
                             {movie.genres && movie.genres.length > 0 && (
-                                <span className="liquid-glass-pill text-white/70 px-2.5 py-1 text-xs hidden sm:inline-flex">
-                                    {movie.genres.slice(0, 2).map(g => g.name).join(' / ')}
+                                <span className="liquid-glass-pill rounded-full text-white/80 px-3 py-1 text-xs hidden sm:inline-flex">
+                                    {movie.genres.slice(0, 2).map(g => g.name).join(' • ')}
                                 </span>
                             )}
-                            <span className="liquid-glass-pill text-cyan-400/90 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                            <span className="liquid-glass-pill rounded-full text-cyan-300 px-3 py-1 text-[10px] font-black uppercase tracking-wider">
                                 {movie.media_type === 'tv' ? 'Series' : 'Movie'}
                             </span>
                         </div>
@@ -84,17 +84,17 @@ function HeroSlide({ movie, isActive }: HeroSlideProps) {
                         <div className="flex items-center gap-3 sm:gap-4 animate-slide-up" style={{ animationDelay: '200ms' }}>
                             <Link
                                 href={`/watch/${movie.media_type || 'movie'}/${movie.id}`}
-                                className="liquid-btn-primary flex items-center gap-2 text-sm sm:text-base cursor-pointer"
+                                className="liquid-btn-primary rounded-full px-6 sm:px-8 py-2.5 sm:py-3 text-black font-bold flex items-center gap-2 text-sm sm:text-base cursor-pointer"
                             >
-                                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-black" />
-                                Play
+                                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-black text-black" />
+                                <span>Play</span>
                             </Link>
                             <Link
                                 href={`/details/${movie.media_type || 'movie'}/${movie.id}`}
-                                className="liquid-glass-pill flex items-center gap-2 text-white px-5 sm:px-7 py-2.5 sm:py-3 text-sm sm:text-base font-semibold hover:text-white cursor-pointer"
+                                className="liquid-glass-pill rounded-full flex items-center gap-2 text-white px-5 sm:px-7 py-2.5 sm:py-3 text-sm sm:text-base font-semibold hover:text-white cursor-pointer"
                             >
                                 <Info className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
-                                See More
+                                <span>See More</span>
                             </Link>
                         </div>
                     </div>

@@ -5,7 +5,7 @@ import PWAProvider from '@/components/PWAProvider';
 import InstallAppButton from '@/components/InstallAppButton';
 
 export const viewport: Viewport = {
-    themeColor: '#E50914',
+    themeColor: '#070709',
     width: 'device-width',
     initialScale: 1,
     maximumScale: 5,

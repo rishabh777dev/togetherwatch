@@ -87,19 +87,19 @@ export default function PWAProvider({ children }: { children: React.ReactNode })
                     onClick={() => setShowIOSPrompt(false)}
                 >
                     <div 
-                        className="w-full max-w-md bg-[#121318] border border-white/10 rounded-3xl p-6 shadow-2xl relative animate-slide-up text-left"
+                        className="w-full max-w-md liquid-glass-panel rounded-3xl p-6 shadow-2xl relative animate-slide-up text-left"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button
                             onClick={() => setShowIOSPrompt(false)}
-                            className="absolute top-4 right-4 p-2 text-white/50 hover:text-white rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                            className="absolute top-4 right-4 w-9 h-9 liquid-glass-pill rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer"
                             aria-label="Close"
                         >
-                            <X className="w-5 h-5" />
+                            <X className="w-4 h-4" />
                         </button>
 
                         <div className="flex items-center gap-3 mb-4">
-                            <div className="relative w-12 h-12 rounded-2xl overflow-hidden border border-white/10 bg-black/40">
+                            <div className="relative w-12 h-12 rounded-2xl overflow-hidden liquid-glass-card">
                                 <Image
                                     src="/icon-192.png"
                                     alt="TogetherWatch"
@@ -108,23 +108,23 @@ export default function PWAProvider({ children }: { children: React.ReactNode })
                                 />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold text-white">Install TogetherWatch</h3>
-                                <p className="text-xs text-text-secondary">Watch together in full screen on iOS</p>
+                                <h3 className="text-lg font-black text-white">Install TogetherWatch</h3>
+                                <p className="text-xs text-white/60">Watch together in full screen on iOS</p>
                             </div>
                         </div>
 
-                        <div className="space-y-3.5 my-5 text-sm text-white/80">
-                            <div className="flex items-center gap-3 p-3 bg-white/5 rounded-2xl border border-white/5">
-                                <div className="w-8 h-8 rounded-xl bg-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                        <div className="space-y-3 my-5 text-sm text-white/85">
+                            <div className="flex items-center gap-3 p-3 liquid-glass-card rounded-2xl">
+                                <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center text-accent flex-shrink-0">
                                     <Share className="w-4 h-4" />
                                 </div>
                                 <p>
-                                    1. Tap the <span className="font-semibold text-white">Share</span> button in Safari's toolbar.
+                                    1. Tap the <span className="font-semibold text-white">Share</span> button in Safari&apos;s toolbar.
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-3 p-3 bg-white/5 rounded-2xl border border-white/5">
-                                <div className="w-8 h-8 rounded-xl bg-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                            <div className="flex items-center gap-3 p-3 liquid-glass-card rounded-2xl">
+                                <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center text-accent flex-shrink-0">
                                     <PlusSquare className="w-4 h-4" />
                                 </div>
                                 <p>
@@ -132,8 +132,8 @@ export default function PWAProvider({ children }: { children: React.ReactNode })
                                 </p>
                             </div>
 
-                            <div className="flex items-center gap-3 p-3 bg-white/5 rounded-2xl border border-white/5">
-                                <div className="w-8 h-8 rounded-xl bg-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                            <div className="flex items-center gap-3 p-3 liquid-glass-card rounded-2xl">
+                                <div className="w-8 h-8 rounded-full liquid-glass-pill flex items-center justify-center text-accent flex-shrink-0">
                                     <Smartphone className="w-4 h-4" />
                                 </div>
                                 <p>
@@ -144,7 +144,7 @@ export default function PWAProvider({ children }: { children: React.ReactNode })
 
                         <button
                             onClick={() => setShowIOSPrompt(false)}
-                            className="w-full py-3 bg-accent hover:bg-accent-light text-white font-semibold rounded-2xl transition-all shadow-lg shadow-accent/30"
+                            className="w-full py-3 liquid-btn-accent rounded-full text-white font-bold transition-all cursor-pointer"
                         >
                             Got It
                         </button>

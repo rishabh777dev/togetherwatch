@@ -31,13 +31,13 @@ export default function Footer() {
                             Experience movies and shows together with friends in ultra-low latency, fluid liquid glass.
                         </p>
                         <div className="flex items-center gap-2.5">
-                            <a href="#" className="liquid-glass-pill p-2 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Twitter">
+                            <a href="#" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Twitter">
                                 <Twitter className="w-4 h-4" />
                             </a>
-                            <a href="#" className="liquid-glass-pill p-2 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Instagram">
+                            <a href="#" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Instagram">
                                 <Instagram className="w-4 h-4" />
                             </a>
-                            <a href="#" className="liquid-glass-pill p-2 text-white/60 hover:text-white transition-all cursor-pointer" aria-label="GitHub">
+                            <a href="#" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer" aria-label="GitHub">
                                 <Github className="w-4 h-4" />
                             </a>
                         </div>

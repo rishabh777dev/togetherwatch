@@ -356,36 +356,36 @@ function DetailsContent() {
                             </div>
 
                             {/* Liquid Glass Metadata Badges Row */}
-                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6 text-xs sm:text-sm font-bold">
+                            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-6 text-xs sm:text-sm font-bold">
                                 {/* Year */}
                                 {releaseYear && (
-                                    <span className="liquid-glass-pill px-3 py-1 rounded-xl text-white/90">
+                                    <span className="liquid-glass-pill px-3 py-1 rounded-full text-white/90">
                                         {releaseYear}
                                     </span>
                                 )}
 
                                 {/* Runtime */}
-                                <span className="liquid-glass-pill px-3 py-1 rounded-xl text-white/90 flex items-center gap-1.5">
+                                <span className="liquid-glass-pill px-3 py-1 rounded-full text-white/90 flex items-center gap-1.5">
                                     <Clock className="w-3.5 h-3.5 text-white/60" />
                                     {formattedRuntime}
                                 </span>
 
                                 {/* Quality Liquid Badge */}
-                                <span className="liquid-glass-pill px-3 py-1 rounded-xl text-cyan-300 font-black tracking-wider border-cyan-400/30">
+                                <span className="liquid-glass-pill px-3 py-1 rounded-full text-cyan-300 font-black tracking-wider border-cyan-400/30">
                                     1080p FHD
                                 </span>
 
                                 {/* Content Rating Certificate */}
                                 {omdb?.Rated && omdb.Rated !== 'N/A' && (
-                                    <span className="liquid-glass-pill px-2.5 py-1 rounded-xl text-white/90 uppercase">
+                                    <span className="liquid-glass-pill px-3 py-1 rounded-full text-white/90 uppercase">
                                         {omdb.Rated}
                                     </span>
                                 )}
 
                                 {/* Authentic IMDb Liquid Capsule */}
                                 {(omdb?.imdbRating && omdb.imdbRating !== 'N/A') ? (
-                                    <div className="liquid-glass-pill px-3 py-1 rounded-xl bg-gradient-to-r from-[#f5c518]/30 to-[#f5c518]/15 text-[#f5c518] border-[#f5c518]/40 font-black flex items-center gap-1.5 shadow-sm">
-                                        <span className="bg-[#f5c518] text-black px-1.5 py-0.5 rounded text-[10px] font-black">IMDb</span>
+                                    <div className="liquid-glass-pill px-3 py-1 rounded-full bg-gradient-to-r from-[#f5c518]/25 to-[#f5c518]/10 text-[#f5c518] border-[#f5c518]/40 font-black flex items-center gap-1.5">
+                                        <span className="bg-[#f5c518] text-black px-1.5 py-0.5 rounded-full text-[10px] font-black">IMDb</span>
                                         <span>{omdb.imdbRating}</span>
                                         {omdb.imdbVotes && omdb.imdbVotes !== 'N/A' && (
                                             <span className="text-white/60 text-[11px] font-medium">({omdb.imdbVotes})</span>
@@ -393,8 +393,8 @@ function DetailsContent() {
                                     </div>
                                 ) : (
                                     media.vote_average > 0 && (
-                                        <div className="liquid-glass-pill px-3 py-1 rounded-xl text-[#f5c518] border-[#f5c518]/40 font-black flex items-center gap-1.5">
-                                            <span className="bg-[#f5c518] text-black px-1.5 py-0.5 rounded text-[10px] font-black">IMDb</span>
+                                        <div className="liquid-glass-pill px-3 py-1 rounded-full text-[#f5c518] border-[#f5c518]/40 font-black flex items-center gap-1.5">
+                                            <span className="bg-[#f5c518] text-black px-1.5 py-0.5 rounded-full text-[10px] font-black">IMDb</span>
                                             <span>{media.vote_average.toFixed(1)}</span>
                                         </div>
                                     )
@@ -402,7 +402,7 @@ function DetailsContent() {
 
                                 {/* TMDB Star Liquid Capsule */}
                                 {media.vote_average > 0 && (
-                                    <div className="liquid-glass-pill px-3 py-1 rounded-xl text-yellow-400 flex items-center gap-1.5">
+                                    <div className="liquid-glass-pill px-3 py-1 rounded-full text-yellow-400 flex items-center gap-1.5">
                                         <Star className="w-3.5 h-3.5 fill-yellow-400" />
                                         <span className="text-white font-black">{media.vote_average.toFixed(1)}</span>
                                         <span className="text-white/40 text-[11px] font-semibold">TMDB</span>
@@ -659,11 +659,11 @@ function DetailsContent() {
                                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                                 />
                                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                                    <div className="w-16 h-16 rounded-full liquid-btn-accent text-white flex items-center justify-center shadow-[0_0_35px_rgba(229,9,20,0.8)] group-hover:scale-110 transition-transform">
+                                    <div className="w-16 h-16 rounded-full liquid-btn-accent text-white flex items-center justify-center group-hover:scale-110 transition-transform">
                                         <Play className="w-7 h-7 fill-white ml-1" />
                                     </div>
                                 </div>
-                                <span className="absolute bottom-3 right-3 px-3 py-1 rounded-xl liquid-glass-pill text-xs font-bold text-white">
+                                <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full liquid-glass-pill text-xs font-bold text-white">
                                     YouTube
                                 </span>
                             </div>

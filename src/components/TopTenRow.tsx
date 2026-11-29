@@ -35,10 +35,10 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
                         </span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <button onClick={() => scroll('left')} aria-label="Scroll left" className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer">
+                        <button onClick={() => scroll('left')} aria-label="Scroll left" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-all cursor-pointer">
                             <ChevronLeft className="w-5 h-5" />
                         </button>
-                        <button onClick={() => scroll('right')} aria-label="Scroll right" className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer">
+                        <button onClick={() => scroll('right')} aria-label="Scroll right" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-all cursor-pointer">
                             <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>

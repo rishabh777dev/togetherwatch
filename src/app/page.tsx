@@ -104,8 +104,8 @@ export default async function HomePage() {
 
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 text-center">
                     <div className="liquid-glass-panel rounded-3xl p-8 sm:p-14 relative z-10">
-                        <div className="inline-flex items-center gap-2 liquid-glass-pill px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent mb-6">
-                            <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+                        <div className="inline-flex items-center gap-2 liquid-glass-pill rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent mb-6">
+                            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                             Live Social Theater
                         </div>
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 tracking-tight text-white">
@@ -114,11 +114,11 @@ export default async function HomePage() {
                         <p className="text-text-secondary text-base sm:text-lg max-w-2xl mx-auto mb-8 font-medium">
                             Experience the ultimate watch party. Zero-latency stream sync, spatial liquid glass chat, and instant emoji reactions with your friends.
                         </p>
-                        <div className="flex items-center justify-center gap-4">
-                            <Link href="/room/create" className="liquid-btn-accent px-8 py-3.5 text-base font-bold shadow-[0_0_30px_rgba(229,9,20,0.6)] cursor-pointer">
+                        <div className="flex flex-wrap items-center justify-center gap-4">
+                            <Link href="/room/create" className="liquid-btn-accent rounded-full px-8 py-3.5 text-base font-bold cursor-pointer">
                                 Create a Party Room
                             </Link>
-                            <Link href="/room/join" className="liquid-glass-pill px-6 py-3.5 text-base font-semibold text-white/90 hover:text-white cursor-pointer">
+                            <Link href="/room/join" className="liquid-glass-pill rounded-full px-6 py-3.5 text-base font-semibold text-white/90 hover:text-white cursor-pointer">
                                 Join Room
                             </Link>
                         </div>

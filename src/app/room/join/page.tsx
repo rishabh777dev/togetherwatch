@@ -66,8 +66,8 @@ export default function JoinRoomPage() {
                 <div className="w-full max-w-md px-4">
                     <div className="liquid-glass-panel rounded-[2rem] p-8 sm:p-10 text-center shadow-2xl">
                         {/* Header */}
-                        <div className="w-16 h-16 mx-auto mb-5 rounded-full liquid-glass-pill flex items-center justify-center border-accent/30 text-accent shadow-[0_0_20px_rgba(229,9,20,0.3)]">
-                            <Users className="w-8 h-8" />
+                        <div className="w-16 h-16 mx-auto mb-5 rounded-full liquid-lens-avatar flex items-center justify-center text-accent">
+                            <Users className="w-7 h-7" />
                         </div>
                         <h1 className="text-2xl sm:text-3xl font-black mb-2 text-white">Join Watch Party</h1>
                         <p className="text-white/60 text-xs sm:text-sm font-medium mb-6 leading-relaxed">
@@ -83,7 +83,7 @@ export default function JoinRoomPage() {
                                     onChange={handleCodeChange}
                                     placeholder="ENTER CODE (E.G. ABC123)"
                                     maxLength={10}
-                                    className={`liquid-glass-pill w-full text-center text-xl sm:text-2xl tracking-[0.25em] font-mono font-black uppercase px-4 py-4 rounded-2xl text-white placeholder:text-white/20 outline-none focus:border-accent transition-all ${
+                                    className={`liquid-glass-input w-full text-center text-xl sm:text-2xl tracking-[0.25em] font-mono font-black uppercase px-4 py-4 rounded-2xl text-white placeholder:text-white/20 outline-none ${
                                         error ? 'border-red-500/60' : ''
                                     }`}
                                     autoFocus

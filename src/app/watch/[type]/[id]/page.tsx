@@ -676,7 +676,7 @@ function WatchPageContent() {
                                     </>
                                 )}
                                 <span className="w-1 h-1 rounded-full bg-white/20" />
-                                <span className="text-white/70 px-2 py-0.5 rounded bg-white/10 text-[10px] tracking-widest font-black">
+                                <span className="liquid-glass-pill rounded-full text-white/85 px-2.5 py-0.5 text-[10px] tracking-widest font-black">
                                     {type === 'tv' ? 'TV SERIES' : 'MOVIE'}
                                 </span>
                             </div>
@@ -689,11 +689,11 @@ function WatchPageContent() {
                                     {/* Previous Episode */}
                                     <button
                                         onClick={() => {
-                                             const prev = getPrevEpisode();
+                                            const prev = getPrevEpisode();
                                             if (prev) playEpisode(prev.season, prev.episode);
                                         }}
                                         disabled={!getPrevEpisode()}
-                                        className="liquid-glass-pill flex items-center gap-1 px-3 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+                                        className="liquid-glass-pill rounded-full flex items-center gap-1 px-3.5 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
                                         title="Previous Episode"
                                     >
                                         <ChevronLeft className="w-4 h-4" />
@@ -707,7 +707,7 @@ function WatchPageContent() {
                                             if (next) playEpisode(next.season, next.episode);
                                         }}
                                         disabled={!getNextEpisode()}
-                                        className="liquid-glass-pill flex items-center gap-1 px-3 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+                                        className="liquid-glass-pill rounded-full flex items-center gap-1 px-3.5 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
                                         title="Next Episode"
                                     >
                                         <span className="hidden sm:inline">Next</span>
@@ -721,16 +721,17 @@ function WatchPageContent() {
                                             setAutoPlayNext(nextVal);
                                             saveAutoPlayNext(nextVal);
                                         }}
-                                        className={`liquid-glass-pill flex items-center gap-2 px-3 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                        className={`liquid-glass-pill rounded-full flex items-center gap-2 px-3.5 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                             autoPlayNext
-                                                ? 'text-accent border-accent/40 shadow-[0_0_15px_rgba(229,9,20,0.3)]'
+                                                ? 'text-white border-accent/40'
                                                 : 'text-white/50 hover:text-white/80'
                                         }`}
                                         title="Toggle Auto-Play Next Episode on finish"
                                     >
-                                        <div className={`w-2 h-2 rounded-full ${autoPlayNext ? 'bg-accent animate-pulse' : 'bg-white/30'}`} />
+                                        <span className={`w-2 h-2 rounded-full ${autoPlayNext ? 'bg-accent animate-pulse' : 'bg-white/30'}`} />
+                                        <span className="sm:hidden">Auto</span>
                                         <span className="hidden sm:inline">Auto-Play</span>
-                                        <span className={`text-[10px] px-1.5 py-0.5 rounded font-black ${autoPlayNext ? 'bg-accent text-white' : 'bg-white/10 text-white/40'}`}>
+                                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-black ${autoPlayNext ? 'bg-accent text-white' : 'bg-white/10 text-white/50'}`}>
                                             {autoPlayNext ? 'ON' : 'OFF'}
                                         </span>
                                     </button>
@@ -740,7 +741,7 @@ function WatchPageContent() {
                             {/* Watch Together Party CTA */}
                             <Link
                                 href={`/room/create?type=${type}&id=${roomMediaId}${type === 'tv' ? `&s=${selectedSeason}&e=${selectedEpisode}` : ''}`}
-                                className="w-full sm:w-auto liquid-btn-accent flex items-center justify-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs font-black uppercase tracking-[0.16em] cursor-pointer"
+                                className="w-full sm:w-auto liquid-btn-accent rounded-full flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-black uppercase tracking-[0.16em] cursor-pointer"
                             >
                                 <Users className="w-4 h-4" />
                                 <span>Watch Together</span>
@@ -749,7 +750,7 @@ function WatchPageContent() {
                             {/* View Full Details & Trailer */}
                             <Link
                                 href={`/details/${type}/${idParam}`}
-                                className="w-full sm:w-auto liquid-glass-pill flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-white cursor-pointer"
+                                className="w-full sm:w-auto liquid-glass-pill rounded-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-white cursor-pointer"
                                 title="View full synopsis, cast, ratings, and trailer"
                             >
                                 <Info className="w-3.5 h-3.5 text-accent" />
@@ -760,11 +761,13 @@ function WatchPageContent() {
 
                     {/* Server Strip / Selector: "Choose Server" (Expandable & Collapsible) */}
                     <div className="pt-4 sm:pt-5">
-                        <div className="flex items-center justify-between gap-3 mb-3">
-                            <div className="flex items-center gap-2.5">
-                                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                                <span className="text-xs font-black uppercase tracking-[0.2em] text-white/80">Streaming Servers</span>
-                                <span className="text-[11px] font-bold text-accent px-2 py-0.5 rounded-md bg-accent/10 border border-accent/20">
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <span className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
+                                <span className="text-xs font-black uppercase tracking-[0.15em] text-white/80 whitespace-nowrap">
+                                    <span className="hidden sm:inline">Streaming </span>Servers
+                                </span>
+                                <span className="liquid-glass-pill rounded-full text-[11px] font-bold text-accent px-2.5 py-0.5 truncate max-w-[110px] sm:max-w-none">
                                     {videoSources.find(s => s.id === selectedSource)?.name || selectedSource}
                                 </span>
                             </div>
@@ -772,16 +775,16 @@ function WatchPageContent() {
                             {/* Toggle Expand / Collapse all servers */}
                             <button
                                 onClick={() => setIsServerListExpanded(prev => !prev)}
-                                className="liquid-glass-pill flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white/70 hover:text-white transition-all cursor-pointer"
+                                className="liquid-glass-pill rounded-full flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-white/75 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
                             >
-                                <span>{isServerListExpanded ? 'Compact View' : 'Show All Servers'}</span>
+                                <span>{isServerListExpanded ? 'Compact' : 'All Servers'}</span>
                                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isServerListExpanded ? 'rotate-180' : ''}`} />
                             </button>
                         </div>
 
                         {/* Collapsed view: Horizontal scrollable server pills */}
                         {!isServerListExpanded ? (
-                            <div className="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar scroll-smooth">
+                            <div className="flex items-center gap-2 overflow-x-auto py-1.5 px-1 -mx-1 no-scrollbar scroll-smooth">
                                 {videoSources.map(source => {
                                     const isSelected = selectedSource === source.id;
                                     return (
@@ -793,8 +796,8 @@ function WatchPageContent() {
                                             }}
                                             className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer shrink-0
                                                 ${isSelected 
-                                                    ? 'liquid-btn-accent text-white scale-[1.02]' 
-                                                    : 'liquid-glass-pill text-white/70 hover:text-white'}`}
+                                                    ? 'liquid-btn-accent text-white' 
+                                                    : 'liquid-glass-pill text-white/75 hover:text-white'}`}
                                         >
                                             <span className="text-sm shrink-0">{source.icon}</span>
                                             <span>{source.name}</span>
@@ -814,7 +817,7 @@ function WatchPageContent() {
                             </div>
                         ) : (
                             /* Expanded view: Clean grid of all servers */
-                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 pt-1 animate-fade-in">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 pt-1 animate-fade-in">
                                 {videoSources.map(source => {
                                     const isSelected = selectedSource === source.id;
                                     return (
@@ -826,8 +829,8 @@ function WatchPageContent() {
                                             }}
                                             className={`flex items-center justify-between p-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all text-left cursor-pointer
                                                 ${isSelected 
-                                                    ? 'liquid-btn-accent text-white scale-[1.02]' 
-                                                    : 'liquid-glass-card text-white/70 hover:text-white'}`}
+                                                    ? 'liquid-btn-accent text-white' 
+                                                    : 'liquid-glass-card text-white/75 hover:text-white'}`}
                                         >
                                             <div className="flex items-center gap-2 min-w-0">
                                                 <span className="text-base shrink-0">{source.icon}</span>
@@ -861,7 +864,7 @@ function WatchPageContent() {
                                         {media.genres.map((genre) => (
                                             <span
                                                 key={genre.id}
-                                                className="px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase text-white/70 bg-white/5 border border-white/10"
+                                                className="liquid-glass-pill rounded-full px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-white/80"
                                             >
                                                 {genre.name}
                                             </span>
@@ -929,8 +932,8 @@ function WatchPageContent() {
                                             onClick={() => handleSelectSeason(season.season_number)}
                                             className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                                                 isSeasonSelected
-                                                    ? 'liquid-btn-accent text-white scale-[1.02]'
-                                                    : 'liquid-glass-pill text-white/70 hover:text-white'
+                                                    ? 'liquid-btn-accent text-white'
+                                                    : 'liquid-glass-pill text-white/75 hover:text-white'
                                             }`}
                                         >
                                             {season.name}
@@ -955,7 +958,7 @@ function WatchPageContent() {
                                             onClick={() => handleSelectEpisode(ep.episode_number)}
                                             className={`group relative flex md:flex-col gap-3 p-2.5 sm:p-3 rounded-2xl cursor-pointer transition-all duration-300 ${
                                                 isSelected
-                                                    ? 'liquid-glass-card border-accent/60 shadow-xl shadow-accent/20 scale-[1.01] bg-accent/10'
+                                                    ? 'liquid-glass-card border-accent/60 bg-accent/10'
                                                     : 'liquid-glass-card hover:bg-white/[0.06]'
                                             }`}
                                         >
@@ -976,12 +979,12 @@ function WatchPageContent() {
                                                 )}
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                                                 
-                                                <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-black/75 backdrop-blur-md text-white border border-white/10">
+                                                <div className="absolute top-1.5 left-1.5 liquid-glass-pill rounded-full px-2 py-0.5 text-[9px] font-black uppercase text-white">
                                                     EP {ep.episode_number}
                                                 </div>
 
                                                 <div className={`absolute inset-0 bg-black/40 flex items-center justify-center transition-opacity duration-300 ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
-                                                    <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center shadow-lg transition-transform ${isSelected ? 'bg-accent text-white scale-110' : 'bg-accent/90 text-white group-hover:scale-105'}`}>
+                                                    <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full liquid-btn-accent flex items-center justify-center transition-transform ${isSelected ? 'scale-105' : 'group-hover:scale-105'}`}>
                                                         <Play className="w-4 h-4 md:w-5 md:h-5 fill-white ml-0.5" />
                                                     </div>
                                                 </div>

@@ -57,13 +57,13 @@ export default function WatchlistButton({ item, variant = 'icon', className = ''
     // Show loading until mounted (avoids hydration mismatch)
     if (!mounted) {
         return variant === 'icon' ? (
-            <button className={`p-2 rounded-lg bg-bg-hover ${className}`} disabled>
-                <Loader2 className="w-5 h-5 animate-spin text-text-muted" />
+            <button className={`w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center ${className}`} disabled>
+                <Loader2 className="w-4 h-4 animate-spin text-white/50" />
             </button>
         ) : (
-            <button className={`btn-ghost flex items-center gap-2 ${className}`} disabled>
+            <button className={`liquid-glass-pill rounded-full px-5 py-3 text-sm sm:text-base font-bold flex items-center gap-2 text-white/70 ${className}`} disabled>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Loading...
+                <span>Loading...</span>
             </button>
         );
     }
@@ -72,16 +72,16 @@ export default function WatchlistButton({ item, variant = 'icon', className = ''
         return (
             <button
                 onClick={handleToggle}
-                className={`p-2 rounded-lg transition-all ${isInWatchlist
-                        ? 'bg-accent text-white'
-                        : 'bg-white/20 hover:bg-white/30 text-white'
-                    } ${isAnimating ? 'scale-125' : ''} ${className}`}
+                className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${isInWatchlist
+                        ? 'liquid-btn-accent text-white'
+                        : 'liquid-glass-pill text-white hover:text-white'
+                    } ${isAnimating ? 'scale-110' : ''} ${className}`}
                 title={isInWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
             >
                 {isInWatchlist ? (
-                    <BookmarkCheck className="w-5 h-5" />
+                    <BookmarkCheck className="w-4 h-4" />
                 ) : (
-                    <Bookmark className="w-5 h-5" />
+                    <Bookmark className="w-4 h-4" />
                 )}
             </button>
         );
@@ -90,19 +90,19 @@ export default function WatchlistButton({ item, variant = 'icon', className = ''
     return (
         <button
             onClick={handleToggle}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${isInWatchlist
-                    ? 'bg-accent text-white'
-                    : 'btn-ghost'
+            className={`flex items-center gap-2 px-5 sm:px-6 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer ${isInWatchlist
+                    ? 'liquid-btn-accent text-white'
+                    : 'liquid-glass-pill text-white hover:text-white'
                 } ${isAnimating ? 'scale-105' : ''} ${className}`}
         >
             {isInWatchlist ? (
                 <>
-                    <BookmarkCheck className="w-5 h-5" />
+                    <BookmarkCheck className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>In Watchlist</span>
                 </>
             ) : (
                 <>
-                    <Bookmark className="w-5 h-5" />
+                    <Bookmark className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                     <span>Add to Watchlist</span>
                 </>
             )}

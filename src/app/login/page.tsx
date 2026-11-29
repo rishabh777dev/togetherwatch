@@ -58,7 +58,7 @@ export default function LoginPage() {
 
                 <form onSubmit={handleLogin} className="space-y-4">
                     {error && (
-                        <div className="liquid-glass-pill text-red-400 p-3 text-xs text-center font-bold">
+                        <div className="liquid-glass-card rounded-2xl border-red-500/30 text-red-400 p-3 text-xs text-center font-bold">
                             {error}
                         </div>
                     )}
@@ -70,7 +70,7 @@ export default function LoginPage() {
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full liquid-glass-pill px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-accent transition-all font-medium"
+                            className="w-full liquid-glass-input rounded-full px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none transition-all font-medium"
                             placeholder="you@email.com"
                         />
                     </div>
@@ -82,7 +82,7 @@ export default function LoginPage() {
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full liquid-glass-pill px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-accent transition-all font-medium"
+                            className="w-full liquid-glass-input rounded-full px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none transition-all font-medium"
                             placeholder="••••••••"
                         />
                     </div>
@@ -90,7 +90,7 @@ export default function LoginPage() {
                     <button 
                         type="submit" 
                         disabled={loading}
-                        className="w-full liquid-btn-accent text-white font-black text-sm uppercase tracking-wider rounded-full px-4 py-3.5 mt-4 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(229,9,20,0.5)] cursor-pointer"
+                        className="w-full liquid-btn-accent rounded-full text-white font-black text-sm uppercase tracking-wider px-4 py-3.5 mt-4 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                     >
                         {loading ? 'Signing in...' : 'Sign In'}
                     </button>

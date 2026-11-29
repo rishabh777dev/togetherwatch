@@ -204,7 +204,7 @@ export default function DashboardPage() {
                                         <h1 className="font-black text-xl sm:text-2xl text-white truncate tracking-tight">
                                             {user.user_metadata?.name || user.email?.split('@')[0] || 'My Account'}
                                         </h1>
-                                        <span className="liquid-btn-accent px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow-sm">
+                                        <span className="liquid-btn-accent rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-white">
                                             VIP Member
                                         </span>
                                     </div>
@@ -214,21 +214,21 @@ export default function DashboardPage() {
 
                             {/* Quick Stats Badges */}
                             <div className="flex items-center gap-2.5 sm:gap-3 self-stretch md:self-auto">
-                                <div className="flex-1 md:flex-initial px-4 py-2.5 liquid-glass-pill text-center">
+                                <div className="flex-1 md:flex-initial px-4 py-2 liquid-glass-card rounded-2xl text-center">
                                     <p className="text-base sm:text-xl font-black text-white">{totalSessions}</p>
                                     <p className="text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase text-white/40">Sessions</p>
                                 </div>
-                                <div className="flex-1 md:flex-initial px-4 py-2.5 liquid-glass-pill text-center">
+                                <div className="flex-1 md:flex-initial px-4 py-2 liquid-glass-card rounded-2xl text-center">
                                     <p className="text-base sm:text-xl font-black text-white">{totalWatchTime}</p>
                                     <p className="text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase text-white/40">Watch Time</p>
                                 </div>
-                                <div className="flex-1 md:flex-initial px-4 py-2.5 liquid-glass-pill text-center">
+                                <div className="flex-1 md:flex-initial px-4 py-2 liquid-glass-card rounded-2xl text-center">
                                     <p className="text-base sm:text-xl font-black text-white">{watchlistCount}</p>
                                     <p className="text-[9px] sm:text-[10px] font-extrabold tracking-widest uppercase text-white/40">Saved</p>
                                 </div>
                                 <button 
                                     onClick={handleSignOut}
-                                    className="liquid-glass-pill p-2.5 sm:p-3 text-red-400 hover:text-red-300 transition-colors shrink-0 cursor-pointer"
+                                    className="liquid-glass-pill rounded-full w-10 h-10 flex items-center justify-center text-red-400 hover:text-red-300 transition-colors shrink-0 cursor-pointer"
                                     title="Sign Out"
                                 >
                                     <LogOut className="w-4 h-4" />
@@ -237,13 +237,13 @@ export default function DashboardPage() {
                         </div>
 
                         {/* Account Navigation Tabs */}
-                        <div className="flex items-center gap-2 mt-6 pt-5 border-t border-white/10 overflow-x-auto no-scrollbar">
+                        <div className="flex items-center gap-2 mt-6 pt-5 border-t border-white/10 overflow-x-auto py-1 no-scrollbar">
                             <button
                                 onClick={() => setActiveTab('overview')}
                                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     activeTab === 'overview'
-                                        ? 'liquid-btn-accent text-white shadow-md'
-                                        : 'liquid-glass-pill text-white/60 hover:text-white'
+                                        ? 'liquid-btn-accent text-white'
+                                        : 'liquid-glass-pill text-white/70 hover:text-white'
                                 }`}
                             >
                                 <User className="w-3.5 h-3.5" />
@@ -253,8 +253,8 @@ export default function DashboardPage() {
                                 onClick={() => setActiveTab('history')}
                                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     activeTab === 'history'
-                                        ? 'liquid-btn-accent text-white shadow-md'
-                                        : 'liquid-glass-pill text-white/60 hover:text-white'
+                                        ? 'liquid-btn-accent text-white'
+                                        : 'liquid-glass-pill text-white/70 hover:text-white'
                                 }`}
                             >
                                 <History className="w-3.5 h-3.5" />
@@ -264,8 +264,8 @@ export default function DashboardPage() {
                                 onClick={() => setActiveTab('watchlist')}
                                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     activeTab === 'watchlist'
-                                        ? 'liquid-btn-accent text-white shadow-md'
-                                        : 'liquid-glass-pill text-white/60 hover:text-white'
+                                        ? 'liquid-btn-accent text-white'
+                                        : 'liquid-glass-pill text-white/70 hover:text-white'
                                 }`}
                             >
                                 <Bookmark className="w-3.5 h-3.5" />
@@ -275,8 +275,8 @@ export default function DashboardPage() {
                                 onClick={() => setActiveTab('settings')}
                                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer ${
                                     activeTab === 'settings'
-                                        ? 'liquid-btn-accent text-white shadow-md'
-                                        : 'liquid-glass-pill text-white/60 hover:text-white'
+                                        ? 'liquid-btn-accent text-white'
+                                        : 'liquid-glass-pill text-white/70 hover:text-white'
                                 }`}
                             >
                                 <Settings className="w-3.5 h-3.5" />
@@ -310,7 +310,7 @@ export default function DashboardPage() {
 
                                         <Link
                                             href="/room/create"
-                                            className="w-full py-2.5 sm:py-3 liquid-btn-accent text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                                            className="w-full py-2.5 sm:py-3 liquid-btn-accent rounded-full text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
                                         >
                                             Create Room
                                             <ChevronRight className="w-4 h-4" />
@@ -332,24 +332,24 @@ export default function DashboardPage() {
                                             </p>
                                         </div>
 
-                                        <div className="space-y-2">
+                                        <div className="space-y-2.5">
                                             <input
                                                 type="text"
                                                 value={roomCode}
                                                 onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
                                                 placeholder="Enter Room Code..."
-                                                className="w-full liquid-glass-pill px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none transition-colors font-mono tracking-widest text-center uppercase"
+                                                className="w-full liquid-glass-input rounded-full px-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none font-mono tracking-widest text-center uppercase"
                                             />
                                             <button
                                                 onClick={handleJoinRoom}
                                                 disabled={!roomCode.trim()}
                                                 className={`w-full py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all flex justify-center items-center gap-2 cursor-pointer ${roomCode.trim()
-                                                        ? 'liquid-btn-accent text-white shadow-lg'
-                                                        : 'liquid-glass-pill text-white/30 cursor-not-allowed opacity-50'
+                                                        ? 'liquid-btn-accent text-white'
+                                                        : 'liquid-glass-pill text-white/35 cursor-not-allowed opacity-60'
                                                     }`}
                                             >
                                                 <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                                                Unlock & Join
+                                                Unlock &amp; Join
                                             </button>
                                         </div>
                                     </div>
@@ -416,33 +416,33 @@ export default function DashboardPage() {
 
                             {/* Right Column - Live Public Rooms */}
                             <div className="space-y-6">
-                                <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-6">
-                                    <h3 className="font-bold mb-4 sm:mb-6 flex items-center gap-2 text-base sm:text-lg">
-                                        <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-green-400" />
+                                <div className="liquid-glass-panel rounded-3xl p-5 sm:p-6 shadow-2xl">
+                                    <h3 className="font-black mb-4 sm:mb-6 flex items-center gap-2 text-base sm:text-lg text-white">
+                                        <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
                                         Live Public Rooms
                                     </h3>
 
-                                    <div className="space-y-2.5">
+                                    <div className="space-y-3">
                                         {publicRooms.length === 0 ? (
                                             <div className="text-center py-6">
-                                                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-3">
-                                                    <Tv className="w-4 h-4 sm:w-5 sm:h-5 text-white/30" />
+                                                <div className="w-12 h-12 liquid-lens-avatar flex items-center justify-center mx-auto mb-3">
+                                                    <Tv className="w-5 h-5 text-white/40" />
                                                 </div>
-                                                <p className="text-xs sm:text-sm font-medium text-white/40">No public rooms active.</p>
+                                                <p className="text-xs sm:text-sm font-medium text-white/50">No public rooms active.</p>
                                                 <p className="text-[11px] sm:text-xs text-white/30 mt-1">Be the first to host one!</p>
                                             </div>
                                         ) : (
                                             publicRooms.map((room) => (
-                                                <div key={room.id} className="group relative bg-black/50 border border-white/5 rounded-xl p-3 hover:bg-white/5 transition-all">
+                                                <div key={room.id} className="group relative liquid-glass-card rounded-2xl p-3.5 transition-all">
                                                     <div className="flex gap-3 items-center">
-                                                        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-lg shrink-0 overflow-hidden flex items-center justify-center">
-                                                             <Film className="w-4 h-4 sm:w-5 sm:h-5 text-white/20" />
+                                                        <div className="w-11 h-11 liquid-lens-avatar shrink-0 flex items-center justify-center">
+                                                             <Film className="w-4 h-4 sm:w-5 sm:h-5 text-white/50" />
                                                         </div>
                                                         <div className="flex-1 min-w-0">
                                                             <div className="flex justify-between items-start mb-0.5">
-                                                                <h4 className="font-bold text-xs sm:text-sm truncate pr-2">{room.name}</h4>
-                                                                <span className="shrink-0 flex items-center gap-1 bg-green-500/10 text-green-400 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-black tracking-wider uppercase">
-                                                                    <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
+                                                                <h4 className="font-bold text-xs sm:text-sm truncate pr-2 text-white">{room.name}</h4>
+                                                                <span className="shrink-0 flex items-center gap-1 liquid-glass-pill text-emerald-400 px-2 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase">
+                                                                    <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                                                                     Live
                                                                 </span>
                                                             </div>
@@ -453,7 +453,7 @@ export default function DashboardPage() {
                                                     </div>
                                                     <button 
                                                         onClick={() => router.push(`/room/${room.code}`)} 
-                                                        className="w-full mt-2.5 py-2 bg-white/10 hover:bg-white font-bold hover:text-black text-xs rounded-lg transition-colors"
+                                                        className="w-full mt-3 py-2 liquid-glass-pill rounded-full font-bold text-white text-xs cursor-pointer"
                                                     >
                                                         Join Party
                                                     </button>
@@ -468,10 +468,10 @@ export default function DashboardPage() {
 
                     {/* TAB 2: WATCH HISTORY */}
                     {activeTab === 'history' && (
-                        <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-8 space-y-6">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/5">
+                        <div className="liquid-glass-panel rounded-3xl p-5 sm:p-8 space-y-6 shadow-2xl">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
                                 <div>
-                                    <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                                    <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
                                         <History className="w-5 h-5 text-accent" />
                                         Watch History
                                     </h2>
@@ -483,7 +483,7 @@ export default function DashboardPage() {
                                 {recentSessions.length > 0 && (
                                     <button
                                         onClick={handleClearHistory}
-                                        className="self-start sm:self-auto px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold rounded-xl transition-colors flex items-center gap-2 border border-red-500/20"
+                                        className="self-start sm:self-auto px-4 py-2 liquid-glass-pill rounded-full text-red-400 hover:text-red-300 text-xs font-bold transition-colors flex items-center gap-2 cursor-pointer"
                                     >
                                         <Trash2 className="w-3.5 h-3.5" />
                                         Clear History
@@ -494,32 +494,32 @@ export default function DashboardPage() {
                             {/* History Search & Filter Bar */}
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                                 <div className="relative flex-1">
-                                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
                                     <input
                                         type="text"
                                         value={historySearchQuery}
                                         onChange={(e) => setHistorySearchQuery(e.target.value)}
                                         placeholder="Search watch history..."
-                                        className="w-full bg-black border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-accent transition-colors font-medium"
+                                        className="w-full liquid-glass-input rounded-full pl-11 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-white/40 outline-none font-medium"
                                     />
                                 </div>
 
-                                <div className="flex items-center gap-1.5 bg-black p-1 rounded-xl border border-white/10 shrink-0">
+                                <div className="flex items-center gap-1 liquid-glass-track rounded-full p-1 shrink-0">
                                     <button
                                         onClick={() => setHistoryFilter('all')}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors ${historyFilter === 'all' ? 'bg-white/15 text-white' : 'text-white/50 hover:text-white'}`}
+                                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase transition-all cursor-pointer ${historyFilter === 'all' ? 'liquid-btn-accent text-white' : 'text-white/50 hover:text-white'}`}
                                     >
                                         All
                                     </button>
                                     <button
                                         onClick={() => setHistoryFilter('movie')}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors ${historyFilter === 'movie' ? 'bg-purple-500/20 text-purple-400' : 'text-white/50 hover:text-white'}`}
+                                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase transition-all cursor-pointer ${historyFilter === 'movie' ? 'liquid-btn-accent text-white' : 'text-white/50 hover:text-white'}`}
                                     >
                                         Movies
                                     </button>
                                     <button
                                         onClick={() => setHistoryFilter('tv')}
-                                        className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors ${historyFilter === 'tv' ? 'bg-green-500/20 text-green-400' : 'text-white/50 hover:text-white'}`}
+                                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase transition-all cursor-pointer ${historyFilter === 'tv' ? 'liquid-btn-accent text-white' : 'text-white/50 hover:text-white'}`}
                                     >
                                         TV Shows
                                     </button>
@@ -536,15 +536,11 @@ export default function DashboardPage() {
                                     filteredHistory.map((session) => (
                                         <div
                                             key={session.id}
-                                            className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-black/60 border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-all gap-4 group"
+                                            className="flex flex-col sm:flex-row sm:items-center justify-between p-4 liquid-glass-card rounded-2xl transition-all gap-4 group"
                                         >
                                             <div className="flex items-center gap-4 min-w-0">
-                                                <div className={`w-12 h-12 rounded-xl flex items-center justify-center border shrink-0 ${
-                                                        session.media_type === 'movie' 
-                                                        ? 'bg-purple-500/10 border-purple-500/20 text-purple-400' 
-                                                        : 'bg-green-500/10 border-green-500/20 text-green-400'
-                                                    }`}>
-                                                    {session.media_type === 'movie' ? <Film className="w-6 h-6" /> : <Tv className="w-6 h-6" />}
+                                                <div className="w-12 h-12 liquid-lens-avatar flex items-center justify-center shrink-0">
+                                                    {session.media_type === 'movie' ? <Film className="w-5 h-5 text-purple-400" /> : <Tv className="w-5 h-5 text-cyan-400" />}
                                                 </div>
                                                 <div className="min-w-0">
                                                     <div className="flex items-center gap-2">
@@ -558,7 +554,7 @@ export default function DashboardPage() {
                                                 </div>
                                             </div>
 
-                                            <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-white/5">
+                                            <div className="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-white/10">
                                                 <div className="flex flex-col items-start sm:items-end gap-1">
                                                     <div className="w-28 sm:w-32 h-2 bg-white/10 rounded-full overflow-hidden">
                                                         <div 
@@ -573,7 +569,7 @@ export default function DashboardPage() {
 
                                                 <Link
                                                     href={`/watch/${session.media_type}/${session.media_id}`}
-                                                    className="px-4 py-2 bg-accent text-white text-xs font-bold rounded-xl flex items-center gap-1.5 hover:bg-accent-light transition-colors shadow-md shadow-accent/20 shrink-0"
+                                                    className="px-4 py-2 liquid-btn-accent rounded-full text-white text-xs font-bold flex items-center gap-1.5 shrink-0"
                                                 >
                                                     <Play className="w-3.5 h-3.5 fill-white" />
                                                     Resume
@@ -588,10 +584,10 @@ export default function DashboardPage() {
 
                     {/* TAB 3: WATCHLIST */}
                     {activeTab === 'watchlist' && (
-                        <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-8 space-y-6">
-                            <div className="flex items-center justify-between pb-4 border-b border-white/5">
+                        <div className="liquid-glass-panel rounded-3xl p-5 sm:p-8 space-y-6 shadow-2xl">
+                            <div className="flex items-center justify-between pb-4 border-b border-white/10">
                                 <div>
-                                    <h2 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                                    <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
                                         <Bookmark className="w-5 h-5 text-accent" />
                                         Saved Watchlist
                                     </h2>
@@ -602,7 +598,7 @@ export default function DashboardPage() {
 
                                 <Link
                                     href="/watchlist"
-                                    className="px-3.5 py-2 bg-white/10 hover:bg-white text-white hover:text-black text-xs font-bold rounded-xl transition-colors"
+                                    className="px-4 py-2 liquid-glass-pill rounded-full text-white text-xs font-bold transition-all"
                                 >
                                     Full Watchlist Page
                                 </Link>
@@ -610,24 +606,24 @@ export default function DashboardPage() {
 
                             {watchlistItems.length === 0 ? (
                                 <div className="text-center py-16 space-y-3">
-                                    <div className="w-14 h-14 bg-white/5 rounded-full flex items-center justify-center mx-auto text-white/30">
+                                    <div className="w-16 h-16 liquid-lens-avatar flex items-center justify-center mx-auto text-white/40">
                                         <Bookmark className="w-6 h-6" />
                                     </div>
-                                    <p className="text-sm font-bold text-white/60">Your Watchlist is empty.</p>
+                                    <p className="text-sm font-bold text-white/70">Your Watchlist is empty.</p>
                                     <p className="text-xs text-white/40 max-w-sm mx-auto">
-                                        Browse movies or TV shows and click "+ Add to Watchlist" to save them here!
+                                        Browse movies or TV shows and click &quot;+ Add to Watchlist&quot; to save them here!
                                     </p>
                                     <Link
                                         href="/browse"
-                                        className="inline-block mt-2 px-6 py-2.5 bg-accent text-white text-xs font-bold rounded-xl hover:bg-accent-light transition-colors"
+                                        className="inline-block mt-2 px-6 py-2.5 liquid-btn-accent rounded-full text-white text-xs font-bold"
                                     >
-                                        Explore Movies & Shows
+                                        Explore Movies &amp; Shows
                                     </Link>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                                     {watchlistItems.map((item) => (
-                                        <div key={item.id} className="group relative bg-black/60 border border-white/5 rounded-2xl overflow-hidden hover:border-white/20 transition-all flex flex-col justify-between">
+                                        <div key={item.id} className="group relative liquid-glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
                                             <div className="aspect-[2/3] relative w-full overflow-hidden bg-black">
                                                 {item.poster_path ? (
                                                     <Image
@@ -643,7 +639,7 @@ export default function DashboardPage() {
                                                 )}
                                                 <button
                                                     onClick={() => handleRemoveWatchlistItem(item.id)}
-                                                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/70 text-white/60 hover:text-red-400 backdrop-blur-md transition-colors"
+                                                    className="absolute top-2 right-2 w-7 h-7 liquid-glass-pill rounded-full flex items-center justify-center text-white/75 hover:text-red-400 transition-colors cursor-pointer"
                                                     title="Remove from Watchlist"
                                                 >
                                                     <Trash2 className="w-3.5 h-3.5" />
@@ -653,7 +649,7 @@ export default function DashboardPage() {
                                                 <h4 className="font-bold text-xs text-white truncate">{item.title || item.name}</h4>
                                                 <Link
                                                     href={`/watch/${item.media_type || 'movie'}/${item.id}`}
-                                                    className="w-full mt-2 py-1.5 bg-accent/20 hover:bg-accent text-accent hover:text-white rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 transition-colors"
+                                                    className="w-full mt-2 py-1.5 liquid-btn-accent rounded-full text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-all"
                                                 >
                                                     <Play className="w-3 h-3 fill-current" /> Watch
                                                 </Link>
@@ -671,9 +667,9 @@ export default function DashboardPage() {
                             <div className="lg:col-span-2 space-y-6">
                                 
                                 {/* Edit Profile Form */}
-                                <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-8 space-y-6">
-                                    <div className="pb-4 border-b border-white/5">
-                                        <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                                <div className="liquid-glass-panel rounded-3xl p-5 sm:p-8 space-y-6 shadow-2xl">
+                                    <div className="pb-4 border-b border-white/10">
+                                        <h3 className="text-lg font-black text-white flex items-center gap-2">
                                             <User className="w-5 h-5 text-accent" />
                                             Profile Settings
                                         </h3>
@@ -681,7 +677,7 @@ export default function DashboardPage() {
                                     </div>
 
                                     {saveSuccessMsg && (
-                                        <div className="p-3.5 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-semibold flex items-center gap-2">
+                                        <div className="p-3.5 liquid-glass-card border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2 rounded-2xl">
                                             <Check className="w-4 h-4" />
                                             {saveSuccessMsg}
                                         </div>
@@ -695,7 +691,7 @@ export default function DashboardPage() {
                                                 value={displayName}
                                                 onChange={(e) => setDisplayName(e.target.value)}
                                                 placeholder="Your Display Name"
-                                                className="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-accent transition-colors font-medium"
+                                                className="w-full liquid-glass-input rounded-2xl px-4 py-3 text-sm text-white placeholder:text-white/25 focus:outline-none font-medium"
                                             />
                                         </div>
 
@@ -705,7 +701,7 @@ export default function DashboardPage() {
                                                 type="email"
                                                 value={user.email || ''}
                                                 disabled
-                                                className="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 text-sm text-white/40 cursor-not-allowed font-medium"
+                                                className="w-full liquid-glass-input rounded-2xl px-4 py-3 text-sm text-white/40 cursor-not-allowed font-medium opacity-70"
                                             />
                                             <p className="text-[11px] text-white/30 mt-1">Email address is managed by your authentication provider.</p>
                                         </div>
@@ -713,7 +709,7 @@ export default function DashboardPage() {
                                         <button
                                             type="submit"
                                             disabled={isSavingName}
-                                            className="px-6 py-3 bg-accent text-white text-xs font-bold rounded-xl hover:bg-accent-light transition-colors disabled:opacity-50 shadow-lg shadow-accent/20"
+                                            className="px-6 py-3 liquid-btn-accent rounded-full text-white text-xs font-bold transition-all disabled:opacity-50 cursor-pointer"
                                         >
                                             {isSavingName ? 'Saving...' : 'Save Profile Changes'}
                                         </button>
@@ -721,10 +717,10 @@ export default function DashboardPage() {
                                 </div>
 
                                 {/* Preferred Streaming Server */}
-                                <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-8 space-y-6">
-                                    <div className="pb-4 border-b border-white/5">
-                                        <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                                            <Tv className="w-5 h-5 text-blue-400" />
+                                <div className="liquid-glass-panel rounded-3xl p-5 sm:p-8 space-y-6 shadow-2xl">
+                                    <div className="pb-4 border-b border-white/10">
+                                        <h3 className="text-lg font-black text-white flex items-center gap-2">
+                                            <Tv className="w-5 h-5 text-cyan-400" />
                                             Default Streaming Server
                                         </h3>
                                         <p className="text-xs text-white/50 mt-1">Choose your preferred default video playback server</p>
@@ -740,17 +736,17 @@ export default function DashboardPage() {
                                             <button
                                                 key={server.id}
                                                 onClick={() => handleServerChange(server.id)}
-                                                className={`p-4 rounded-xl border text-left transition-all ${
+                                                className={`p-4 rounded-2xl text-left transition-all cursor-pointer ${
                                                     preferredServer === server.id
-                                                        ? 'bg-accent/15 border-accent text-white shadow-lg'
-                                                        : 'bg-black/40 border-white/10 text-white/60 hover:border-white/20'
+                                                        ? 'liquid-btn-accent text-white'
+                                                        : 'liquid-glass-card text-white/75 hover:text-white'
                                                 }`}
                                             >
                                                 <div className="flex items-center justify-between mb-1">
                                                     <h5 className="font-bold text-xs uppercase tracking-wide text-white">{server.name}</h5>
-                                                    {preferredServer === server.id && <Check className="w-4 h-4 text-accent" />}
+                                                    {preferredServer === server.id && <Check className="w-4 h-4 text-white" />}
                                                 </div>
-                                                <p className="text-[11px] text-white/50">{server.desc}</p>
+                                                <p className="text-[11px] opacity-80">{server.desc}</p>
                                             </button>
                                         ))}
                                     </div>
@@ -762,30 +758,30 @@ export default function DashboardPage() {
 
                             {/* Sidebar Security Details */}
                             <div className="space-y-6">
-                                <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-6 space-y-4">
-                                    <h3 className="font-bold text-base text-white flex items-center gap-2">
+                                <div className="liquid-glass-panel rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl">
+                                    <h3 className="font-black text-base text-white flex items-center gap-2">
                                         <Shield className="w-4 h-4 text-accent" />
                                         Account Security
                                     </h3>
 
                                     <div className="space-y-3">
-                                        <div className="p-3 bg-black/50 border border-white/5 rounded-xl">
+                                        <div className="p-3.5 liquid-glass-card rounded-2xl">
                                             <p className="text-[10px] font-extrabold uppercase text-white/40 tracking-wider">User ID</p>
                                             <p className="text-xs font-mono text-white/70 truncate mt-1">{user.id}</p>
                                         </div>
 
-                                        <div className="p-3 bg-black/50 border border-white/5 rounded-xl">
+                                        <div className="p-3.5 liquid-glass-card rounded-2xl">
                                             <p className="text-[10px] font-extrabold uppercase text-white/40 tracking-wider">Auth Status</p>
-                                            <p className="text-xs font-bold text-green-400 flex items-center gap-1.5 mt-1">
-                                                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                                                Active & Synchronized
+                                            <p className="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mt-1">
+                                                <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
+                                                Active &amp; Synchronized
                                             </p>
                                         </div>
                                     </div>
 
                                     <button 
                                         onClick={handleSignOut}
-                                        className="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold rounded-xl transition-colors border border-red-500/15 text-xs flex items-center justify-center gap-2 mt-4"
+                                        className="w-full py-3 liquid-glass-pill rounded-full text-red-400 hover:text-red-300 font-bold transition-all text-xs flex items-center justify-center gap-2 mt-4 cursor-pointer"
                                     >
                                         <LogOut className="w-4 h-4" />
                                         Sign Out of Account

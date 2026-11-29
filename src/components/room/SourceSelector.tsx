@@ -40,12 +40,12 @@ export default function SourceSelector({
             <button
                 onClick={() => !disabled && setIsOpen(!isOpen)}
                 disabled={disabled}
-                className="flex items-center gap-2 rounded-lg border border-border bg-bg-tertiary px-3 py-2 transition-colors hover:bg-bg-hover disabled:cursor-not-allowed disabled:opacity-50"
+                className="liquid-glass-pill flex items-center gap-2 rounded-full px-4 py-2 text-white transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                 title="Switch video source"
             >
-                <span className="text-lg">{activeSource.icon}</span>
-                <span className="text-sm font-medium">{activeSource.name}</span>
-                <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                <span className="text-base">{activeSource.icon}</span>
+                <span className="text-xs font-bold uppercase tracking-wider">{activeSource.name}</span>
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
             </button>
 
             {isOpen && (
@@ -57,9 +57,9 @@ export default function SourceSelector({
                         onClick={() => setIsOpen(false)}
                     />
 
-                    <div className="absolute left-0 top-full z-50 mt-2 w-80 overflow-hidden rounded-lg border border-border bg-bg-card shadow-lg">
-                        <div className="p-2">
-                            <p className="mb-1 px-2 py-1 text-xs text-text-muted">
+                    <div className="absolute right-0 bottom-full mb-2 lg:bottom-auto lg:top-full lg:mb-0 lg:mt-2 z-50 w-80 overflow-hidden rounded-3xl liquid-glass-panel shadow-2xl">
+                        <div className="p-2 max-h-80 overflow-y-auto no-scrollbar">
+                            <p className="mb-1.5 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/40">
                                 Switch Video Source
                             </p>
 
@@ -67,31 +67,31 @@ export default function SourceSelector({
                                 <button
                                     key={source.id}
                                     onClick={() => handleSelect(source.id)}
-                                    className={`w-full rounded-lg px-3 py-2.5 text-left transition-colors ${
+                                    className={`w-full rounded-2xl px-3 py-2.5 text-left transition-all mb-1 cursor-pointer ${
                                         source.id === activeSourceId
-                                            ? 'bg-accent text-white'
-                                            : 'hover:bg-bg-hover'
+                                            ? 'liquid-btn-accent rounded-2xl text-white'
+                                            : 'hover:bg-white/10 text-white/85'
                                     }`}
                                 >
                                     <div className="flex items-start gap-3">
-                                        <span className="text-2xl">{source.icon}</span>
+                                        <span className="text-xl shrink-0">{source.icon}</span>
                                         <div className="min-w-0 flex-1">
                                             <div className="mb-0.5 flex items-center gap-2">
-                                                <span className="text-sm font-semibold">{source.name}</span>
+                                                <span className="text-xs font-bold uppercase tracking-wide">{source.name}</span>
                                                 {source.id === activeSourceId && (
-                                                    <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs">
+                                                    <span className="rounded-full bg-black/30 px-2 py-0.5 text-[9px] font-black uppercase">
                                                         Active
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="mb-1 text-xs text-text-secondary">
+                                            <p className="mb-1.5 text-[11px] opacity-75">
                                                 {source.description}
                                             </p>
                                             <div className="flex flex-wrap gap-1">
                                                 {source.features.map(feature => (
                                                     <span
                                                         key={feature}
-                                                        className="rounded bg-bg-secondary px-1.5 py-0.5 text-xs"
+                                                        className="rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-medium"
                                                     >
                                                         {feature}
                                                     </span>
@@ -103,9 +103,9 @@ export default function SourceSelector({
                             ))}
                         </div>
 
-                        <div className="border-t border-border bg-bg-secondary px-3 py-2">
-                            <p className="text-xs text-text-muted">
-                                Different sources may have different languages and quality.
+                        <div className="border-t border-white/10 bg-black/20 px-4 py-2.5">
+                            <p className="text-[11px] text-white/45 font-medium">
+                                Different sources may offer different languages and quality.
                             </p>
                         </div>
                     </div>

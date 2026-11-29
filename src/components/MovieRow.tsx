@@ -37,14 +37,14 @@ export default function MovieRow({ title, movies, mediaType = 'movie' }: MovieRo
                         <button 
                             onClick={() => scroll('left')} 
                             aria-label="Scroll left"
-                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
+                            className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button 
                             onClick={() => scroll('right')} 
                             aria-label="Scroll right"
-                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
+                            className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
@@ -95,7 +95,7 @@ function MovieCard({ movie, mediaType }: { movie: Movie; mediaType: 'movie' | 't
 
                 {/* Rating Badge (Top Left) */}
                 {movie.vote_average > 0 && (
-                    <div className="absolute top-2.5 left-2.5 liquid-glass-pill flex items-center gap-1 px-2 py-0.5 text-[10px] sm:text-[11px] font-black text-white shadow-md z-10">
+                    <div className="absolute top-2.5 left-2.5 liquid-glass-pill rounded-full flex items-center gap-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black text-white shadow-md z-10">
                         <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
                         <span>{movie.vote_average.toFixed(1)}</span>
                     </div>
@@ -103,23 +103,23 @@ function MovieCard({ movie, mediaType }: { movie: Movie; mediaType: 'movie' | 't
 
                 {/* Type Pill (Top Right) */}
                 <div className="absolute top-2.5 right-2.5 z-10">
-                    <span className="liquid-glass-pill px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/90">
+                    <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/90 inline-block">
                         {type === 'movie' ? 'Movie' : 'Series'}
                     </span>
                 </div>
 
                 {/* Center Hover Play Overlay (Liquid Ruby Orb) */}
                 <div 
-                    className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10"
+                    className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10"
                 >
-                    <div className="w-12 h-12 rounded-full liquid-btn-accent text-white flex items-center justify-center shadow-[0_0_24px_rgba(229,9,20,0.7)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                    <div className="w-12 h-12 rounded-full liquid-btn-accent text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300">
                         <Play className="w-5 h-5 fill-white ml-0.5" />
                     </div>
                 </div>
 
                 {/* Watchlist Quick Action (Bottom Right) */}
                 <div 
-                    className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20 liquid-glass-pill p-1"
+                    className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20"
                     onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

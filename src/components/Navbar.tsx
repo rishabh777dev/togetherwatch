@@ -182,7 +182,7 @@ export default function Navbar() {
                         </Link>
                         <Link
                             href="/watch-together"
-                            className="liquid-glass-pill px-3 py-1 text-accent hover:text-white transition-all font-bold whitespace-nowrap text-xs xl:text-sm border-accent/35 shadow-[0_0_15px_rgba(229,9,20,0.15)] flex items-center gap-1.5"
+                            className="liquid-glass-pill rounded-full px-3.5 py-1.5 text-accent hover:text-white transition-all font-bold whitespace-nowrap text-xs xl:text-sm border-accent/30 flex items-center gap-1.5"
                         >
                             Watch Together
                         </Link>
@@ -209,24 +209,25 @@ export default function Navbar() {
                                             }
                                         }}
                                         placeholder="Search movies, shows..."
-                                        className="w-48 md:w-64 px-4 py-2 bg-white/5 border border-white/15 rounded-xl
-                             text-sm text-white placeholder:text-white/40 outline-none
-                             focus:border-accent transition-colors"
+                                        className="w-44 md:w-64 px-4 py-1.5 liquid-glass-input rounded-full
+                             text-sm text-white placeholder:text-white/40 outline-none"
                                         autoFocus
                                     />
                                     <button
                                         onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}
-                                        className="ml-2 p-2 hover:bg-white/10 rounded-xl transition-colors"
+                                        className="ml-2 w-9 h-9 liquid-glass-pill rounded-full flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+                                        aria-label="Close search"
                                     >
-                                        <X className="w-5 h-5" />
+                                        <X className="w-4 h-4" />
                                     </button>
                                 </div>
                             ) : (
                                 <button
                                     onClick={() => setIsSearchOpen(true)}
-                                    className="p-2 hover:bg-white/10 rounded-xl transition-colors"
+                                    className="w-9 h-9 liquid-glass-pill rounded-full flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+                                    aria-label="Search"
                                 >
-                                    <Search className="w-5 h-5" />
+                                    <Search className="w-4 h-4" />
                                 </button>
                             )}
 
@@ -346,7 +347,7 @@ export default function Navbar() {
                                         {/* Desktop Sign In Button */}
                                         <Link
                                             href="/login"
-                                            className="hidden sm:flex items-center gap-1.5 px-4 py-2 liquid-btn-accent rounded-full transition-all text-white text-xs xl:text-[13px] font-bold whitespace-nowrap shadow-lg"
+                                            className="hidden sm:flex items-center gap-1.5 px-4 py-2 liquid-btn-accent rounded-full transition-all text-white text-xs xl:text-[13px] font-bold whitespace-nowrap"
                                         >
                                             <LogIn className="w-3.5 h-3.5" />
                                             <span>Sign In</span>
@@ -370,9 +371,10 @@ export default function Navbar() {
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="lg:hidden p-2 hover:bg-white/10 rounded-xl transition-colors"
+                            className="lg:hidden w-9 h-9 liquid-glass-pill rounded-full flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+                            aria-label="Toggle Menu"
                         >
-                            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>
                     </div>
                 </div>
@@ -380,18 +382,18 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden liquid-glass-panel border-t border-white/10 animate-slide-down">
-                    <div className="px-4 py-4 space-y-1">
+                <div className="lg:hidden mx-3 mt-2 liquid-glass-panel rounded-3xl animate-slide-down overflow-hidden">
+                    <div className="px-3 py-3 space-y-1">
                         <Link
                             href="/"
-                            className="block px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors"
+                            className="block px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-medium"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Home
                         </Link>
                         <Link
                             href="/browse"
-                            className="block px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors"
+                            className="block px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-medium"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Browse
@@ -401,7 +403,7 @@ export default function Navbar() {
                         <div>
                             <button
                                 onClick={() => setIsMobileGenresOpen(!isMobileGenresOpen)}
-                                className="w-full flex items-center justify-between px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors text-left"
+                                className="w-full flex items-center justify-between px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-left text-sm font-medium"
                             >
                                 <span>Genre</span>
                                 {isMobileGenresOpen ? (
@@ -411,12 +413,12 @@ export default function Navbar() {
                                 )}
                             </button>
                             {isMobileGenresOpen && (
-                                <div className="pl-6 pr-4 py-1 grid grid-cols-2 gap-1 bg-black/10 rounded-lg">
+                                <div className="pl-4 pr-2 py-1.5 grid grid-cols-2 gap-1 bg-white/[0.03] rounded-2xl my-1">
                                     {NAVBAR_GENRES.map((g) => (
                                         <Link
                                             key={g.id}
                                             href={`/browse?genre=${g.id}`}
-                                            className="block px-3 py-2 text-sm text-text-secondary hover:text-white rounded-md transition-colors"
+                                            className="block px-3 py-2 text-xs text-white/75 hover:text-white hover:bg-white/10 rounded-xl transition-colors"
                                             onClick={() => {
                                                 setIsMobileMenuOpen(false);
                                                 setIsMobileGenresOpen(false);
@@ -433,7 +435,7 @@ export default function Navbar() {
                         <div>
                             <button
                                 onClick={() => setIsMobileOttOpen(!isMobileOttOpen)}
-                                className="w-full flex items-center justify-between px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors text-left"
+                                className="w-full flex items-center justify-between px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-left text-sm font-medium"
                             >
                                 <span>OTT Platforms</span>
                                 {isMobileOttOpen ? (
@@ -443,12 +445,12 @@ export default function Navbar() {
                                 )}
                             </button>
                             {isMobileOttOpen && (
-                                <div className="pl-6 pr-4 py-1 grid grid-cols-1 gap-1 bg-black/10 rounded-lg">
+                                <div className="pl-4 pr-2 py-1.5 grid grid-cols-1 gap-1 bg-white/[0.03] rounded-2xl my-1">
                                     {NAVBAR_PROVIDERS.map((p) => (
                                         <Link
                                             key={p.id}
                                             href={`/browse?provider=${p.id}`}
-                                            className="block px-3 py-2 text-sm text-text-secondary hover:text-white rounded-md transition-colors"
+                                            className="block px-3 py-2 text-xs text-white/75 hover:text-white hover:bg-white/10 rounded-xl transition-colors"
                                             onClick={() => {
                                                 setIsMobileMenuOpen(false);
                                                 setIsMobileOttOpen(false);
@@ -463,28 +465,28 @@ export default function Navbar() {
 
                         <Link
                             href="/browse?type=movie"
-                            className="block px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors"
+                            className="block px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-medium"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Movies
                         </Link>
                         <Link
                             href="/browse?type=tv"
-                            className="block px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors"
+                            className="block px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-medium"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             TV Shows
                         </Link>
                         <Link
                             href="/watchlist"
-                            className="block px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors"
+                            className="block px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-medium"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Watchlist
                         </Link>
                         <Link
                             href="/watch-together"
-                            className="block px-4 py-3 text-accent hover:bg-bg-hover rounded-lg transition-colors font-medium"
+                            className="block px-4 py-2.5 text-accent hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-bold"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
                             Watch Together
@@ -495,13 +497,13 @@ export default function Navbar() {
                             <InstallAppButton variant="mobile" onInstalled={() => setIsMobileMenuOpen(false)} />
                         </div>
 
-                        <hr className="border-border my-2" />
+                        <hr className="border-white/10 my-2" />
                         
                         {isInitialized && user ? (
                             <>
                                 <Link
                                     href="/dashboard"
-                                    className="block px-4 py-3 text-text-secondary hover:text-white hover:bg-bg-hover rounded-lg transition-colors"
+                                    className="block px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-2xl transition-colors text-sm font-medium"
                                     onClick={() => setIsMobileMenuOpen(false)}
                                 >
                                     Dashboard
@@ -511,7 +513,7 @@ export default function Navbar() {
                                         handleLogout();
                                         setIsMobileMenuOpen(false);
                                     }}
-                                    className="w-full text-left px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                                    className="w-full text-left px-4 py-2.5 text-red-400 hover:bg-red-500/10 rounded-2xl transition-colors text-sm font-medium"
                                 >
                                     Sign Out
                                 </button>
@@ -519,7 +521,7 @@ export default function Navbar() {
                         ) : (
                             <Link
                                 href="/login"
-                                className="block px-4 py-3 bg-accent text-white rounded-lg text-center font-medium"
+                                className="block px-4 py-3 liquid-btn-accent text-white rounded-full text-center font-bold text-sm"
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 Sign In

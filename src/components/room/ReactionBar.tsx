@@ -52,12 +52,12 @@ export default function ReactionBar({ roomId }: ReactionBarProps) {
             </div>
 
             {/* Reaction Bar */}
-            <div className="flex items-center justify-center gap-1 py-3 px-4 bg-bg-secondary border-t border-border">
+            <div className="flex items-center justify-center gap-2 py-3 px-4 liquid-glass-panel rounded-full mx-auto w-fit">
                 {emojis.map((emoji) => (
                     <button
                         key={emoji}
                         onClick={() => sendReaction(emoji)}
-                        className="p-3 hover:bg-bg-hover rounded-xl transition-all hover:scale-110 active:scale-95 text-2xl"
+                        className="w-10 h-10 liquid-glass-pill rounded-full flex items-center justify-center hover:scale-115 active:scale-95 text-xl transition-transform cursor-pointer"
                     >
                         {emoji}
                     </button>

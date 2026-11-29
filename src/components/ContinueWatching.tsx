@@ -148,14 +148,14 @@ export default function ContinueWatching() {
                         <button
                             onClick={() => scroll('left')}
                             aria-label="Scroll left"
-                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
+                            className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button
                             onClick={() => scroll('right')}
                             aria-label="Scroll right"
-                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
+                            className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/75 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
@@ -192,7 +192,7 @@ export default function ContinueWatching() {
 
                                 {/* Season & Episode Badge for Series */}
                                 {item.media_type === 'tv' && (item.season || item.episode) && (
-                                    <div className="absolute top-2 left-2 liquid-glass-pill px-2.5 py-0.5 text-[10px] font-black uppercase text-accent z-20">
+                                    <div className="absolute top-2.5 left-2.5 liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase text-white z-20">
                                         S{item.season || 1} E{item.episode || 1}
                                     </div>
                                 )}
@@ -201,14 +201,14 @@ export default function ContinueWatching() {
                                 <button
                                     onClick={(e) => handleRemove(e, item.media_id, item.media_type)}
                                     aria-label="Remove from continue watching"
-                                    className="absolute top-2 right-2 liquid-glass-pill p-1.5 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer"
+                                    className="absolute top-2 right-2 liquid-glass-pill rounded-full w-7 h-7 flex items-center justify-center text-white/80 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer"
                                 >
                                     <X className="w-3.5 h-3.5" />
                                 </button>
 
                                 {/* Play Overlay */}
                                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                                    <div className="w-11 h-11 rounded-full liquid-btn-accent text-white flex items-center justify-center shadow-[0_0_20px_rgba(229,9,20,0.7)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                    <div className="w-11 h-11 rounded-full liquid-btn-accent text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300">
                                         <Play className="w-5 h-5 fill-white ml-0.5" />
                                     </div>
                                 </div>

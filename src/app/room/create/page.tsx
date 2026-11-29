@@ -272,9 +272,9 @@ function CreateRoomModal() {
                         <Loader2 className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-white/30" />
                     </div>
                 ) : selectedMedia ? (
-                    <div className="flex items-center justify-between p-3 sm:p-4 bg-[#141414] border border-white/5 rounded-xl">
+                    <div className="flex items-center justify-between p-3 sm:p-4 liquid-glass-card rounded-2xl">
                         <div className="flex items-center gap-3 sm:gap-4">
-                            <div className="w-12 sm:w-16 h-16 sm:h-24 rounded-lg overflow-hidden bg-black relative border border-white/10 shrink-0">
+                            <div className="w-12 sm:w-16 h-16 sm:h-24 rounded-xl overflow-hidden bg-black relative border border-white/10 shrink-0">
                                 {selectedMedia.poster_path ? (
                                     <Image
                                         src={getImageUrl(selectedMedia.poster_path, 'w185')!}
@@ -298,7 +298,7 @@ function CreateRoomModal() {
                         </div>
                         <button
                             onClick={() => setSelectedMedia(null)}
-                            className="p-2 sm:p-3 text-white/40 hover:text-white bg-white/5 hover:bg-white/10 rounded-lg transition-colors border border-transparent hover:border-white/10"
+                            className="w-9 h-9 liquid-glass-pill rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer"
                             title="Choose a different movie/show"
                         >
                             <Edit2 className="w-4 h-4" />
@@ -307,29 +307,29 @@ function CreateRoomModal() {
                 ) : (
                     <div className="relative z-50">
                         <div className="relative">
-                            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-white/40" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-white/40 z-10" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search for a movie or TV show to watch..."
-                                className="w-full bg-[#111] border border-white/10 rounded-xl pl-10 sm:pl-12 pr-10 sm:pr-12 py-3 sm:py-4 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-accent transition-colors font-medium shadow-inner"
+                                className="w-full liquid-glass-input rounded-2xl pl-11 sm:pl-12 pr-10 sm:pr-12 py-3 sm:py-4 text-xs sm:text-sm text-white placeholder:text-white/40 outline-none font-medium"
                             />
                             {isSearching && (
-                                <Loader2 className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-accent animate-spin" />
+                                <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-accent animate-spin z-10" />
                             )}
                         </div>
 
                         {/* Search Results Dropdown */}
                         {searchResults.length > 0 && (
-                            <div ref={listRef} className="absolute left-0 right-0 top-full mt-2 bg-[#111] border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.8)] max-h-80 overflow-y-auto z-50 p-2">
+                            <div ref={listRef} className="absolute left-0 right-0 top-full mt-2 liquid-glass-panel rounded-2xl shadow-2xl max-h-80 overflow-y-auto z-50 p-2">
                                     {searchResults.map((result) => (
                                       <button
                                         key={`${result.media_type || 'movie'}:${result.id}`}
                                         onClick={() => handleSelectMedia(result)}
-                                        className="w-full flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 hover:bg-white/5 rounded-lg transition-colors text-left group"
+                                        className="w-full flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 hover:bg-white/10 rounded-xl transition-colors text-left group"
                                     >
-                                        <div className="w-10 sm:w-12 h-14 sm:h-16 bg-black rounded overflow-hidden relative border border-white/5 flex-shrink-0">
+                                        <div className="w-10 sm:w-12 h-14 sm:h-16 bg-black rounded-lg overflow-hidden relative border border-white/10 flex-shrink-0">
                                             {result.poster_path ? (
                                                 <Image
                                                     src={getImageUrl(result.poster_path, 'w92')!}
@@ -368,15 +368,15 @@ function CreateRoomModal() {
                             type="text"
                             value={roomName}
                             onChange={(e) => setRoomNameLocal(e.target.value)}
-                            className="w-full bg-[#111] border border-white/10 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-accent transition-colors font-medium"
+                            className="w-full liquid-glass-input rounded-2xl px-4 py-3 sm:py-3.5 text-xs sm:text-sm text-white placeholder:text-white/25 outline-none font-medium"
                             placeholder="Captain America: Civil War"
                         />
                     </div>
 
                     {/* Checkbox */}
-                    <div className="flex items-center gap-3 p-3 sm:p-4 bg-[#111] border border-white/10 rounded-xl cursor-pointer hover:bg-white/5 transition-colors" onClick={() => setIsPublic(!isPublic)}>
-                        <div className={`w-4 h-4 sm:w-5 sm:h-5 rounded border flex items-center justify-center transition-colors shrink-0 ${isPublic ? 'bg-accent border-accent' : 'bg-transparent border-white/30'}`}>
-                            {isPublic && <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 bg-white rounded-sm" />}
+                    <div className="flex items-center gap-3 p-3.5 sm:p-4 liquid-glass-card rounded-2xl cursor-pointer transition-all" onClick={() => setIsPublic(!isPublic)}>
+                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${isPublic ? 'bg-accent border-accent' : 'bg-transparent border-white/30'}`}>
+                            {isPublic && <div className="w-2.5 h-2.5 bg-white rounded-sm" />}
                         </div>
                         <div>
                             <h4 className="text-xs sm:text-sm font-bold text-white">List publicly on directory</h4>
@@ -391,7 +391,7 @@ function CreateRoomModal() {
                             type="text"
                             value={roomCode}
                             onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                            className="w-full bg-[#111] border border-white/10 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-accent transition-colors font-mono tracking-widest uppercase"
+                            className="w-full liquid-glass-input rounded-2xl px-4 py-3 sm:py-3.5 text-xs sm:text-sm text-white placeholder:text-white/25 outline-none font-mono tracking-widest uppercase"
                             placeholder="Leave blank for random code"
                         />
                         <p className="text-[11px] sm:text-xs text-white/40 mt-1.5 font-medium pl-1">Share this password with friends you want to invite.</p>

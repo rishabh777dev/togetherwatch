@@ -44,7 +44,7 @@ export default function WatchlistPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
                     <div className="flex items-center justify-between mb-8">
                         <div>
-                            <div className="inline-flex items-center gap-2 liquid-glass-pill px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent mb-3">
+                            <div className="inline-flex items-center gap-2 liquid-glass-pill rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent mb-3">
                                 <Bookmark className="w-3.5 h-3.5 text-accent" />
                                 Personal Library
                             </div>
@@ -63,7 +63,7 @@ export default function WatchlistPage() {
                                         clearWatchlist();
                                     }
                                 }}
-                                className="liquid-glass-pill text-red-400 hover:text-red-300 flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+                                className="liquid-glass-pill rounded-full text-red-400 hover:text-red-300 flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                             >
                                 <Trash2 className="w-4 h-4" />
                                 Clear All
@@ -81,7 +81,7 @@ export default function WatchlistPage() {
                             <p className="text-text-secondary mb-6 text-sm max-w-md mx-auto font-medium">
                                 Start bookmarking movies and TV shows to create your personal fluid glass cinema queue.
                             </p>
-                            <Link href="/browse" className="liquid-btn-accent inline-flex items-center gap-2 px-6 py-3 text-sm font-bold cursor-pointer">
+                            <Link href="/browse" className="liquid-btn-accent rounded-full inline-flex items-center gap-2 px-6 py-3 text-sm font-bold cursor-pointer">
                                 Browse Titles
                             </Link>
                         </div>
@@ -104,27 +104,27 @@ export default function WatchlistPage() {
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent 
                                                           opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
                                                 <div className="flex items-center gap-1.5 mb-2.5">
-                                                    <span className="liquid-glass-pill px-2 py-0.5 text-[10px] font-bold text-white">
+                                                    <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
                                                         {item.media_type === 'tv' ? 'TV' : 'Movie'}
                                                     </span>
                                                     {item.vote_average > 0 && (
-                                                        <span className="liquid-glass-pill flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-yellow-400">
+                                                        <span className="liquid-glass-pill rounded-full flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-bold text-yellow-400">
                                                             <Star className="w-2.5 h-2.5 fill-yellow-400" />
                                                             {item.vote_average.toFixed(1)}
                                                         </span>
                                                     )}
                                                 </div>
                                                 <div className="flex gap-2">
-                                                    <span className="flex-1 liquid-btn-accent text-white text-xs 
-                                                                   py-2 px-3 rounded-full flex items-center justify-center gap-1 font-bold shadow-md">
+                                                    <span className="flex-1 liquid-btn-accent rounded-full text-white text-xs 
+                                                                   py-2 px-3 flex items-center justify-center gap-1 font-bold">
                                                         <Play className="w-3 h-3 fill-white" />
                                                         Watch
                                                     </span>
                                                     <button
                                                         onClick={(e) => handleWatchTogether(e, item.id, item.media_type)}
                                                         title="Watch Party"
-                                                        className="liquid-glass-pill text-white text-xs 
-                                                                 p-2 rounded-full flex items-center justify-center cursor-pointer"
+                                                        className="liquid-glass-pill rounded-full text-white text-xs 
+                                                                 w-8 h-8 flex items-center justify-center cursor-pointer"
                                                     >
                                                         <Users className="w-3.5 h-3.5 text-accent" />
                                                     </button>
@@ -132,7 +132,7 @@ export default function WatchlistPage() {
                                             </div>
 
                                             {/* Remove Button */}
-                                            <div className="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity z-20 liquid-glass-pill p-1">
+                                            <div className="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                                                 <WatchlistButton
                                                     item={{
                                                         id: item.id,

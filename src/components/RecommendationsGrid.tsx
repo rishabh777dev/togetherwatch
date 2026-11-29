@@ -51,20 +51,20 @@ export default function RecommendationsGrid({ recommendations, currentType }: Re
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-60 group-hover:opacity-40 transition-opacity pointer-events-none"></div>
 
                                 {movie.vote_average > 0 && (
-                                    <div className="absolute top-2.5 left-2.5 liquid-glass-pill flex items-center gap-1 px-2 py-0.5 text-[10px] sm:text-[11px] font-black text-white shadow-md z-10">
+                                    <div className="absolute top-2.5 left-2.5 liquid-glass-pill rounded-full flex items-center gap-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black text-white shadow-md z-10">
                                         <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
                                         <span>{movie.vote_average.toFixed(1)}</span>
                                     </div>
                                 )}
 
                                 <div className="absolute top-2.5 right-2.5 z-10">
-                                    <span className="liquid-glass-pill px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/90">
+                                    <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/90 inline-block">
                                         {type === 'movie' ? 'Movie' : 'Series'}
                                     </span>
                                 </div>
 
-                                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
-                                    <div className="w-10 h-10 rounded-full liquid-btn-accent text-white flex items-center justify-center shadow-[0_0_20px_rgba(229,9,20,0.7)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10">
+                                    <div className="w-10 h-10 rounded-full liquid-btn-accent text-white flex items-center justify-center transform scale-75 group-hover:scale-100 transition-transform duration-300">
                                         <Play className="w-4 h-4 fill-white ml-0.5" />
                                     </div>
                                 </div>

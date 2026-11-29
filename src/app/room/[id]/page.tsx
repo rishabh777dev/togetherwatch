@@ -373,7 +373,7 @@ export default function RoomPage() {
 
                 <div className="w-full max-w-md relative z-10">
                     <div className="liquid-glass-panel rounded-[2rem] p-8 text-center shadow-2xl">
-                        <div className="w-16 h-16 rounded-full liquid-glass-pill flex items-center justify-center text-accent mx-auto mb-6 border-accent/30 shadow-[0_0_20px_rgba(229,9,20,0.3)]">
+                        <div className="w-16 h-16 rounded-full liquid-lens-avatar flex items-center justify-center text-accent mx-auto mb-6">
                             <User className="w-8 h-8" />
                         </div>
                         <h1 className="text-2xl font-black mb-2 text-white">Join Watch Party</h1>
@@ -386,12 +386,12 @@ export default function RoomPage() {
                                 placeholder="Display Name"
                                 maxLength={20}
                                 autoFocus
-                                className="w-full liquid-glass-pill rounded-2xl px-5 py-3.5 text-white placeholder:text-white/30 focus:outline-none focus:border-accent text-center text-lg font-bold transition-all"
+                                className="w-full liquid-glass-input rounded-2xl px-5 py-3.5 text-white placeholder:text-white/30 focus:outline-none text-center text-lg font-bold"
                             />
                             <button 
                                 type="submit" 
                                 disabled={userName.trim().length < 2} 
-                                className="w-full py-3.5 liquid-btn-accent text-white font-black text-sm uppercase tracking-wider rounded-full shadow-lg disabled:opacity-40 cursor-pointer"
+                                className="w-full py-3.5 liquid-btn-accent text-white font-black text-sm uppercase tracking-wider rounded-full disabled:opacity-40 cursor-pointer"
                             >
                                 Enter Room
                             </button>
@@ -499,8 +499,8 @@ export default function RoomPage() {
 
             {shouldPromptGuestToJoin && (
                 <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur-md px-4">
-                    <div className="w-full max-w-md liquid-glass-panel rounded-[2rem] p-7 text-center shadow-[0_25px_80px_rgba(0,0,0,0.8)]">
-                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full liquid-glass-pill border-accent/30 text-accent shadow-[0_0_25px_rgba(229,9,20,0.4)]">
+                    <div className="w-full max-w-md liquid-glass-panel rounded-[2rem] p-7 text-center shadow-2xl">
+                        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full liquid-lens-avatar text-accent">
                             <ScreenShare className="h-8 w-8" />
                         </div>
                         <h2 className="text-xl font-black uppercase tracking-wide text-white">

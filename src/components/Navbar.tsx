@@ -85,7 +85,7 @@ export default function Navbar() {
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
-                  ${isScrolled ? 'glass' : 'bg-gradient-to-b from-bg-primary to-transparent'}`}
+                  ${isScrolled ? 'liquid-navbar' : 'bg-gradient-to-b from-[#070709]/95 via-[#070709]/60 to-transparent'}`}
         >
             <nav className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12">
                 <div className="flex items-center justify-between h-16 md:h-20">
@@ -127,12 +127,12 @@ export default function Navbar() {
                                 <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/genre:rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-48 opacity-0 invisible group-hover/genre:opacity-100 group-hover/genre:visible transition-all duration-200 z-50">
-                                <div className="bg-[#0b0b0b]/95 border border-white/10 rounded-2xl p-2 shadow-2xl backdrop-blur-md grid grid-cols-1 gap-0.5">
+                                <div className="liquid-glass-panel rounded-2xl p-2 shadow-2xl grid grid-cols-1 gap-0.5">
                                     {NAVBAR_GENRES.map((g) => (
                                         <Link
                                             key={g.id}
                                             href={`/browse?genre=${g.id}`}
-                                            className="block px-3.5 py-2 text-sm text-text-secondary hover:text-white hover:bg-white/5 rounded-xl transition-colors"
+                                            className="block px-3.5 py-2 text-sm text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all"
                                         >
                                             {g.name}
                                         </Link>
@@ -148,12 +148,12 @@ export default function Navbar() {
                                 <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/ott:rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-48 opacity-0 invisible group-hover/ott:opacity-100 group-hover/ott:visible transition-all duration-200 z-50">
-                                <div className="bg-[#0b0b0b]/95 border border-white/10 rounded-2xl p-2 shadow-2xl backdrop-blur-md grid grid-cols-1 gap-0.5">
+                                <div className="liquid-glass-panel rounded-2xl p-2 shadow-2xl grid grid-cols-1 gap-0.5">
                                     {NAVBAR_PROVIDERS.map((p) => (
                                         <Link
                                             key={p.id}
                                             href={`/browse?provider=${p.id}`}
-                                            className="block px-3.5 py-2 text-sm text-text-secondary hover:text-white hover:bg-white/5 rounded-xl transition-colors"
+                                            className="block px-3.5 py-2 text-sm text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition-all"
                                         >
                                             {p.name}
                                         </Link>
@@ -182,7 +182,7 @@ export default function Navbar() {
                         </Link>
                         <Link
                             href="/watch-together"
-                            className="px-2.5 xl:px-3.5 py-1.5 text-accent hover:text-accent-light transition-colors font-semibold whitespace-nowrap"
+                            className="liquid-glass-pill px-3 py-1 text-accent hover:text-white transition-all font-bold whitespace-nowrap text-xs xl:text-sm border-accent/35 shadow-[0_0_15px_rgba(229,9,20,0.15)] flex items-center gap-1.5"
                         >
                             Watch Together
                         </Link>
@@ -209,14 +209,14 @@ export default function Navbar() {
                                             }
                                         }}
                                         placeholder="Search movies, shows..."
-                                        className="w-48 md:w-64 px-4 py-2 bg-bg-secondary border border-border rounded-lg
-                             text-sm placeholder:text-text-muted outline-none
+                                        className="w-48 md:w-64 px-4 py-2 bg-white/5 border border-white/15 rounded-xl
+                             text-sm text-white placeholder:text-white/40 outline-none
                              focus:border-accent transition-colors"
                                         autoFocus
                                     />
                                     <button
                                         onClick={() => { setIsSearchOpen(false); setSearchQuery(''); }}
-                                        className="ml-2 p-2 hover:bg-bg-hover rounded-lg transition-colors"
+                                        className="ml-2 p-2 hover:bg-white/10 rounded-xl transition-colors"
                                     >
                                         <X className="w-5 h-5" />
                                     </button>
@@ -224,7 +224,7 @@ export default function Navbar() {
                             ) : (
                                 <button
                                     onClick={() => setIsSearchOpen(true)}
-                                    className="p-2 hover:bg-bg-hover rounded-lg transition-colors"
+                                    className="p-2 hover:bg-white/10 rounded-xl transition-colors"
                                 >
                                     <Search className="w-5 h-5" />
                                 </button>
@@ -232,7 +232,7 @@ export default function Navbar() {
 
                             {/* Search Results Dropdown */}
                             {isSearchOpen && searchQuery.trim() && (
-                                <div className="absolute right-0 mt-2 w-80 md:w-96 bg-[#0b0b0b]/98 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-md overflow-hidden z-50 animate-slide-up">
+                                <div className="absolute right-0 mt-2 w-80 md:w-96 liquid-glass-panel rounded-2xl shadow-2xl overflow-hidden z-50 animate-slide-up">
                                     {isSearching ? (
                                         <div className="flex items-center justify-center py-6 text-sm text-text-secondary">
                                             <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
@@ -258,9 +258,9 @@ export default function Navbar() {
                                                             setIsSearchOpen(false);
                                                             setSearchQuery('');
                                                         }}
-                                                        className="flex items-center gap-3 p-2 hover:bg-white/5 rounded-xl transition-colors group text-left"
+                                                        className="flex items-center gap-3 p-2 hover:bg-white/10 rounded-xl transition-all group text-left"
                                                     >
-                                                        <div className="relative w-10 h-14 bg-bg-tertiary rounded-lg overflow-hidden flex-shrink-0">
+                                                        <div className="relative w-10 h-14 bg-white/5 rounded-lg overflow-hidden flex-shrink-0 border border-white/10">
                                                             <Image
                                                                 src={getImageUrl(imgPath, 'w92')}
                                                                 alt={title}
@@ -274,12 +274,12 @@ export default function Navbar() {
                                                                 {title}
                                                             </h4>
                                                             <p className="text-xs text-text-secondary mt-0.5 flex items-center gap-2">
-                                                                <span className="px-1.5 py-0.5 rounded bg-white/10 uppercase text-[9px] font-bold text-white tracking-wide">
+                                                                <span className="px-1.5 py-0.5 rounded liquid-glass-pill uppercase text-[9px] font-bold text-white tracking-wide">
                                                                     {type}
                                                                 </span>
                                                                 {releaseYear && <span>{releaseYear}</span>}
                                                                 {item.vote_average > 0 && (
-                                                                    <span className="text-yellow-500 font-medium">
+                                                                    <span className="text-yellow-400 font-medium">
                                                                         ★ {item.vote_average.toFixed(1)}
                                                                     </span>
                                                                 )}
@@ -295,7 +295,7 @@ export default function Navbar() {
                                                         setIsSearchOpen(false);
                                                         setSearchQuery('');
                                                     }}
-                                                    className="block w-full py-2 bg-white/5 hover:bg-white/10 rounded-xl text-center text-xs font-semibold text-white transition-colors"
+                                                    className="block w-full py-2 bg-white/10 hover:bg-white/15 rounded-xl text-center text-xs font-bold text-white transition-all"
                                                 >
                                                     See all results
                                                 </Link>
@@ -318,7 +318,7 @@ export default function Navbar() {
                                             </span>
                                             <Link
                                                 href="/dashboard"
-                                                className="flex items-center justify-center w-9 h-9 bg-bg-tertiary hover:bg-bg-hover rounded-full transition-colors"
+                                                className="flex items-center justify-center w-9 h-9 liquid-glass-pill rounded-full transition-colors"
                                                 title="Account"
                                             >
                                                 <User className="w-4 h-4 text-text-secondary hover:text-white" />
@@ -335,7 +335,7 @@ export default function Navbar() {
                                         {/* Mobile User Icon Button */}
                                         <Link
                                             href="/dashboard"
-                                            className="sm:hidden flex items-center justify-center w-9 h-9 bg-accent/20 border border-accent/30 rounded-full text-accent transition-colors"
+                                            className="sm:hidden flex items-center justify-center w-9 h-9 liquid-glass-pill rounded-full text-accent transition-colors"
                                             title="Account"
                                         >
                                             <User className="w-4 h-4" />
@@ -346,7 +346,7 @@ export default function Navbar() {
                                         {/* Desktop Sign In Button */}
                                         <Link
                                             href="/login"
-                                            className="hidden sm:flex items-center gap-1.5 px-4 py-1.5 bg-accent hover:bg-accent-light rounded-lg transition-colors text-white text-xs xl:text-[13px] font-semibold whitespace-nowrap shadow-md shadow-accent/20"
+                                            className="hidden sm:flex items-center gap-1.5 px-4 py-2 liquid-btn-accent rounded-full transition-all text-white text-xs xl:text-[13px] font-bold whitespace-nowrap shadow-lg"
                                         >
                                             <LogIn className="w-3.5 h-3.5" />
                                             <span>Sign In</span>
@@ -355,7 +355,7 @@ export default function Navbar() {
                                         {/* Mobile Sign In Icon Button */}
                                         <Link
                                             href="/login"
-                                            className="sm:hidden flex items-center justify-center w-9 h-9 bg-accent rounded-full text-white transition-colors"
+                                            className="sm:hidden flex items-center justify-center w-9 h-9 liquid-btn-accent rounded-full text-white transition-colors"
                                             title="Sign In"
                                         >
                                             <LogIn className="w-4 h-4" />
@@ -363,14 +363,14 @@ export default function Navbar() {
                                     </>
                                 )
                             ) : (
-                                <div className="w-9 sm:w-24 h-9 bg-bg-tertiary animate-pulse rounded-full sm:rounded-lg"></div>
+                                <div className="w-9 sm:w-24 h-9 bg-white/5 animate-pulse rounded-full"></div>
                             )}
                         </div>
 
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="lg:hidden p-2 hover:bg-bg-hover rounded-lg transition-colors"
+                            className="lg:hidden p-2 hover:bg-white/10 rounded-xl transition-colors"
                         >
                             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                         </button>
@@ -380,7 +380,7 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden glass animate-slide-down">
+                <div className="lg:hidden liquid-glass-panel border-t border-white/10 animate-slide-down">
                     <div className="px-4 py-4 space-y-1">
                         <Link
                             href="/"

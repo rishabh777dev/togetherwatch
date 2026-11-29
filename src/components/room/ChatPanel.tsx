@@ -256,24 +256,26 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
     if (!isOpen) return null;
 
     return (
-        <div className="h-full flex flex-col bg-bg-secondary border-l border-border">
+        <div className="h-full flex flex-col bg-transparent text-white">
             {/* Header */}
-            <div className="p-4 border-b border-border">
-                <h3 className="font-semibold">Live Chat</h3>
-                <p className="text-xs text-text-muted">
-                    {isLoading ? 'Loading...' : `${messages.length} messages`}
-                </p>
+            <div className="p-3.5 border-b border-white/10 flex items-center justify-between">
+                <div>
+                    <h3 className="font-bold text-sm tracking-wide text-white">Live Room Chat</h3>
+                    <p className="text-[11px] text-white/50">
+                        {isLoading ? 'Connecting...' : `${messages.length} messages`}
+                    </p>
+                </div>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 scrollbar-thin">
                 {isLoading ? (
-                    <div className="text-center text-text-muted py-8">
+                    <div className="text-center text-white/40 py-8 text-xs font-medium">
                         Loading messages...
                     </div>
                 ) : messages.length === 0 ? (
-                    <div className="text-center text-text-muted py-8">
-                        No messages yet. Say hello! 👋
+                    <div className="text-center text-white/40 py-8 text-xs font-medium">
+                        No messages yet. Say hello to everyone! 👋
                     </div>
                 ) : (
                     messages.map((msg) => {
@@ -285,34 +287,34 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
                                 className={`flex ${isOwnMessage ? 'justify-end' : 'justify-start'}`}
                             >
                                 {msg.message_type === 'system' ? (
-                                    <div className="w-full text-center">
-                                        <span className="text-xs text-text-muted bg-bg-tertiary px-3 py-1 rounded-full">
+                                    <div className="w-full text-center my-1">
+                                        <span className="text-[10px] font-semibold text-white/60 liquid-glass-pill px-3 py-1 rounded-full uppercase tracking-wider">
                                             {msg.content}
                                         </span>
                                     </div>
                                 ) : msg.message_type === 'reaction' ? (
                                     <div className={`flex items-center gap-2 ${isOwnMessage ? 'flex-row-reverse' : ''}`}>
-                                        <div className="w-6 h-6 rounded-full bg-bg-hover flex items-center justify-center text-xs">
-                                            {msg.user_name[0]}
+                                        <div className="w-6 h-6 rounded-full liquid-glass-pill flex items-center justify-center text-[10px] font-bold text-white/80">
+                                            {msg.user_name[0]?.toUpperCase()}
                                         </div>
-                                        <span className="text-2xl">{msg.content}</span>
+                                        <span className="text-2xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">{msg.content}</span>
                                     </div>
                                 ) : (
-                                    <div className={`max-w-[80%] ${isOwnMessage ? 'items-end' : 'items-start'}`}>
+                                    <div className={`max-w-[85%] ${isOwnMessage ? 'items-end' : 'items-start'}`}>
                                         <div className={`flex items-end gap-2 ${isOwnMessage ? 'flex-row-reverse' : ''}`}>
-                                            <div className="w-7 h-7 rounded-full bg-bg-hover flex items-center justify-center text-xs flex-shrink-0">
-                                                {msg.user_name[0]}
+                                            <div className="w-7 h-7 rounded-full liquid-lens-avatar bg-white/10 flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
+                                                {msg.user_name[0]?.toUpperCase()}
                                             </div>
                                             <div>
-                                                <div className={`flex items-center gap-2 mb-1 ${isOwnMessage ? 'flex-row-reverse' : ''}`}>
-                                                    <span className="text-xs font-medium text-text-secondary">
+                                                <div className={`flex items-center gap-2 mb-1 px-1 ${isOwnMessage ? 'flex-row-reverse' : ''}`}>
+                                                    <span className="text-[11px] font-bold text-white/80">
                                                         {isOwnMessage ? 'You' : msg.user_name}
                                                     </span>
-                                                    <span className="text-xs text-text-muted">{formatTime(msg.created_at)}</span>
+                                                    <span className="text-[10px] text-white/40">{formatTime(msg.created_at)}</span>
                                                 </div>
-                                                <div className={`px-4 py-2 rounded-2xl ${isOwnMessage
-                                                    ? 'bg-accent text-white rounded-br-sm'
-                                                    : 'bg-bg-tertiary text-text-primary rounded-bl-sm'
+                                                <div className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed ${isOwnMessage
+                                                    ? 'liquid-btn-accent text-white rounded-br-sm shadow-[0_4px_16px_rgba(229,9,20,0.4)]'
+                                                    : 'liquid-glass-card text-white rounded-bl-sm border-white/15'
                                                     }`}>
                                                     {msg.content}
                                                 </div>
@@ -328,13 +330,13 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
             </div>
 
             {/* Quick Reactions */}
-            <div className="px-4 py-2 border-t border-border">
-                <div className="flex items-center gap-1">
+            <div className="px-3 py-2 border-t border-white/10 bg-white/[0.02]">
+                <div className="flex items-center justify-between gap-1">
                     {quickEmojis.map((emoji) => (
                         <button
                             key={emoji}
                             onClick={() => handleQuickReaction(emoji)}
-                            className="p-2 hover:bg-bg-hover rounded-lg transition-colors text-xl"
+                            className="p-1.5 liquid-glass-pill rounded-xl hover:scale-125 transition-transform text-lg cursor-pointer"
                         >
                             {emoji}
                         </button>
@@ -343,13 +345,13 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
             </div>
 
             {/* Input */}
-            <form onSubmit={handleSendMessage} className="p-4 border-t border-border">
+            <form onSubmit={handleSendMessage} className="p-3 border-t border-white/10 bg-white/[0.02]">
                 <div className="flex items-center gap-2">
                     <button
                         type="button"
-                        className="p-2 hover:bg-bg-hover rounded-lg transition-colors"
+                        className="p-2 liquid-glass-pill rounded-xl text-white/50 hover:text-white transition-colors"
                     >
-                        <Smile className="w-5 h-5 text-text-muted" />
+                        <Smile className="w-4 h-4" />
                     </button>
                     <input
                         type="text"
@@ -357,18 +359,17 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Send a message..."
                         disabled={isSending}
-                        className="flex-1 px-4 py-2 bg-bg-primary border border-border rounded-xl 
-                     outline-none focus:border-accent transition-colors text-sm disabled:opacity-50"
+                        className="flex-1 px-4 py-2.5 liquid-glass-pill rounded-xl text-xs sm:text-sm text-white placeholder:text-white/30 outline-none focus:border-accent transition-all disabled:opacity-50"
                     />
                     <button
                         type="submit"
                         disabled={!message.trim() || isSending}
-                        className={`p-2 rounded-lg transition-colors ${message.trim() && !isSending
-                            ? 'bg-accent hover:bg-accent-light'
-                            : 'bg-bg-hover text-text-muted'
+                        className={`p-2.5 rounded-xl transition-all ${message.trim() && !isSending
+                            ? 'liquid-btn-accent text-white shadow-lg cursor-pointer hover:scale-105'
+                            : 'liquid-glass-pill text-white/30 opacity-50 cursor-not-allowed'
                             }`}
                     >
-                        <Send className="w-5 h-5" />
+                        <Send className="w-4 h-4" />
                     </button>
                 </div>
             </form>

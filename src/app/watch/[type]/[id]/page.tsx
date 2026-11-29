@@ -569,7 +569,7 @@ function WatchPageContent() {
             <div className="relative z-10 pt-16 sm:pt-20 px-2 sm:px-4 md:px-6 lg:px-8 max-w-[1700px] mx-auto">
                 
                 {/* 1. Large Cinema Video Player */}
-                <div className="w-full aspect-video bg-black/90 backdrop-blur-md relative border border-white/10 rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-hidden z-10 group">
+                <div className="liquid-glass-card w-full aspect-video bg-black/95 relative rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden z-10 group">
                     <iframe
                         key={`${selectedSource}-${tmdbId}-${selectedSeason}-${selectedEpisode}-${startProgress > 5 ? startProgress : 0}`}
                         src={embedUrl}
@@ -581,7 +581,7 @@ function WatchPageContent() {
 
                     {/* Netflix-style Floating Next Episode Countdown Overlay */}
                     {type === 'tv' && countdownActive && getNextEpisode() && (
-                        <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 max-w-sm w-[calc(100%-2rem)] sm:w-auto bg-black/95 backdrop-blur-2xl border border-white/20 p-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.95)] animate-fade-in pointer-events-auto">
+                        <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 max-w-sm w-[calc(100%-2rem)] sm:w-auto liquid-glass-panel p-4 rounded-2xl shadow-2xl animate-fade-in pointer-events-auto">
                             <div className="flex items-start justify-between gap-3 mb-2.5">
                                 <div className="flex items-center gap-3">
                                     <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
@@ -620,7 +620,7 @@ function WatchPageContent() {
                                 </div>
                                 <button
                                     onClick={cancelCountdown}
-                                    className="text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors shrink-0"
+                                    className="liquid-glass-pill text-white/50 hover:text-white p-1 rounded-full cursor-pointer shrink-0"
                                     title="Cancel Auto-Play"
                                 >
                                     <X className="w-4 h-4" />
@@ -629,14 +629,14 @@ function WatchPageContent() {
                             <div className="flex items-center gap-2 pt-1">
                                 <button
                                     onClick={triggerNextEpisodeNow}
-                                    className="flex-1 bg-accent hover:bg-accent-light text-white text-xs font-black uppercase tracking-wider py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-md shadow-accent/30 hover:scale-[1.02]"
+                                    className="flex-1 liquid-btn-accent text-white text-xs font-black uppercase tracking-wider py-2 px-3 rounded-full flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-accent/30"
                                 >
                                     <Play className="w-3.5 h-3.5 fill-white" />
                                     Play Now
                                 </button>
                                 <button
                                     onClick={cancelCountdown}
-                                    className="bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider py-2 px-3 rounded-xl transition-all"
+                                    className="liquid-glass-pill text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider py-2 px-3 rounded-full cursor-pointer"
                                 >
                                     Cancel
                                 </button>
@@ -646,7 +646,7 @@ function WatchPageContent() {
                 </div>
 
                 {/* 2. Media Title, Quick Details, Actions & Expandable Server Selector */}
-                <div className="mt-4 sm:mt-6 bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
+                <div className="mt-4 sm:mt-6 liquid-glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
                     
                     {/* Top Row: Title, Metadata, Episode Navigation & CTAs */}
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 sm:pb-5 border-b border-white/10">
@@ -689,11 +689,11 @@ function WatchPageContent() {
                                     {/* Previous Episode */}
                                     <button
                                         onClick={() => {
-                                            const prev = getPrevEpisode();
+                                             const prev = getPrevEpisode();
                                             if (prev) playEpisode(prev.season, prev.episode);
                                         }}
                                         disabled={!getPrevEpisode()}
-                                        className="flex items-center gap-1 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border border-white/10 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all shadow-sm"
+                                        className="liquid-glass-pill flex items-center gap-1 px-3 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
                                         title="Previous Episode"
                                     >
                                         <ChevronLeft className="w-4 h-4" />
@@ -707,7 +707,7 @@ function WatchPageContent() {
                                             if (next) playEpisode(next.season, next.episode);
                                         }}
                                         disabled={!getNextEpisode()}
-                                        className="flex items-center gap-1 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border border-white/10 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all shadow-sm"
+                                        className="liquid-glass-pill flex items-center gap-1 px-3 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
                                         title="Next Episode"
                                     >
                                         <span className="hidden sm:inline">Next</span>
@@ -721,10 +721,10 @@ function WatchPageContent() {
                                             setAutoPlayNext(nextVal);
                                             saveAutoPlayNext(nextVal);
                                         }}
-                                        className={`flex items-center gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border shadow-sm ${
+                                        className={`liquid-glass-pill flex items-center gap-2 px-3 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                             autoPlayNext
-                                                ? 'bg-accent/15 border-accent text-accent shadow-accent/10'
-                                                : 'bg-white/5 border-white/10 text-white/50 hover:text-white/80'
+                                                ? 'text-accent border-accent/40 shadow-[0_0_15px_rgba(229,9,20,0.3)]'
+                                                : 'text-white/50 hover:text-white/80'
                                         }`}
                                         title="Toggle Auto-Play Next Episode on finish"
                                     >
@@ -740,7 +740,7 @@ function WatchPageContent() {
                             {/* Watch Together Party CTA */}
                             <Link
                                 href={`/room/create?type=${type}&id=${roomMediaId}${type === 'tv' ? `&s=${selectedSeason}&e=${selectedEpisode}` : ''}`}
-                                className="w-full sm:w-auto bg-accent hover:bg-accent-light text-white flex items-center justify-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-black uppercase tracking-[0.16em] transition-all shadow-lg shadow-accent/25 border border-accent/30 hover:scale-[1.02]"
+                                className="w-full sm:w-auto liquid-btn-accent flex items-center justify-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-xs font-black uppercase tracking-[0.16em] cursor-pointer"
                             >
                                 <Users className="w-4 h-4" />
                                 <span>Watch Together</span>
@@ -749,7 +749,7 @@ function WatchPageContent() {
                             {/* View Full Details & Trailer */}
                             <Link
                                 href={`/details/${type}/${idParam}`}
-                                className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all border border-white/15 hover:border-accent/40"
+                                className="w-full sm:w-auto liquid-glass-pill flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-white cursor-pointer"
                                 title="View full synopsis, cast, ratings, and trailer"
                             >
                                 <Info className="w-3.5 h-3.5 text-accent" />
@@ -772,7 +772,7 @@ function WatchPageContent() {
                             {/* Toggle Expand / Collapse all servers */}
                             <button
                                 onClick={() => setIsServerListExpanded(prev => !prev)}
-                                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-white/60 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all"
+                                className="liquid-glass-pill flex items-center gap-1.5 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white/70 hover:text-white transition-all cursor-pointer"
                             >
                                 <span>{isServerListExpanded ? 'Compact View' : 'Show All Servers'}</span>
                                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isServerListExpanded ? 'rotate-180' : ''}`} />
@@ -791,20 +791,20 @@ function WatchPageContent() {
                                                 setSelectedSource(source.id);
                                                 savePreferredServer(source.id);
                                             }}
-                                            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap border shrink-0
+                                            className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer shrink-0
                                                 ${isSelected 
-                                                    ? 'bg-accent text-white border-accent shadow-lg shadow-accent/30 scale-[1.02]' 
-                                                    : 'bg-black/40 text-white/70 hover:bg-white/10 hover:text-white border-white/10'}`}
+                                                    ? 'liquid-btn-accent text-white scale-[1.02]' 
+                                                    : 'liquid-glass-pill text-white/70 hover:text-white'}`}
                                         >
                                             <span className="text-sm shrink-0">{source.icon}</span>
                                             <span>{source.name}</span>
                                             {source.hasAutoNext && (
-                                                <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-black/20 text-white' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                                                <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-black/30 text-white' : 'bg-emerald-500/20 text-emerald-300'}`}>
                                                     AUTO-NEXT
                                                 </span>
                                             )}
                                             {source.isAnime && (
-                                                <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-black/20 text-white' : 'bg-pink-500/20 text-pink-300'}`}>
+                                                <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-black/30 text-white' : 'bg-pink-500/20 text-pink-300'}`}>
                                                     ANIME
                                                 </span>
                                             )}
@@ -824,10 +824,10 @@ function WatchPageContent() {
                                                 setSelectedSource(source.id);
                                                 savePreferredServer(source.id);
                                             }}
-                                            className={`flex items-center justify-between p-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all border text-left
+                                            className={`flex items-center justify-between p-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all text-left cursor-pointer
                                                 ${isSelected 
-                                                    ? 'bg-accent text-white border-accent shadow-lg shadow-accent/30 scale-[1.02]' 
-                                                    : 'bg-black/40 text-white/70 hover:bg-white/10 hover:text-white border-white/10'}`}
+                                                    ? 'liquid-btn-accent text-white scale-[1.02]' 
+                                                    : 'liquid-glass-card text-white/70 hover:text-white'}`}
                                         >
                                             <div className="flex items-center gap-2 min-w-0">
                                                 <span className="text-base shrink-0">{source.icon}</span>
@@ -835,12 +835,12 @@ function WatchPageContent() {
                                             </div>
                                             <div className="flex items-center gap-1.5 shrink-0">
                                                 {source.hasAutoNext && (
-                                                    <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-black/20 text-white' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                                                    <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-black/30 text-white' : 'bg-emerald-500/20 text-emerald-300'}`}>
                                                         AUTO-NEXT
                                                     </span>
                                                 )}
                                                 {source.isAnime && (
-                                                    <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-black/20 text-white' : 'bg-pink-500/20 text-pink-300'}`}>
+                                                    <span className={`text-[8px] font-extrabold px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-black/30 text-white' : 'bg-pink-500/20 text-pink-300'}`}>
                                                         ANIME
                                                     </span>
                                                 )}
@@ -887,7 +887,7 @@ function WatchPageContent() {
                 
                 {/* TV Show Seasons & Episode Selector Section */}
                 {type === 'tv' && media.seasons && media.seasons.length > 0 && (
-                    <div className="mb-12 p-4 sm:p-8 rounded-3xl bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-2xl">
+                    <div className="mb-12 p-4 sm:p-8 rounded-3xl liquid-glass-panel shadow-2xl">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
                             <div>
                                 <h2 className="text-lg sm:text-2xl font-black uppercase text-white tracking-tight flex items-center gap-2">
@@ -904,15 +904,15 @@ function WatchPageContent() {
                                             setAutoPlayNext(nextVal);
                                             saveAutoPlayNext(nextVal);
                                         }}
-                                        className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all border ${
+                                        className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                             autoPlayNext 
-                                                ? 'bg-accent/20 border-accent/40 text-accent' 
-                                                : 'bg-white/5 border-white/10 text-white/40 hover:text-white/70'
+                                                ? 'liquid-btn-accent text-white' 
+                                                : 'liquid-glass-pill text-white/50 hover:text-white/80'
                                         }`}
                                     >
                                         <Sparkles className="w-3.5 h-3.5" />
                                         <span>Auto-Play Next:</span>
-                                        <span className={`px-1.5 py-0.5 rounded text-[9px] font-black ${autoPlayNext ? 'bg-accent text-white' : 'bg-white/10 text-white/40'}`}>
+                                        <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-black ${autoPlayNext ? 'bg-black/30 text-white' : 'bg-white/10 text-white/40'}`}>
                                             {autoPlayNext ? 'ON' : 'OFF'}
                                         </span>
                                     </button>
@@ -927,10 +927,10 @@ function WatchPageContent() {
                                         <button
                                             key={season.id}
                                             onClick={() => handleSelectSeason(season.season_number)}
-                                            className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap border ${
+                                            className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                                                 isSeasonSelected
-                                                    ? 'bg-accent text-white border-accent shadow-lg shadow-accent/25 scale-[1.02]'
-                                                    : 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10 hover:text-white'
+                                                    ? 'liquid-btn-accent text-white scale-[1.02]'
+                                                    : 'liquid-glass-pill text-white/70 hover:text-white'
                                             }`}
                                         >
                                             {season.name}
@@ -953,10 +953,10 @@ function WatchPageContent() {
                                         <div
                                             key={ep.id}
                                             onClick={() => handleSelectEpisode(ep.episode_number)}
-                                            className={`group relative flex md:flex-col gap-3 p-2.5 sm:p-3 rounded-2xl cursor-pointer transition-all border duration-300 ${
+                                            className={`group relative flex md:flex-col gap-3 p-2.5 sm:p-3 rounded-2xl cursor-pointer transition-all duration-300 ${
                                                 isSelected
-                                                    ? 'bg-accent/15 border-accent shadow-xl shadow-accent/20 scale-[1.01]'
-                                                    : 'bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.06]'
+                                                    ? 'liquid-glass-card border-accent/60 shadow-xl shadow-accent/20 scale-[1.01] bg-accent/10'
+                                                    : 'liquid-glass-card hover:bg-white/[0.06]'
                                             }`}
                                         >
                                             {/* Episode Thumbnail */}

@@ -148,14 +148,14 @@ export default function ContinueWatching() {
                         <button
                             onClick={() => scroll('left')}
                             aria-label="Scroll left"
-                            className="p-2 rounded-full bg-black/60 hover:bg-white/10 text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/5 hover:border-white/20"
+                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button
                             onClick={() => scroll('right')}
                             aria-label="Scroll right"
-                            className="p-2 rounded-full bg-black/60 hover:bg-white/10 text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/5 hover:border-white/20"
+                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
@@ -179,8 +179,8 @@ export default function ContinueWatching() {
                             className="flex-shrink-0 w-[220px] sm:w-[250px] md:w-[280px] group cursor-pointer select-none"
                             onClick={() => router.push(`/watch/${item.media_type}/${item.media_id}${item.media_type === 'tv' ? `?s=${item.season}&e=${item.episode}` : ''}`)}
                         >
-                            {/* Card Image */}
-                            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#141414] border border-white/5 shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.03] group-hover:border-white/20">
+                            {/* Card Image with Liquid Glass Framing */}
+                            <div className="liquid-glass-card relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                 <Image
                                     src={getImageUrl(imagePath || null, 'w500')}
                                     alt={title}
@@ -192,7 +192,7 @@ export default function ContinueWatching() {
 
                                 {/* Season & Episode Badge for Series */}
                                 {item.media_type === 'tv' && (item.season || item.episode) && (
-                                    <div className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-md border border-white/10 text-[10px] font-black uppercase text-accent z-20">
+                                    <div className="absolute top-2 left-2 liquid-glass-pill px-2.5 py-0.5 text-[10px] font-black uppercase text-accent z-20">
                                         S{item.season || 1} E{item.episode || 1}
                                     </div>
                                 )}
@@ -201,20 +201,20 @@ export default function ContinueWatching() {
                                 <button
                                     onClick={(e) => handleRemove(e, item.media_id, item.media_type)}
                                     aria-label="Remove from continue watching"
-                                    className="absolute top-2 right-2 p-1.5 rounded-full bg-black/60 hover:bg-red-600 text-white/70 hover:text-white backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all z-20"
+                                    className="absolute top-2 right-2 liquid-glass-pill p-1.5 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all z-20 cursor-pointer"
                                 >
                                     <X className="w-3.5 h-3.5" />
                                 </button>
 
                                 {/* Play Overlay */}
-                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div className="w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center shadow-[0_0_20px_rgba(229,9,20,0.6)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                                    <div className="w-11 h-11 rounded-full liquid-btn-accent text-white flex items-center justify-center shadow-[0_0_20px_rgba(229,9,20,0.7)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
                                         <Play className="w-5 h-5 fill-white ml-0.5" />
                                     </div>
                                 </div>
 
                                 {/* Progress Bar along bottom of card */}
-                                <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/20">
+                                <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/10 backdrop-blur-sm">
                                     <div 
                                         className="h-full bg-accent shadow-[0_0_10px_rgba(229,9,20,0.8)]" 
                                         style={{ width: `${Math.max(progressPercent, 4)}%` }}

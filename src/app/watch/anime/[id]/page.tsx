@@ -318,13 +318,13 @@ function AnimeWatchContent() {
                     {/* Anime Info Header */}
                     <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-bold mb-2">
+                            <h1 className="text-2xl sm:text-3xl font-black mb-2 text-white">
                                 {anime.title.english || anime.title.romaji}
                             </h1>
-                            <div className="flex flex-wrap gap-2.5 text-text-secondary">
-                                <span className="px-3 py-1 bg-bg-card rounded-lg text-xs font-semibold">{anime.format}</span>
-                                <span className="px-3 py-1 bg-bg-card rounded-lg text-xs font-semibold">{totalEpisodes} Episodes</span>
-                                <span className="px-3 py-1 bg-accent/20 text-accent rounded-lg text-xs font-bold">
+                            <div className="flex flex-wrap gap-2 text-text-secondary">
+                                <span className="liquid-glass-pill px-3 py-1 text-xs font-bold text-white/80">{anime.format}</span>
+                                <span className="liquid-glass-pill px-3 py-1 text-xs font-bold text-white/80">{totalEpisodes} Episodes</span>
+                                <span className="liquid-glass-pill px-3 py-1 text-xs font-black text-accent">
                                     Episode {currentEpisode}
                                 </span>
                             </div>
@@ -338,16 +338,16 @@ function AnimeWatchContent() {
                                     setAutoPlayNext(nextVal);
                                     saveAutoPlayNext(nextVal);
                                 }}
-                                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border ${
+                                className={`liquid-glass-pill flex items-center gap-2 px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                     autoPlayNext 
-                                        ? 'bg-accent/15 border-accent text-accent shadow-sm' 
-                                        : 'bg-bg-card border-white/10 text-white/50 hover:text-white'
+                                        ? 'text-accent border-accent/40 shadow-[0_0_15px_rgba(229,9,20,0.3)]' 
+                                        : 'text-white/50 hover:text-white'
                                 }`}
                                 title="Toggle Auto-Play Next Episode on finish"
                             >
                                 <Sparkles className="w-3.5 h-3.5" />
                                 <span>Auto-Play Next:</span>
-                                <span className={`text-[10px] px-1.5 py-0.5 rounded font-black ${autoPlayNext ? 'bg-accent text-white' : 'bg-white/10 text-white/40'}`}>
+                                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${autoPlayNext ? 'bg-accent text-white' : 'bg-white/10 text-white/40'}`}>
                                     {autoPlayNext ? 'ON' : 'OFF'}
                                 </span>
                             </button>
@@ -355,7 +355,7 @@ function AnimeWatchContent() {
                     </div>
 
                     {/* Video Player */}
-                    <div className="relative aspect-video bg-black rounded-xl overflow-hidden mb-6 shadow-2xl group">
+                    <div className="liquid-glass-card relative aspect-video bg-black rounded-2xl overflow-hidden mb-6 shadow-2xl group">
                         <iframe
                             key={`${selectedSource}-${animeId}-ep-${currentEpisode}`}
                             src={embedUrl}
@@ -366,7 +366,7 @@ function AnimeWatchContent() {
 
                         {/* Netflix-style Floating Next Episode Countdown Overlay */}
                         {countdownActive && currentEpisode < totalEpisodes && (
-                            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 max-w-sm w-[calc(100%-2rem)] sm:w-auto bg-black/95 backdrop-blur-2xl border border-white/20 p-4 rounded-2xl shadow-2xl animate-fade-in pointer-events-auto">
+                            <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 max-w-sm w-[calc(100%-2rem)] sm:w-auto liquid-glass-panel p-4 rounded-2xl shadow-2xl animate-fade-in pointer-events-auto">
                                 <div className="flex items-start justify-between gap-3 mb-2.5">
                                     <div className="flex items-center gap-3">
                                         <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
@@ -403,7 +403,7 @@ function AnimeWatchContent() {
                                     </div>
                                     <button
                                         onClick={cancelCountdown}
-                                        className="text-white/40 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors shrink-0"
+                                        className="liquid-glass-pill text-white/50 hover:text-white p-1 rounded-full cursor-pointer shrink-0"
                                         title="Cancel Auto-Play"
                                     >
                                         <X className="w-4 h-4" />
@@ -412,14 +412,14 @@ function AnimeWatchContent() {
                                 <div className="flex items-center gap-2 pt-1">
                                     <button
                                         onClick={triggerNextEpisodeNow}
-                                        className="flex-1 bg-accent hover:bg-accent-light text-white text-xs font-black uppercase tracking-wider py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-md shadow-accent/30 hover:scale-[1.02]"
+                                        className="flex-1 liquid-btn-accent text-white text-xs font-black uppercase tracking-wider py-2 px-3 rounded-full flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-accent/30"
                                     >
                                         <Play className="w-3.5 h-3.5 fill-white" />
                                         Play Now
                                     </button>
                                     <button
                                         onClick={cancelCountdown}
-                                        className="bg-white/10 hover:bg-white/20 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider py-2 px-3 rounded-xl transition-all"
+                                        className="liquid-glass-pill text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider py-2 px-3 rounded-full cursor-pointer"
                                     >
                                         Cancel
                                     </button>
@@ -429,9 +429,9 @@ function AnimeWatchContent() {
                     </div>
 
                     {/* Source Selector */}
-                    <div className="bg-bg-card rounded-xl p-4 mb-6">
-                        <h3 className="text-sm font-semibold mb-3 text-text-secondary">📡 Video Source</h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="liquid-glass-panel rounded-2xl p-4 sm:p-5 mb-6">
+                        <h3 className="text-xs font-bold uppercase tracking-[0.2em] mb-3 text-white/70">📡 Video Source</h3>
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                             {sources.map((source) => (
                                 <button
                                     key={source.id}
@@ -440,18 +440,18 @@ function AnimeWatchContent() {
                                         savePreferredServer(source.id);
                                     }}
                                     className={`
-                                        p-3 rounded-lg text-left transition-all border
+                                        p-3 rounded-xl text-left transition-all cursor-pointer
                                         ${selectedSource === source.id
-                                            ? 'bg-accent text-white border-accent shadow-lg shadow-accent/20'
-                                            : 'bg-bg-primary hover:bg-bg-hover text-text-primary border-white/5'
+                                            ? 'liquid-btn-accent text-white scale-[1.02]'
+                                            : 'liquid-glass-card text-white/80 hover:text-white'
                                         }
                                     `}
                                 >
                                     <div className="flex items-center gap-2 mb-1">
-                                        <span className="text-lg">{source.icon}</span>
-                                        <span className="font-semibold text-sm">{source.name}</span>
+                                        <span className="text-base">{source.icon}</span>
+                                        <span className="font-bold text-xs">{source.name}</span>
                                     </div>
-                                    <p className="text-xs opacity-75">{source.desc}</p>
+                                    <p className="text-[10px] opacity-75">{source.desc}</p>
                                 </button>
                             ))}
                         </div>
@@ -462,7 +462,7 @@ function AnimeWatchContent() {
                         <button
                             onClick={() => handleEpisodeChange(Math.max(1, currentEpisode - 1))}
                             disabled={currentEpisode === 1}
-                            className="flex items-center gap-1.5 px-5 py-2.5 bg-bg-card hover:bg-bg-hover disabled:opacity-40 disabled:cursor-not-allowed rounded-xl font-bold text-xs uppercase tracking-wider transition-colors border border-white/5"
+                            className="liquid-glass-pill flex items-center gap-1.5 px-5 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white cursor-pointer"
                         >
                             <ChevronLeft className="w-4 h-4" />
                             Previous
@@ -472,16 +472,16 @@ function AnimeWatchContent() {
                             href={`https://anilist.co/anime/${animeId}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-5 py-2.5 bg-bg-card hover:bg-bg-hover rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 border border-white/5 text-text-secondary hover:text-white"
+                            className="liquid-glass-pill px-5 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 text-white/80 hover:text-white cursor-pointer"
                         >
-                            <ExternalLink className="w-4 h-4" />
+                            <ExternalLink className="w-4 h-4 text-cyan-400" />
                             AniList
                         </a>
 
                         <button
                             onClick={() => handleEpisodeChange(Math.min(totalEpisodes, currentEpisode + 1))}
                             disabled={currentEpisode === totalEpisodes}
-                            className="flex items-center gap-1.5 px-5 py-2.5 bg-accent hover:bg-accent-light disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-colors ml-auto shadow-md shadow-accent/20"
+                            className="liquid-btn-accent flex items-center gap-1.5 px-5 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-wider ml-auto cursor-pointer"
                         >
                             Next
                             <ChevronRight className="w-4 h-4" />
@@ -489,21 +489,21 @@ function AnimeWatchContent() {
                     </div>
 
                     {/* Episode Grid */}
-                    <div className="bg-bg-card rounded-xl p-6 mb-6">
-                        <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-                            <Play className="w-5 h-5 text-accent" />
+                    <div className="liquid-glass-panel rounded-2xl p-6 mb-6">
+                        <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-white">
+                            <Play className="w-4 h-4 text-accent" />
                             Episodes
                         </h2>
-                        <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-15 gap-2">
+                        <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-15 gap-2 max-h-[350px] overflow-y-auto pr-1 no-scrollbar">
                             {Array.from({ length: totalEpisodes }, (_, i) => i + 1).map((ep) => (
                                 <button
                                     key={ep}
                                     onClick={() => handleEpisodeChange(ep)}
                                     className={`
-                                        py-3 px-2 rounded-lg font-semibold transition-all transform hover:scale-105
+                                        py-2.5 px-2 rounded-xl text-xs font-bold transition-all transform hover:scale-105 cursor-pointer
                                         ${currentEpisode === ep
-                                            ? 'bg-accent text-white shadow-lg shadow-accent/50'
-                                            : 'bg-bg-primary hover:bg-bg-hover text-text-primary'
+                                            ? 'liquid-btn-accent text-white scale-105'
+                                            : 'liquid-glass-pill text-white/80 hover:text-white'
                                         }
                                     `}
                                 >
@@ -514,10 +514,10 @@ function AnimeWatchContent() {
                     </div>
 
                     {/* Anime Description */}
-                    <div className="bg-bg-card rounded-xl p-6">
-                        <h2 className="text-xl font-bold mb-3">Synopsis</h2>
+                    <div className="liquid-glass-panel rounded-2xl p-6">
+                        <h2 className="text-lg font-bold mb-3 text-white">Synopsis</h2>
                         <div
-                            className="text-text-secondary leading-relaxed"
+                            className="text-text-secondary leading-relaxed text-sm"
                             dangerouslySetInnerHTML={{
                                 __html: sanitizeHtml(anime.description || 'No description available')
                             }}

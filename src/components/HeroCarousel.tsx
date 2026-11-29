@@ -53,21 +53,26 @@ function HeroSlide({ movie, isActive }: HeroSlideProps) {
                         </Link>
 
                         {/* Metadata Row */}
-                        <div className="flex items-center gap-3 mb-4 animate-fade-in text-xs sm:text-sm font-semibold text-white/90">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-4 animate-fade-in text-xs sm:text-sm font-semibold">
                             {movie.vote_average > 0 && (
-                                <span className="flex items-center gap-1 text-yellow-500">
-                                    <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-yellow-500" />
+                                <span className="liquid-glass-pill flex items-center gap-1.5 text-yellow-400 px-2.5 py-1 text-xs font-bold">
+                                    <Star className="w-3.5 h-3.5 fill-yellow-400" />
                                     {movie.vote_average.toFixed(1)}
                                 </span>
                             )}
-                            <span className="w-1 h-1 rounded-full bg-white/40" />
-                            {releaseYear && <span>{releaseYear}</span>}
-                            {movie.genres && movie.genres.length > 0 && (
-                                <>
-                                    <span className="w-1 h-1 rounded-full bg-white/40 hidden sm:inline" />
-                                    <span className="hidden sm:inline">{movie.genres.map(g => g.name).join(' | ')}</span>
-                                </>
+                            {releaseYear && (
+                                <span className="liquid-glass-pill text-white/80 px-2.5 py-1 text-xs">
+                                    {releaseYear}
+                                </span>
                             )}
+                            {movie.genres && movie.genres.length > 0 && (
+                                <span className="liquid-glass-pill text-white/70 px-2.5 py-1 text-xs hidden sm:inline-flex">
+                                    {movie.genres.slice(0, 2).map(g => g.name).join(' / ')}
+                                </span>
+                            )}
+                            <span className="liquid-glass-pill text-cyan-400/90 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider">
+                                {movie.media_type === 'tv' ? 'Series' : 'Movie'}
+                            </span>
                         </div>
 
                         {/* Description - 2 lines on mobile, 3 lines on desktop */}
@@ -79,16 +84,16 @@ function HeroSlide({ movie, isActive }: HeroSlideProps) {
                         <div className="flex items-center gap-3 sm:gap-4 animate-slide-up" style={{ animationDelay: '200ms' }}>
                             <Link
                                 href={`/watch/${movie.media_type || 'movie'}/${movie.id}`}
-                                className="flex items-center gap-2 bg-white text-black px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold hover:bg-white/90 hover:scale-105 transition-all shadow-xl text-sm sm:text-base"
+                                className="liquid-btn-primary flex items-center gap-2 text-sm sm:text-base cursor-pointer"
                             >
                                 <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-black" />
                                 Play
                             </Link>
                             <Link
                                 href={`/details/${movie.media_type || 'movie'}/${movie.id}`}
-                                className="flex items-center gap-2 bg-[#1a1a1a]/80 text-white border border-white/20 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full font-bold hover:bg-white/10 hover:border-white/40 transition-all backdrop-blur-md text-sm sm:text-base"
+                                className="liquid-glass-pill flex items-center gap-2 text-white px-5 sm:px-7 py-2.5 sm:py-3 text-sm sm:text-base font-semibold hover:text-white cursor-pointer"
                             >
-                                <Info className="w-4 h-4 sm:w-5 sm:h-5" />
+                                <Info className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                                 See More
                             </Link>
                         </div>
@@ -168,7 +173,7 @@ export default function HeroCarousel({ movies }: HeroCarouselProps) {
                 {/* Arrow navigation buttons */}
                 <button
                     onClick={prevSlide}
-                    className="p-2 bg-black/50 hover:bg-black/80 border border-white/10 rounded-full text-white/70 hover:text-white transition-all backdrop-blur-md"
+                    className="liquid-glass-pill p-2.5 rounded-full text-white/80 hover:text-white transition-all cursor-pointer"
                     aria-label="Previous slide"
                 >
                     <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -178,8 +183,8 @@ export default function HeroCarousel({ movies }: HeroCarouselProps) {
                     <button
                         key={index}
                         onClick={() => setActiveIndex(index)}
-                        className={`transition-all duration-300 rounded-full bg-white ${
-                            index === activeIndex ? 'w-6 sm:w-8 h-2 sm:h-2.5 opacity-100 bg-accent' : 'w-2 sm:w-2.5 h-2 sm:h-2.5 opacity-40 hover:opacity-100'
+                        className={`transition-all duration-300 rounded-full ${
+                            index === activeIndex ? 'w-6 sm:w-8 h-2 sm:h-2.5 bg-accent shadow-[0_0_12px_rgba(229,9,20,0.6)]' : 'w-2 sm:w-2.5 h-2 sm:h-2.5 bg-white/40 hover:bg-white/80'
                         }`}
                         aria-label={`Go to slide ${index + 1}`}
                     />
@@ -187,7 +192,7 @@ export default function HeroCarousel({ movies }: HeroCarouselProps) {
 
                 <button
                     onClick={nextSlide}
-                    className="p-2 bg-black/50 hover:bg-black/80 border border-white/10 rounded-full text-white/70 hover:text-white transition-all backdrop-blur-md"
+                    className="liquid-glass-pill p-2.5 rounded-full text-white/80 hover:text-white transition-all cursor-pointer"
                     aria-label="Next slide"
                 >
                     <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>

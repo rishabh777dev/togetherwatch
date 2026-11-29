@@ -97,19 +97,31 @@ export default async function HomePage() {
                 upcomingMovies={upcomingMovies}
             />
 
-            {/* Call to action section */}
-            <section className="py-20 mt-12 hero-gradient border-t border-white/5">
-                <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 text-center">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                        Watch <span className="text-accent">Together</span>
-                    </h2>
-                    <p className="text-text-secondary text-lg max-w-2xl mx-auto mb-8">
-                        Experience the ultimate watch party. Sync your streams instantly and chat with friends in real-time.
-                    </p>
-                    <div className="flex items-center justify-center gap-4">
-                        <Link href="/room/create" className="btn-primary">
-                            Create a Room
-                        </Link>
+            {/* Call to action section - Pure Liquid Glass Card */}
+            <section className="py-20 mt-12 relative overflow-hidden">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-accent/20 rounded-full blur-[140px] pointer-events-none -z-10" />
+                <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[350px] h-[250px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+
+                <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 text-center">
+                    <div className="liquid-glass-panel rounded-3xl p-8 sm:p-14 relative z-10">
+                        <div className="inline-flex items-center gap-2 liquid-glass-pill px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent mb-6">
+                            <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+                            Live Social Theater
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 tracking-tight text-white">
+                            Watch <span className="text-accent">Together</span>
+                        </h2>
+                        <p className="text-text-secondary text-base sm:text-lg max-w-2xl mx-auto mb-8 font-medium">
+                            Experience the ultimate watch party. Zero-latency stream sync, spatial liquid glass chat, and instant emoji reactions with your friends.
+                        </p>
+                        <div className="flex items-center justify-center gap-4">
+                            <Link href="/room/create" className="liquid-btn-accent px-8 py-3.5 text-base font-bold shadow-[0_0_30px_rgba(229,9,20,0.6)] cursor-pointer">
+                                Create a Party Room
+                            </Link>
+                            <Link href="/room/join" className="liquid-glass-pill px-6 py-3.5 text-base font-semibold text-white/90 hover:text-white cursor-pointer">
+                                Join Room
+                            </Link>
+                        </div>
                     </div>
                 </div>
             </section>

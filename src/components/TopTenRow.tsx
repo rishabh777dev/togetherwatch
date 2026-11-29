@@ -35,10 +35,10 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
                         </span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <button onClick={() => scroll('left')} className="p-2 rounded-full bg-black/50 hover:bg-white/10 transition-colors backdrop-blur-md">
+                        <button onClick={() => scroll('left')} aria-label="Scroll left" className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer">
                             <ChevronLeft className="w-5 h-5" />
                         </button>
-                        <button onClick={() => scroll('right')} className="p-2 rounded-full bg-black/50 hover:bg-white/10 transition-colors backdrop-blur-md">
+                        <button onClick={() => scroll('right')} aria-label="Scroll right" className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer">
                             <ChevronRight className="w-5 h-5" />
                         </button>
                     </div>
@@ -63,8 +63,8 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
                                 </span>
                             </div>
 
-                            {/* Poster Card */}
-                            <div className="relative z-10 aspect-[2/3] w-full rounded-xl overflow-hidden shadow-2xl shadow-black/50 bg-[#111] transition-transform duration-300 group-hover:-translate-y-2 group-hover:scale-[1.02]">
+                            {/* Poster Card with Liquid Glass Framing */}
+                            <div className="liquid-glass-card relative z-10 aspect-[2/3] w-full rounded-2xl overflow-hidden shadow-2xl shadow-black/50 bg-[#101014] transition-all duration-300 group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                 <Image
                                     src={getImageUrl(movie.poster_path, 'w500')}
                                     alt={title}

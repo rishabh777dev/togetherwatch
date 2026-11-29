@@ -37,14 +37,14 @@ export default function MovieRow({ title, movies, mediaType = 'movie' }: MovieRo
                         <button 
                             onClick={() => scroll('left')} 
                             aria-label="Scroll left"
-                            className="p-2 rounded-full bg-black/60 hover:bg-white/10 text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/5 hover:border-white/20"
+                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button 
                             onClick={() => scroll('right')} 
                             aria-label="Scroll right"
-                            className="p-2 rounded-full bg-black/60 hover:bg-white/10 text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/5 hover:border-white/20"
+                            className="liquid-glass-pill p-2 text-white/70 hover:text-white transition-all cursor-pointer"
                         >
                             <ChevronRight className="w-5 h-5" />
                         </button>
@@ -80,8 +80,8 @@ function MovieCard({ movie, mediaType }: { movie: Movie; mediaType: 'movie' | 't
             href={`/details/${type}/${movieId}`}
             className="flex-shrink-0 w-[140px] sm:w-[165px] md:w-[185px] lg:w-[205px] group cursor-pointer select-none"
         >
-            {/* Poster Card (2:3 Portrait Aspect Ratio) */}
-            <div className="relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#141414] border border-white/5 shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.04] group-hover:border-white/20 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.8)]">
+            {/* Poster Card (2:3 Portrait Aspect Ratio) with Liquid Glass Framing */}
+            <div className="liquid-glass-card relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.04] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                 <Image
                     src={getImageUrl(imagePath, 'w500')}
                     alt={title}
@@ -91,35 +91,35 @@ function MovieCard({ movie, mediaType }: { movie: Movie; mediaType: 'movie' | 't
                 />
 
                 {/* Subtle vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-60 group-hover:opacity-40 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 opacity-60 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none"></div>
 
                 {/* Rating Badge (Top Left) */}
                 {movie.vote_average > 0 && (
-                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-black bg-black/70 backdrop-blur-md text-white border border-white/10 shadow-md">
+                    <div className="absolute top-2.5 left-2.5 liquid-glass-pill flex items-center gap-1 px-2 py-0.5 text-[10px] sm:text-[11px] font-black text-white shadow-md z-10">
                         <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
                         <span>{movie.vote_average.toFixed(1)}</span>
                     </div>
                 )}
 
                 {/* Type Pill (Top Right) */}
-                <div className="absolute top-2.5 right-2.5">
-                    <span className="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider bg-black/60 backdrop-blur-md text-white/80 border border-white/10">
+                <div className="absolute top-2.5 right-2.5 z-10">
+                    <span className="liquid-glass-pill px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/90">
                         {type === 'movie' ? 'Movie' : 'Series'}
                     </span>
                 </div>
 
-                {/* Center Hover Play Overlay (Visual Indicator) */}
+                {/* Center Hover Play Overlay (Liquid Ruby Orb) */}
                 <div 
-                    className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none"
+                    className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none z-10"
                 >
-                    <div className="w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center shadow-[0_0_20px_rgba(229,9,20,0.6)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                    <div className="w-12 h-12 rounded-full liquid-btn-accent text-white flex items-center justify-center shadow-[0_0_24px_rgba(229,9,20,0.7)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
                         <Play className="w-5 h-5 fill-white ml-0.5" />
                     </div>
                 </div>
 
                 {/* Watchlist Quick Action (Bottom Right) */}
                 <div 
-                    className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10"
+                    className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20 liquid-glass-pill p-1"
                     onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();

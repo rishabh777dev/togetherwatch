@@ -44,12 +44,15 @@ export default function WatchlistPage() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8">
                     <div className="flex items-center justify-between mb-8">
                         <div>
-                            <h1 className="text-3xl font-bold flex items-center gap-3">
-                                <Bookmark className="w-8 h-8 text-accent" />
+                            <div className="inline-flex items-center gap-2 liquid-glass-pill px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent mb-3">
+                                <Bookmark className="w-3.5 h-3.5 text-accent" />
+                                Personal Library
+                            </div>
+                            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
                                 My Watchlist
                             </h1>
-                            <p className="text-text-secondary mt-2">
-                                {items.length} {items.length === 1 ? 'item' : 'items'} saved
+                            <p className="text-text-secondary mt-1 text-sm font-medium">
+                                {items.length} {items.length === 1 ? 'title' : 'titles'} saved to watch
                             </p>
                         </div>
 
@@ -60,7 +63,7 @@ export default function WatchlistPage() {
                                         clearWatchlist();
                                     }
                                 }}
-                                className="btn-ghost text-red-400 hover:text-red-300 flex items-center gap-2"
+                                className="liquid-glass-pill text-red-400 hover:text-red-300 flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                             >
                                 <Trash2 className="w-4 h-4" />
                                 Clear All
@@ -70,67 +73,66 @@ export default function WatchlistPage() {
 
                     {/* Empty State */}
                     {items.length === 0 ? (
-                        <div className="text-center py-20">
-                            <div className="w-24 h-24 mx-auto mb-6 bg-bg-card rounded-full flex items-center justify-center">
-                                <Film className="w-12 h-12 text-text-muted" />
+                        <div className="text-center py-20 liquid-glass-panel rounded-3xl p-8 max-w-xl mx-auto shadow-2xl">
+                            <div className="liquid-lens-avatar w-20 h-20 mx-auto mb-5 flex items-center justify-center">
+                                <Film className="w-8 h-8 text-accent" />
                             </div>
-                            <h2 className="text-2xl font-semibold mb-3">Your watchlist is empty</h2>
-                            <p className="text-text-secondary mb-6 max-w-md mx-auto">
-                                Start adding movies and TV shows to keep track of what you want to watch next.
+                            <h2 className="text-2xl font-black text-white mb-2">Your watchlist is empty</h2>
+                            <p className="text-text-secondary mb-6 text-sm max-w-md mx-auto font-medium">
+                                Start bookmarking movies and TV shows to create your personal fluid glass cinema queue.
                             </p>
-                            <Link href="/browse" className="btn-primary inline-flex items-center gap-2">
-                                Browse Content
+                            <Link href="/browse" className="liquid-btn-accent inline-flex items-center gap-2 px-6 py-3 text-sm font-bold cursor-pointer">
+                                Browse Titles
                             </Link>
                         </div>
                     ) : (
                         /* Watchlist Grid */
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                             {items.map((item) => (
-                                <div key={item.id} className="group">
+                                <div key={item.id} className="group select-none">
                                     <Link href={`/details/${item.media_type}/${item.id}`}>
-                                        <div className="poster-card aspect-[2/3] relative">
+                                        <div className="liquid-glass-card aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                             <Image
                                                 src={getImageUrl(item.poster_path)}
                                                 alt={item.title}
                                                 fill
                                                 sizes="(max-width: 768px) 100vw, 300px"
-                                                className="object-cover"
+                                                className="object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
 
                                             {/* Overlay */}
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent 
-                                                          opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <div className="absolute bottom-0 left-0 right-0 p-3">
-                                                    <div className="flex items-center gap-2 mb-2">
-                                                        <span className="badge">
-                                                            {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent 
+                                                          opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+                                                <div className="flex items-center gap-1.5 mb-2.5">
+                                                    <span className="liquid-glass-pill px-2 py-0.5 text-[10px] font-bold text-white">
+                                                        {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                                                    </span>
+                                                    {item.vote_average > 0 && (
+                                                        <span className="liquid-glass-pill flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold text-yellow-400">
+                                                            <Star className="w-2.5 h-2.5 fill-yellow-400" />
+                                                            {item.vote_average.toFixed(1)}
                                                         </span>
-                                                        {item.vote_average > 0 && (
-                                                            <span className="flex items-center gap-1 text-xs text-yellow-400">
-                                                                <Star className="w-3 h-3 fill-yellow-400" />
-                                                                {item.vote_average.toFixed(1)}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                    <div className="flex gap-2">
-                                                        <span className="flex-1 bg-accent hover:bg-accent-light text-white text-xs 
-                                                                       py-2 px-3 rounded-lg flex items-center justify-center gap-1">
-                                                            <Play className="w-3 h-3" />
-                                                            Watch
-                                                        </span>
-                                                        <button
-                                                            onClick={(e) => handleWatchTogether(e, item.id, item.media_type)}
-                                                            className="bg-white/20 hover:bg-white/30 text-white text-xs 
-                                                                     py-2 px-3 rounded-lg flex items-center gap-1"
-                                                        >
-                                                            <Users className="w-3 h-3" />
-                                                        </button>
-                                                    </div>
+                                                    )}
+                                                </div>
+                                                <div className="flex gap-2">
+                                                    <span className="flex-1 liquid-btn-accent text-white text-xs 
+                                                                   py-2 px-3 rounded-full flex items-center justify-center gap-1 font-bold shadow-md">
+                                                        <Play className="w-3 h-3 fill-white" />
+                                                        Watch
+                                                    </span>
+                                                    <button
+                                                        onClick={(e) => handleWatchTogether(e, item.id, item.media_type)}
+                                                        title="Watch Party"
+                                                        className="liquid-glass-pill text-white text-xs 
+                                                                 p-2 rounded-full flex items-center justify-center cursor-pointer"
+                                                    >
+                                                        <Users className="w-3.5 h-3.5 text-accent" />
+                                                    </button>
                                                 </div>
                                             </div>
 
                                             {/* Remove Button */}
-                                            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <div className="absolute top-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity z-20 liquid-glass-pill p-1">
                                                 <WatchlistButton
                                                     item={{
                                                         id: item.id,
@@ -146,8 +148,8 @@ export default function WatchlistPage() {
                                             </div>
                                         </div>
                                     </Link>
-                                    <h3 className="mt-2 text-sm font-medium truncate">{item.title}</h3>
-                                    <p className="text-xs text-text-muted">
+                                    <h3 className="mt-2 text-xs sm:text-sm font-bold truncate text-white group-hover:text-accent transition-colors">{item.title}</h3>
+                                    <p className="text-[11px] font-medium text-text-muted mt-0.5">
                                         {item.release_date?.split('-')[0] || 'N/A'}
                                         <span className="mx-1">•</span>
                                         Added {new Date(item.addedAt).toLocaleDateString()}

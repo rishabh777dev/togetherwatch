@@ -321,76 +321,83 @@ function BrowseContent() {
 
             <div className="pt-20 pb-12">
                 {/* Hero Search Section */}
-                <div className="relative py-12 px-4 bg-gradient-to-b from-accent/10 to-transparent">
+                <div className="relative py-12 px-4 overflow-hidden">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-accent/15 rounded-full blur-[140px] pointer-events-none -z-10" />
                     <div className="max-w-4xl mx-auto text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Discover & Watch Together
+                        <div className="inline-flex items-center gap-2 liquid-glass-pill px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent mb-4">
+                            <Sparkles className="w-3.5 h-3.5 text-accent" />
+                            Endless Discovery
+                        </div>
+                        <h1 className="text-4xl md:text-5xl font-black mb-3 tracking-tight text-white">
+                            Discover & Watch <span className="text-accent">Together</span>
                         </h1>
-                        <p className="text-text-secondary mb-8">
-                            Find movies, TV shows, and anime to enjoy with friends
+                        <p className="text-text-secondary mb-8 font-medium">
+                            Explore trending cinema, TV sagas, and anime curated in fluid glass
                         </p>
 
-                        {/* Search Bar */}
+                        {/* Liquid Glass Search Bar */}
                         <div className="relative max-w-2xl mx-auto">
-                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
-                            <input
-                                type="text"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Search movies, TV shows, and anime..."
-                                className="w-full pl-12 pr-12 py-4 bg-bg-secondary border border-border rounded-2xl 
-                                         text-lg outline-none focus:border-accent transition-colors"
-                            />
-                            {searchQuery && (
-                                <button
-                                    onClick={() => setSearchQuery('')}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 p-1 hover:bg-bg-hover rounded-full"
-                                >
-                                    <X className="w-5 h-5 text-text-muted" />
-                                </button>
-                            )}
-                            {isSearching && (
-                                <Loader2 className="absolute right-12 top-1/2 -translate-y-1/2 w-5 h-5 text-accent animate-spin" />
-                            )}
+                            <div className="liquid-glass-panel rounded-2xl p-1.5 shadow-2xl flex items-center">
+                                <Search className="ml-4 w-5 h-5 text-white/50" />
+                                <input
+                                    type="text"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder="Search movies, TV shows, and anime..."
+                                    className="w-full px-4 py-3 bg-transparent text-white placeholder-white/40
+                                             text-base md:text-lg outline-none font-medium"
+                                />
+                                {searchQuery && (
+                                    <button
+                                        onClick={() => setSearchQuery('')}
+                                        className="mr-3 p-1.5 liquid-glass-pill hover:text-white cursor-pointer"
+                                    >
+                                        <X className="w-4 h-4 text-white/60" />
+                                    </button>
+                                )}
+                                {isSearching && (
+                                    <Loader2 className="mr-4 w-5 h-5 text-accent animate-spin" />
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 {/* Filters */}
-                <div className="px-4 py-6 border-b border-border">
+                <div className="px-4 py-4 border-b border-white/5">
                     <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                            {/* Type Filter */}
-                            <div className="flex items-center bg-bg-secondary rounded-xl p-1">
+                        <div className="flex flex-wrap items-center gap-3">
+                            {/* Type Filter Liquid Glass Pills */}
+                            <div className="liquid-glass-panel rounded-full p-1 flex items-center gap-1">
                                 <button
                                     onClick={() => setMediaType('all')}
-                                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors
-                                              ${mediaType === 'all' ? 'bg-accent text-white' : 'hover:bg-bg-hover'}`}
+                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer
+                                              ${mediaType === 'all' ? 'liquid-btn-accent shadow-sm' : 'text-white/70 hover:text-white'}`}
                                 >
                                     All
                                 </button>
                                 <button
                                     onClick={() => setMediaType('movie')}
-                                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2
-                                              ${mediaType === 'movie' ? 'bg-accent text-white' : 'hover:bg-bg-hover'}`}
+                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer
+                                              ${mediaType === 'movie' ? 'liquid-btn-accent shadow-sm' : 'text-white/70 hover:text-white'}`}
                                 >
-                                    <Film className="w-4 h-4" />
+                                    <Film className="w-3.5 h-3.5" />
                                     Movies
                                 </button>
                                 <button
                                     onClick={() => setMediaType('tv')}
-                                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2
-                                              ${mediaType === 'tv' ? 'bg-accent text-white' : 'hover:bg-bg-hover'}`}
+                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer
+                                              ${mediaType === 'tv' ? 'liquid-btn-accent shadow-sm' : 'text-white/70 hover:text-white'}`}
                                 >
-                                    <Tv className="w-4 h-4" />
+                                    <Tv className="w-3.5 h-3.5" />
                                     TV Shows
                                 </button>
                                 <button
                                     onClick={() => setMediaType('anime')}
-                                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2
-                                              ${mediaType === 'anime' ? 'bg-accent text-white' : 'hover:bg-bg-hover'}`}
+                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer
+                                              ${mediaType === 'anime' ? 'liquid-btn-accent shadow-sm' : 'text-white/70 hover:text-white'}`}
                                 >
-                                    <Sparkles className="w-4 h-4" />
+                                    <Sparkles className="w-3.5 h-3.5" />
                                     Anime
                                 </button>
                             </div>
@@ -409,30 +416,30 @@ function BrowseContent() {
                                         }
                                         router.push(`/browse?${params.toString()}`);
                                     }}
-                                    className="appearance-none px-4 py-2 pr-10 bg-bg-secondary border border-border rounded-xl 
-                                             text-sm outline-none focus:border-accent cursor-pointer"
+                                    className="appearance-none px-4 py-2 pr-10 liquid-glass-pill rounded-full
+                                             text-xs sm:text-sm font-semibold outline-none text-white/90 cursor-pointer bg-transparent"
                                 >
                                     {GENRES.map((g) => (
-                                        <option key={g.id} value={g.id}>{g.name}</option>
+                                        <option key={g.id} value={g.id} className="bg-[#121216] text-white">{g.name}</option>
                                     ))}
                                 </select>
-                                <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                <svg className="absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/50 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </div>
                         </div>
 
                         {/* View Toggle */}
-                        <div className="flex items-center gap-2 bg-bg-secondary rounded-xl p-1">
+                        <div className="liquid-glass-pill p-1 rounded-full flex items-center gap-1">
                             <button
                                 onClick={() => setViewMode('grid')}
-                                className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-bg-hover' : ''}`}
+                                className={`p-1.5 rounded-full transition-all cursor-pointer ${viewMode === 'grid' ? 'bg-white/20 text-white' : 'text-white/60 hover:text-white'}`}
                             >
-                                <Grid className="w-5 h-5" />
+                                <Grid className="w-4 h-4" />
                             </button>
                             <button
                                 onClick={() => setViewMode('list')}
-                                className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-bg-hover' : ''}`}
+                                className={`p-1.5 rounded-full transition-all cursor-pointer ${viewMode === 'list' ? 'bg-white/20 text-white' : 'text-white/60 hover:text-white'}`}
                             >
-                                <List className="w-5 h-5" />
+                                <List className="w-4 h-4" />
                             </button>
                         </div>
                     </div>
@@ -485,46 +492,44 @@ function BrowseContent() {
                                             <Link
                                                 key={anime.id}
                                                 href={`/watch/anime/${anime.id}`}
-                                                className="group"
+                                                className="group select-none"
                                             >
-                                                <div className="poster-card aspect-[2/3] relative">
+                                                <div className="liquid-glass-card aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                                     <Image
                                                         src={anime.coverImage.large}
                                                         alt={anime.title.english || anime.title.romaji}
                                                         fill
                                                         priority={index < 6}
                                                         sizes="(max-width: 768px) 100vw, 300px"
-                                                        className="object-cover"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />
 
                                                     {/* Overlay */}
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent 
-                                                                  opacity-0 group-hover:opacity-100 transition-opacity">
-                                                        <div className="absolute bottom-0 left-0 right-0 p-3">
-                                                            <div className="flex items-center gap-2 mb-2">
-                                                                <span className="badge">
-                                                                    {anime.format || 'Anime'}
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent 
+                                                                  opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+                                                        <div className="flex items-center gap-1.5 mb-2.5">
+                                                            <span className="liquid-glass-pill px-2 py-0.5 text-[10px] font-bold text-white">
+                                                                {anime.format || 'Anime'}
+                                                            </span>
+                                                            {anime.averageScore && (
+                                                                <span className="liquid-glass-pill px-2 py-0.5 text-[10px] font-bold text-yellow-400">
+                                                                    ★ {(anime.averageScore / 10).toFixed(1)}
                                                                 </span>
-                                                                {anime.averageScore && (
-                                                                    <span className="text-xs text-yellow-400">
-                                                                        Rating {(anime.averageScore / 10).toFixed(1)}
-                                                                    </span>
-                                                                )}
-                                                            </div>
-                                                            <div className="flex gap-2">
-                                                                <span className="flex-1 bg-accent hover:bg-accent-light text-white text-xs 
-                                                                               py-2 px-3 rounded-lg flex items-center justify-center gap-1">
-                                                                    <Play className="w-3 h-3" />
-                                                                    Watch
-                                                                </span>
-                                                            </div>
+                                                            )}
+                                                        </div>
+                                                        <div className="flex gap-2">
+                                                            <span className="flex-1 liquid-btn-accent text-white text-xs 
+                                                                           py-2 px-3 rounded-full flex items-center justify-center gap-1 font-bold shadow-md">
+                                                                <Play className="w-3 h-3 fill-white" />
+                                                                Watch
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <h3 className="mt-2 text-sm font-medium truncate">
+                                                <h3 className="mt-2 text-xs sm:text-sm font-bold truncate text-white group-hover:text-accent transition-colors">
                                                     {anime.title.english || anime.title.romaji}
                                                 </h3>
-                                                <p className="text-xs text-text-muted">
+                                                <p className="text-[11px] font-medium text-text-muted mt-0.5">
                                                     {anime.episodes ? `${anime.episodes} Episodes` : 'Ongoing'}
                                                 </p>
                                             </Link>
@@ -535,52 +540,52 @@ function BrowseContent() {
                                             <Link
                                                 key={mediaKey(item)}
                                                 href={`/details/${item.media_type || 'movie'}/${item.imdbID || item.id}`}
-                                                className="group"
+                                                className="group select-none"
                                             >
-                                                <div className="poster-card aspect-[2/3] relative">
+                                                <div className="liquid-glass-card aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                                     <Image
                                                         src={getImageUrl(item.poster_path)}
                                                         alt={item.title || item.name || ''}
                                                         fill
                                                         priority={index < 6}
                                                         sizes="(max-width: 768px) 100vw, 300px"
-                                                        className="object-cover"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />
 
                                                     {/* Overlay */}
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent 
-                                                                  opacity-0 group-hover:opacity-100 transition-opacity">
-                                                        <div className="absolute bottom-0 left-0 right-0 p-3">
-                                                            <div className="flex items-center gap-2 mb-2">
-                                                                <span className="badge">
-                                                                    {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent 
+                                                                  opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
+                                                        <div className="flex items-center gap-1.5 mb-2.5">
+                                                            <span className="liquid-glass-pill px-2 py-0.5 text-[10px] font-bold text-white">
+                                                                {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                                                            </span>
+                                                            {item.vote_average > 0 && (
+                                                                <span className="liquid-glass-pill px-2 py-0.5 text-[10px] font-bold text-yellow-400">
+                                                                    ★ {item.vote_average.toFixed(1)}
                                                                 </span>
-                                                                {item.vote_average > 0 && (
-                                                                    <span className="text-xs text-yellow-400">
-                                                                        Rating {item.vote_average.toFixed(1)}
-                                                                    </span>
-                                                                )}
-                                                            </div>
-                                                            <div className="flex gap-2">
-                                                                <span className="flex-1 bg-accent hover:bg-accent-light text-white text-xs 
-                                                                               py-2 px-3 rounded-lg flex items-center justify-center gap-1">
-                                                                    <Play className="w-3 h-3" />
-                                                                    Watch
-                                                                </span>
-                                                                <button
-                                                                    onClick={(e) => handleWatchTogether(e, item)}
-                                                                    className="bg-white/20 hover:bg-white/30 text-white text-xs 
-                                                                             py-2 px-3 rounded-lg flex items-center gap-1">
-                                                                    <Users className="w-3 h-3" />
-                                                                </button>
-                                                            </div>
+                                                            )}
+                                                        </div>
+                                                        <div className="flex gap-2">
+                                                            <span className="flex-1 liquid-btn-accent text-white text-xs 
+                                                                           py-2 px-3 rounded-full flex items-center justify-center gap-1 font-bold shadow-md">
+                                                                <Play className="w-3 h-3 fill-white" />
+                                                                Watch
+                                                            </span>
+                                                            <button
+                                                                onClick={(e) => handleWatchTogether(e, item)}
+                                                                title="Watch Party"
+                                                                className="liquid-glass-pill text-white text-xs 
+                                                                         p-2 rounded-full flex items-center justify-center hover:text-white cursor-pointer"
+                                                            >
+                                                                <Users className="w-3.5 h-3.5 text-accent" />
+                                                            </button>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <h3 className="mt-2 text-sm font-medium truncate">
+                                                <h3 className="mt-2 text-xs sm:text-sm font-bold truncate text-white group-hover:text-accent transition-colors">
                                                     {item.title || item.name}
                                                 </h3>
-                                                <p className="text-xs text-text-muted">
+                                                <p className="text-[11px] font-medium text-text-muted mt-0.5">
                                                     {item.release_date ? new Date(item.release_date).getFullYear() : item.first_air_date ? new Date(item.first_air_date).getFullYear() : ''}
                                                 </p>
                                             </Link>
@@ -591,8 +596,8 @@ function BrowseContent() {
                                 {/* Infinite Scroll Loader Sentinel */}
                                 <div ref={observerTargetRef} className="py-12 flex flex-col items-center justify-center min-h-[100px]">
                                     {isLoadingMore && (
-                                        <div className="flex items-center gap-3 text-accent font-medium bg-bg-secondary px-6 py-3 rounded-full border border-border shadow-lg animate-pulse">
-                                            <Loader2 className="w-5 h-5 animate-spin text-accent" />
+                                        <div className="flex items-center gap-3 text-accent font-semibold liquid-glass-panel px-6 py-3 rounded-full shadow-lg">
+                                            <Loader2 className="w-4 h-4 animate-spin text-accent" />
                                             <span className="text-sm">Loading more titles...</span>
                                         </div>
                                     )}

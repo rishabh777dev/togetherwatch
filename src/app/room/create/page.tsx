@@ -247,12 +247,15 @@ function CreateRoomModal() {
     };
 
     return (
-        <div className="w-full max-w-2xl bg-[#0d0d0d] border border-white/10 rounded-2xl shadow-2xl shadow-black/50 overflow-visible relative">
+        <div className="w-full max-w-2xl liquid-glass-panel rounded-[2rem] shadow-2xl overflow-visible relative">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-white/5">
-                <h2 className="text-lg sm:text-xl font-bold text-white tracking-wide">Create Room</h2>
-                <button onClick={() => router.back()} className="text-white/40 hover:text-white transition-colors">
-                    <X className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse shadow-[0_0_8px_rgba(229,9,20,0.8)]" />
+                    <h2 className="text-lg sm:text-xl font-black text-white tracking-wide">Create Watch Room</h2>
+                </div>
+                <button onClick={() => router.back()} className="p-2 liquid-glass-pill rounded-full text-white/50 hover:text-white transition-colors cursor-pointer">
+                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
             </div>
 
@@ -397,11 +400,11 @@ function CreateRoomModal() {
             </div>
 
             {/* Footer */}
-            <div className="p-4 sm:p-6 border-t border-white/5 bg-[#0a0a0a] flex justify-end">
+            <div className="p-4 sm:p-6 border-t border-white/10 flex justify-end">
                 <button
                     onClick={handleCreateRoom}
                     disabled={isCreating || !selectedMedia}
-                    className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl bg-accent text-white font-bold tracking-wide hover:bg-accent-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-xs sm:text-sm shadow-lg shadow-accent/20"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-full liquid-btn-accent text-white font-black uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-xs sm:text-sm shadow-xl cursor-pointer"
                 >
                     {isCreating ? <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin" /> : 'Create Room'}
                 </button>
@@ -412,12 +415,16 @@ function CreateRoomModal() {
 
 export default function CreateRoomPage() {
     return (
-        <main className="min-h-screen bg-[#0b0b0b] flex flex-col">
+        <main className="min-h-screen bg-[#070709] flex flex-col relative overflow-hidden">
             <Navbar />
+
+            {/* Ambient liquid blobs */}
+            <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] rounded-full bg-accent/20 filter blur-[130px] pointer-events-none" />
+            <div className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] rounded-full bg-cyan-500/15 filter blur-[130px] pointer-events-none" />
             
-            <div className="flex-1 flex items-center justify-center px-3 sm:px-4 pt-24 sm:pt-28 pb-8 overflow-visible">
+            <div className="flex-1 flex items-center justify-center px-3 sm:px-4 pt-24 sm:pt-28 pb-8 overflow-visible relative z-10">
                 <Suspense fallback={
-                    <div className="w-full max-w-2xl h-[400px] bg-[#0d0d0d] border border-white/10 rounded-2xl flex items-center justify-center">
+                    <div className="w-full max-w-2xl h-[400px] liquid-glass-panel rounded-[2rem] flex items-center justify-center">
                         <Loader2 className="w-8 h-8 animate-spin text-accent" />
                     </div>
                 }>

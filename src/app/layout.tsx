@@ -3,6 +3,7 @@ import './globals.css';
 import AuthProvider from '@/components/AuthProvider';
 import PWAProvider from '@/components/PWAProvider';
 import InstallAppButton from '@/components/InstallAppButton';
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 
 export const viewport: Viewport = {
     themeColor: '#070709',
@@ -60,12 +61,14 @@ export default function RootLayout({
                 <meta name="msapplication-TileImage" content="/icon-512.png" />
             </head>
             <body className="min-h-screen bg-night-800 text-text-primary antialiased" suppressHydrationWarning>
-                <AuthProvider>
-                    <PWAProvider>
-                        {children}
-                        <InstallAppButton variant="floating" />
-                    </PWAProvider>
-                </AuthProvider>
+                <SmoothScrollProvider>
+                    <AuthProvider>
+                        <PWAProvider>
+                            {children}
+                            <InstallAppButton variant="floating" />
+                        </PWAProvider>
+                    </AuthProvider>
+                </SmoothScrollProvider>
             </body>
         </html>
     );

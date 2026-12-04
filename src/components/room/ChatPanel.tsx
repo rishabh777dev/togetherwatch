@@ -268,7 +268,7 @@ export default function ChatPanel({ roomCode, isOpen = true }: ChatPanelProps) {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 scrollbar-thin">
+            <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 space-y-3.5 scrollbar-thin">
                 {isLoading ? (
                     <div className="text-center text-white/40 py-8 text-xs font-medium">
                         Loading messages...

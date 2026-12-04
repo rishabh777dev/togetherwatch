@@ -58,7 +58,7 @@ export default function SourceSelector({
                     />
 
                     <div className="absolute right-0 bottom-full mb-2 lg:bottom-auto lg:top-full lg:mb-0 lg:mt-2 z-50 w-80 overflow-hidden rounded-3xl liquid-glass-panel shadow-2xl">
-                        <div className="p-2 max-h-80 overflow-y-auto no-scrollbar">
+                        <div data-lenis-prevent className="p-2 max-h-80 overflow-y-auto no-scrollbar">
                             <p className="mb-1.5 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/40">
                                 Switch Video Source
                             </p>

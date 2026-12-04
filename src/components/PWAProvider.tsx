@@ -83,7 +83,7 @@ export default function PWAProvider({ children }: { children: React.ReactNode })
             {/* iOS Add to Home Screen Instructions Modal */}
             {showIOSPrompt && (
                 <div 
-                    className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+                    data-lenis-prevent className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
                     onClick={() => setShowIOSPrompt(false)}
                 >
                     <div 

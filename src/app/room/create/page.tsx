@@ -322,7 +322,7 @@ function CreateRoomModal() {
 
                         {/* Search Results Dropdown */}
                         {searchResults.length > 0 && (
-                            <div ref={listRef} className="absolute left-0 right-0 top-full mt-2 liquid-glass-panel rounded-2xl shadow-2xl max-h-80 overflow-y-auto z-50 p-2">
+                            <div ref={listRef} data-lenis-prevent className="absolute left-0 right-0 top-full mt-2 liquid-glass-panel rounded-2xl shadow-2xl max-h-80 overflow-y-auto z-50 p-2">
                                     {searchResults.map((result) => (
                                       <button
                                         key={`${result.media_type || 'movie'}:${result.id}`}

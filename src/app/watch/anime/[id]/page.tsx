@@ -494,7 +494,7 @@ function AnimeWatchContent() {
                             <Play className="w-4 h-4 text-accent" />
                             Episodes
                         </h2>
-                        <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-15 gap-2 max-h-[350px] overflow-y-auto py-1 pr-1 no-scrollbar">
+                        <div data-lenis-prevent className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 xl:grid-cols-15 gap-2 max-h-[350px] overflow-y-auto py-1 pr-1 no-scrollbar">
                             {Array.from({ length: totalEpisodes }, (_, i) => i + 1).map((ep) => (
                                 <button
                                     key={ep}

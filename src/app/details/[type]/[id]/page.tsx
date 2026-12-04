@@ -820,7 +820,7 @@ function DetailsContent() {
             {/* TRAILER POPUP MODAL (Liquid Glass Window) */}
             {showTrailerModal && trailerVideo && (
                 <div 
-                    className="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8 animate-fade-in"
+                    data-lenis-prevent className="fixed inset-0 z-50 bg-black/85 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8 animate-fade-in"
                     onClick={() => setShowTrailerModal(false)}
                 >
                     <div 

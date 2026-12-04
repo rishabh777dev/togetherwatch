@@ -949,7 +949,7 @@ function WatchPageContent() {
                                 Loading episodes...
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 max-h-[600px] overflow-y-auto pr-1 no-scrollbar">
+                            <div data-lenis-prevent className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 max-h-[600px] overflow-y-auto pr-1 no-scrollbar">
                                 {episodes.map((ep) => {
                                     const isSelected = selectedEpisode === ep.episode_number;
                                     return (

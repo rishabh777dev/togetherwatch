@@ -47,6 +47,63 @@ const TMDB_PROVIDERS: Record<string, string> = {
     'jio-cinema': '220',
 };
 
+const LANGUAGES = [
+    { id: 'all', name: 'All Languages', tmdb: '' },
+    { id: 'hi', name: 'Bollywood (Hindi)', tmdb: 'hi' },
+    { id: 'te', name: 'Tollywood (Telugu)', tmdb: 'te' },
+    { id: 'south', name: 'South Indian (All)', tmdb: 'te|ta|ml|kn' },
+    { id: 'ta', name: 'Kollywood (Tamil)', tmdb: 'ta' },
+    { id: 'ml', name: 'Mollywood (Malayalam)', tmdb: 'ml' },
+    { id: 'kn', name: 'Sandalwood (Kannada)', tmdb: 'kn' },
+    { id: 'en', name: 'Hollywood (English)', tmdb: 'en' },
+    { id: 'ko', name: 'Korean', tmdb: 'ko' },
+    { id: 'ja', name: 'Japanese', tmdb: 'ja' },
+];
+
+const LANGUAGE_MAP: Record<string, { label: string; tmdb: string }> = Object.fromEntries(
+    LANGUAGES.filter((l) => l.id !== 'all').map((l) => [l.id, { label: l.name, tmdb: l.tmdb }])
+);
+
+function buildBrowseDiscoverParams(
+    pageNum: number,
+    genre: string,
+    provider: string,
+    lang: string
+): { movie: Record<string, string>; tv: Record<string, string> } {
+    const base: Record<string, string> = { page: String(pageNum), sort_by: 'popularity.desc' };
+    const paramsMovie: Record<string, string> = { ...base };
+    const paramsTV: Record<string, string> = { ...base };
+
+    if (provider !== 'all') {
+        const providerId = TMDB_PROVIDERS[provider];
+        if (providerId) {
+            const watchRegion = provider === 'jio-cinema' ? 'IN' : 'US';
+            paramsMovie.with_watch_providers = providerId;
+            paramsMovie.watch_region = watchRegion;
+            paramsTV.with_watch_providers = providerId;
+            paramsTV.watch_region = watchRegion;
+        }
+    }
+
+    if (genre !== 'all') {
+        const genreIds = TMDB_GENRES[genre];
+        if (genreIds) {
+            paramsMovie.with_genres = genreIds.movie;
+            paramsTV.with_genres = genreIds.tv;
+        }
+    }
+
+    if (lang !== 'all' && LANGUAGE_MAP[lang]) {
+        const tmdbLang = LANGUAGE_MAP[lang].tmdb;
+        paramsMovie.with_original_language = tmdbLang;
+        paramsMovie['vote_count.gte'] = '25';
+        paramsTV.with_original_language = tmdbLang;
+        paramsTV['vote_count.gte'] = '15';
+    }
+
+    return { movie: paramsMovie, tv: paramsTV };
+}
+
 const mediaKey = (item: Movie) => `${item.media_type || 'movie'}:${item.imdbID || item.id}`;
 
 function uniqueMedia(items: Movie[]) {
@@ -65,12 +122,14 @@ function BrowseContent() {
     const typeFromUrl = searchParams.get('type') as MediaType | null;
     const genreFromUrl = searchParams.get('genre');
     const providerFromUrl = searchParams.get('provider');
+    const langFromUrl = searchParams.get('lang');
     const queryFromUrl = searchParams.get('q');
 
     const [searchQuery, setSearchQuery] = useState(queryFromUrl || '');
     const [mediaType, setMediaType] = useState<MediaType>(typeFromUrl || 'all');
     const [genre, setGenre] = useState(genreFromUrl || 'all');
     const [provider, setProvider] = useState(providerFromUrl || 'all');
+    const [lang, setLang] = useState(langFromUrl || 'all');
     const [viewMode, setViewMode] = useState<ViewMode>('grid');
     const [isLoading, setIsLoading] = useState(true);
     const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -91,8 +150,9 @@ function BrowseContent() {
         setMediaType(typeFromUrl || 'all');
         setGenre(genreFromUrl || 'all');
         setProvider(providerFromUrl || 'all');
+        setLang(langFromUrl || 'all');
         setSearchQuery(queryFromUrl || '');
-    }, [typeFromUrl, genreFromUrl, providerFromUrl, queryFromUrl]);
+    }, [typeFromUrl, genreFromUrl, providerFromUrl, langFromUrl, queryFromUrl]);
 
     // Load initial data based on current active filters
     useEffect(() => {
@@ -104,27 +164,8 @@ function BrowseContent() {
             setHasMore(true);
 
             try {
-                if (genre !== 'all' || provider !== 'all') {
-                    const paramsMovie: Record<string, string> = { page: '1' };
-                    const paramsTV: Record<string, string> = { page: '1' };
-
-                    if (provider !== 'all') {
-                        const providerId = TMDB_PROVIDERS[provider];
-                        if (providerId) {
-                            paramsMovie.with_watch_providers = providerId;
-                            paramsMovie.watch_region = 'US';
-                            paramsTV.with_watch_providers = providerId;
-                            paramsTV.watch_region = 'US';
-                        }
-                    }
-
-                    if (genre !== 'all') {
-                        const genreIds = TMDB_GENRES[genre];
-                        if (genreIds) {
-                            paramsMovie.with_genres = genreIds.movie;
-                            paramsTV.with_genres = genreIds.tv;
-                        }
-                    }
+                if (genre !== 'all' || provider !== 'all' || lang !== 'all') {
+                    const { movie: paramsMovie, tv: paramsTV } = buildBrowseDiscoverParams(1, genre, provider, lang);
 
                     const [discoveredMovies, discoveredTV] = await Promise.all([
                         discoverMedia('movie', paramsMovie),
@@ -162,7 +203,7 @@ function BrowseContent() {
         return () => {
             isMounted = false;
         };
-    }, [genre, provider]);
+    }, [genre, provider, lang]);
 
     // Infinite Scroll: Load Next Page
     const loadMore = useCallback(async () => {
@@ -172,27 +213,8 @@ function BrowseContent() {
         const nextPage = page + 1;
 
         try {
-            if (genre !== 'all' || provider !== 'all') {
-                const paramsMovie: Record<string, string> = { page: String(nextPage) };
-                const paramsTV: Record<string, string> = { page: String(nextPage) };
-
-                if (provider !== 'all') {
-                    const providerId = TMDB_PROVIDERS[provider];
-                    if (providerId) {
-                        paramsMovie.with_watch_providers = providerId;
-                        paramsMovie.watch_region = 'US';
-                        paramsTV.with_watch_providers = providerId;
-                        paramsTV.watch_region = 'US';
-                    }
-                }
-
-                if (genre !== 'all') {
-                    const genreIds = TMDB_GENRES[genre];
-                    if (genreIds) {
-                        paramsMovie.with_genres = genreIds.movie;
-                        paramsTV.with_genres = genreIds.tv;
-                    }
-                }
+            if (genre !== 'all' || provider !== 'all' || lang !== 'all') {
+                const { movie: paramsMovie, tv: paramsTV } = buildBrowseDiscoverParams(nextPage, genre, provider, lang);
 
                 const [discoveredMovies, discoveredTV] = await Promise.all([
                     discoverMedia('movie', paramsMovie),
@@ -234,7 +256,7 @@ function BrowseContent() {
         } finally {
             setIsLoadingMore(false);
         }
-    }, [isLoading, isLoadingMore, hasMore, searchQuery, page, genre, provider]);
+    }, [isLoading, isLoadingMore, hasMore, searchQuery, page, genre, provider, lang]);
 
     // Attach IntersectionObserver for Endless Scroll
     useEffect(() => {
@@ -425,6 +447,31 @@ function BrowseContent() {
                                 </select>
                                 <svg className="absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/50 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </div>
+
+                            {/* Language / Cinema Filter */}
+                            <div className="relative">
+                                <select
+                                    value={lang}
+                                    aria-label="Filter by cinema or language"
+                                    onChange={(e) => {
+                                        const newLang = e.target.value;
+                                        const params = new URLSearchParams(searchParams.toString());
+                                        if (newLang === 'all') {
+                                            params.delete('lang');
+                                        } else {
+                                            params.set('lang', newLang);
+                                        }
+                                        router.push(`/browse?${params.toString()}`);
+                                    }}
+                                    className="appearance-none px-4 py-2 pr-10 liquid-glass-pill rounded-full
+                                             text-xs sm:text-sm font-semibold outline-none text-white/90 cursor-pointer bg-transparent"
+                                >
+                                    {LANGUAGES.map((l) => (
+                                        <option key={l.id} value={l.id} className="bg-[#121216] text-white">{l.name}</option>
+                                    ))}
+                                </select>
+                                <svg className="absolute right-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/50 pointer-events-none" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                            </div>
                         </div>
 
                         {/* View Toggle */}
@@ -456,14 +503,22 @@ function BrowseContent() {
                                 ) : (
                                     <>
                                         Showing {displayContent.length} titles
-                                        {(genre !== 'all' || provider !== 'all') && (
+                                        {(genre !== 'all' || lang !== 'all') && (
                                             <>
                                                 {' '}in{' '}
                                                 <span className="text-accent capitalize font-semibold">
                                                     {[
-                                                        genre !== 'all' ? `${genre}` : null,
-                                                        provider !== 'all' ? `${provider.replace('-', ' ')}` : null
-                                                    ].filter(Boolean).join(' on ')}
+                                                        lang !== 'all' ? (LANGUAGE_MAP[lang]?.label || lang) : null,
+                                                        genre !== 'all' ? genre : null,
+                                                    ].filter(Boolean).join(' · ')}
+                                                </span>
+                                            </>
+                                        )}
+                                        {provider !== 'all' && (
+                                            <>
+                                                {' '}on{' '}
+                                                <span className="text-accent capitalize font-semibold">
+                                                    {provider.replace('-', ' ')}
                                                 </span>
                                             </>
                                         )}

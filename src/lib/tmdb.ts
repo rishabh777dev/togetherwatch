@@ -191,6 +191,40 @@ export async function getKDramas(): Promise<Movie[]> {
     return (data?.results || []).map((m: any) => ({ ...m, media_type: 'tv' }));
 }
 
+function getTodayISODate(): string {
+    return new Date().toISOString().split('T')[0];
+}
+
+export async function getBollywoodMovies(): Promise<Movie[]> {
+    const data = await fetchTMDB('/discover/movie', {
+        with_original_language: 'hi',
+        sort_by: 'popularity.desc',
+        'vote_count.gte': '100',
+        'primary_release_date.lte': getTodayISODate(),
+    });
+    return (data?.results || []).map((m: any) => ({ ...m, media_type: 'movie' }));
+}
+
+export async function getTollywoodSouthMovies(): Promise<Movie[]> {
+    const data = await fetchTMDB('/discover/movie', {
+        with_original_language: 'te|ta|ml|kn',
+        sort_by: 'popularity.desc',
+        'vote_count.gte': '80',
+        'primary_release_date.lte': getTodayISODate(),
+    });
+    return (data?.results || []).map((m: any) => ({ ...m, media_type: 'movie' }));
+}
+
+export async function getIndianSeries(): Promise<Movie[]> {
+    const data = await fetchTMDB('/discover/tv', {
+        with_origin_country: 'IN',
+        without_genres: '10767,10764,10763,10766',
+        sort_by: 'popularity.desc',
+        'vote_count.gte': '40',
+    });
+    return (data?.results || []).map((m: any) => ({ ...m, media_type: 'tv' }));
+}
+
 export async function getSciFiMovies(): Promise<Movie[]> {
     const data = await fetchTMDB('/discover/movie', { with_genres: '878', sort_by: 'popularity.desc' });
     return (data?.results || []).map((m: any) => ({ ...m, media_type: 'movie' }));

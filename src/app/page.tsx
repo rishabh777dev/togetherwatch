@@ -17,6 +17,9 @@ import {
     getActionMovies,
     getAnimeShows,
     getKDramas,
+    getBollywoodMovies,
+    getTollywoodSouthMovies,
+    getIndianSeries,
     getSciFiMovies,
     getHorrorMovies,
     getComedyMovies,
@@ -34,18 +37,21 @@ export default async function HomePage() {
         getPopularTV().catch(() => []),
     ]);
 
-    const [topRatedMovies, topRatedTV, netflix, hbo] = await Promise.all([
+    const [topRatedMovies, topRatedTV, netflix, hbo, bollywoodMovies] = await Promise.all([
         getTopRatedMovies().catch(() => []),
         getTopRatedTV().catch(() => []),
         getNetflixOriginals().catch(() => []),
         getHBOOriginals().catch(() => []),
+        getBollywoodMovies().catch(() => []),
     ]);
 
-    const [trendingMovies, trendingTV, actionMovies, animeShows] = await Promise.all([
+    const [trendingMovies, trendingTV, actionMovies, animeShows, tollywoodSouthMovies, indianSeries] = await Promise.all([
         getTrendingMovies().catch(() => []),
         getTrendingTV().catch(() => []),
         getActionMovies().catch(() => []),
         getAnimeShows().catch(() => []),
+        getTollywoodSouthMovies().catch(() => []),
+        getIndianSeries().catch(() => []),
     ]);
 
     const [kDramas, sciFiMovies, horrorMovies, comedyMovies, upcomingMovies, anilistAnime] = await Promise.all([
@@ -91,6 +97,9 @@ export default async function HomePage() {
                 actionMovies={actionMovies}
                 animeShows={finalAnimeShows}
                 kDramas={kDramas}
+                bollywoodMovies={bollywoodMovies}
+                tollywoodSouthMovies={tollywoodSouthMovies}
+                indianSeries={indianSeries}
                 sciFiMovies={sciFiMovies}
                 horrorMovies={horrorMovies}
                 comedyMovies={comedyMovies}

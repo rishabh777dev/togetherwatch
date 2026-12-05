@@ -19,6 +19,9 @@ interface HomeContentRowsProps {
     actionMovies: Movie[];
     animeShows: Movie[];
     kDramas: Movie[];
+    bollywoodMovies: Movie[];
+    tollywoodSouthMovies: Movie[];
+    indianSeries: Movie[];
     sciFiMovies: Movie[];
     horrorMovies: Movie[];
     comedyMovies: Movie[];
@@ -54,6 +57,20 @@ export default function HomeContentRows(props: HomeContentRowsProps) {
                 mediaType="tv"
             />
 
+            {/* Bollywood Hits */}
+            <MovieRow
+                title="Bollywood Hits"
+                movies={props.bollywoodMovies}
+                mediaType="movie"
+            />
+
+            {/* Tollywood & South Indian Blockbusters */}
+            <MovieRow
+                title="Tollywood & South Blockbusters"
+                movies={props.tollywoodSouthMovies}
+                mediaType="movie"
+            />
+
             {/* Popular Anime Row */}
             <MovieRow
                 title="Popular Anime & Animation"
@@ -65,6 +82,13 @@ export default function HomeContentRows(props: HomeContentRowsProps) {
             <MovieRow
                 title="K-Drama & Asian Series"
                 movies={props.kDramas}
+                mediaType="tv"
+            />
+
+            {/* Indian Web Series */}
+            <MovieRow
+                title="Indian Web Series"
+                movies={props.indianSeries}
                 mediaType="tv"
             />
 

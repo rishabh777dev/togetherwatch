@@ -549,13 +549,13 @@ function BrowseContent() {
                                                 href={`/watch/anime/${anime.id}`}
                                                 className="group select-none"
                                             >
-                                                <div className="liquid-glass-card aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
+                                                <div className="liquid-poster-frame aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                                     <Image
                                                         src={anime.coverImage.large}
                                                         alt={anime.title.english || anime.title.romaji}
                                                         fill
                                                         priority={index < 6}
-                                                        sizes="(max-width: 768px) 100vw, 300px"
+                                                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />
 
@@ -597,13 +597,13 @@ function BrowseContent() {
                                                 href={`/details/${item.media_type || 'movie'}/${item.imdbID || item.id}`}
                                                 className="group select-none"
                                             >
-                                                <div className="liquid-glass-card aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
+                                                <div className="liquid-poster-frame aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                                     <Image
-                                                        src={getImageUrl(item.poster_path)}
+                                                        src={getImageUrl(item.poster_path, 'w342')}
                                                         alt={item.title || item.name || ''}
                                                         fill
                                                         priority={index < 6}
-                                                        sizes="(max-width: 768px) 100vw, 300px"
+                                                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />
 

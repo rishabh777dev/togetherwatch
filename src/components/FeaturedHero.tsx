@@ -22,7 +22,7 @@ export default function FeaturedHero({ movie }: FeaturedHeroProps) {
             <div className="absolute inset-0">
                 {movie.backdrop_path ? (
                     <Image
-                        src={getImageUrl(movie.backdrop_path, 'original')}
+                        src={getImageUrl(movie.backdrop_path, 'w1280')}
                         alt={title}
                         fill
                         className="object-cover object-top"

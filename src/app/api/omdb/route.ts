@@ -9,7 +9,10 @@ export async function GET(request: NextRequest) {
     if (!OMDB_API_KEY) {
         return NextResponse.json(
             { Response: 'False', Error: 'OMDb API key is not configured' },
-            { status: 503 }
+            {
+                status: 200,
+                headers: { 'Cache-Control': 'public, max-age=3600' },
+            }
         );
     }
 

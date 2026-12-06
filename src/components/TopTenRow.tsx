@@ -23,7 +23,7 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
     if (!movies.length) return null;
 
     return (
-        <section className="py-8 w-full relative z-20">
+        <section className="py-8 w-full relative z-20 row-cv-tall">
             <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 mb-6">
                 <div className="flex items-center justify-between">
                     <div className="flex flex-col">
@@ -64,9 +64,9 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
                             </div>
 
                             {/* Poster Card with Liquid Glass Framing */}
-                            <div className="liquid-glass-card relative z-10 aspect-[2/3] w-full rounded-2xl overflow-hidden shadow-2xl shadow-black/50 bg-[#101014] transition-all duration-300 group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
+                            <div className="liquid-poster-frame relative z-10 aspect-[2/3] w-full rounded-2xl overflow-hidden shadow-2xl shadow-black/50 bg-[#101014] transition-all duration-300 group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                 <Image
-                                    src={getImageUrl(movie.poster_path, 'w500')}
+                                    src={getImageUrl(movie.poster_path, 'w342')}
                                     alt={title}
                                     fill
                                     className="object-cover"

@@ -9,9 +9,10 @@ import { useEffect, useState } from 'react';
 interface HeroSlideProps {
     movie: Movie;
     isActive: boolean;
+    index: number;
 }
 
-function HeroSlide({ movie, isActive }: HeroSlideProps) {
+function HeroSlide({ movie, isActive, index }: HeroSlideProps) {
     const title = movie.title || movie.name || '';
     const releaseYear = movie.release_date
         ? new Date(movie.release_date).getFullYear()
@@ -24,11 +25,12 @@ function HeroSlide({ movie, isActive }: HeroSlideProps) {
             {/* Background Image */}
             <div className="absolute inset-0">
                 <Image
-                    src={getImageUrl(movie.backdrop_path, 'original')}
+                    src={getImageUrl(movie.backdrop_path, 'w1280')}
                     alt={title}
                     fill
                     className="object-cover object-top sm:object-center"
-                    priority={isActive}
+                    priority={index === 0}
+                    loading={index === 0 ? undefined : isActive ? 'eager' : 'lazy'}
                     sizes="100vw"
                 />
                 {/* Gradient Overlays tuned for mobile & desktop readability */}
@@ -165,6 +167,7 @@ export default function HeroCarousel({ movies }: HeroCarouselProps) {
                     key={`${movie.media_type || 'movie'}:${movie.id}`}
                     movie={movie}
                     isActive={index === activeIndex}
+                    index={index}
                 />
             ))}
 

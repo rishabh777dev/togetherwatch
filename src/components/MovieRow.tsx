@@ -26,7 +26,7 @@ export default function MovieRow({ title, movies, mediaType = 'movie' }: MovieRo
     if (!movies.length) return null;
 
     return (
-        <section className="py-6 lg:py-8 w-full">
+        <section className="py-6 lg:py-8 w-full row-cv">
             <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 mb-4">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -81,9 +81,9 @@ function MovieCard({ movie, mediaType }: { movie: Movie; mediaType: 'movie' | 't
             className="flex-shrink-0 w-[140px] sm:w-[165px] md:w-[185px] lg:w-[205px] group cursor-pointer select-none"
         >
             {/* Poster Card (2:3 Portrait Aspect Ratio) with Liquid Glass Framing */}
-            <div className="liquid-glass-card relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.04] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
+            <div className="liquid-poster-frame relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.04] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                 <Image
-                    src={getImageUrl(imagePath, 'w500')}
+                    src={getImageUrl(imagePath, 'w342')}
                     alt={title}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

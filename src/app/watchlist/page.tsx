@@ -91,12 +91,12 @@ export default function WatchlistPage() {
                             {items.map((item) => (
                                 <div key={item.id} className="group select-none">
                                     <Link href={`/details/${item.media_type}/${item.id}`}>
-                                        <div className="liquid-glass-card aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
+                                        <div className="liquid-poster-frame aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                             <Image
-                                                src={getImageUrl(item.poster_path)}
+                                                src={getImageUrl(item.poster_path, 'w342')}
                                                 alt={item.title}
                                                 fill
-                                                sizes="(max-width: 768px) 100vw, 300px"
+                                                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
 

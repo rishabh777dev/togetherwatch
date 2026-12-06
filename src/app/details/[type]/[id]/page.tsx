@@ -267,7 +267,7 @@ function DetailsContent() {
                 <div className="absolute inset-0 z-0">
                     {media.backdrop_path ? (
                         <Image
-                            src={getImageUrl(media.backdrop_path, 'original')}
+                            src={getImageUrl(media.backdrop_path, 'w1280')}
                             alt={title}
                             fill
                             priority

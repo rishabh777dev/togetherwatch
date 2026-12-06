@@ -180,9 +180,9 @@ export default function ContinueWatching() {
                             onClick={() => router.push(`/watch/${item.media_type}/${item.media_id}${item.media_type === 'tv' ? `?s=${item.season}&e=${item.episode}` : ''}`)}
                         >
                             {/* Card Image with Liquid Glass Framing */}
-                            <div className="liquid-glass-card relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
+                            <div className="liquid-poster-frame relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                 <Image
-                                    src={getImageUrl(imagePath || null, 'w500')}
+                                    src={getImageUrl(imagePath || null, 'w342')}
                                     alt={title}
                                     fill
                                     className="object-cover transition-transform duration-500 group-hover:scale-105"

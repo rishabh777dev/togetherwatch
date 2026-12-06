@@ -175,7 +175,7 @@ function PersonPageContent() {
                 <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-all duration-1000">
                     <div 
                         className="absolute inset-0 bg-cover bg-center scale-110 filter blur-[100px] opacity-20 brightness-50"
-                        style={{ backgroundImage: `url(${getImageUrl(heroBackdrop, 'original')})` }}
+                        style={{ backgroundImage: `url(${getImageUrl(heroBackdrop, 'w780')})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0b0b0b]/80 via-[#0b0b0b]/95 to-[#0b0b0b]" />
                 </div>
@@ -382,10 +382,10 @@ function PersonPageContent() {
                                         className="group flex flex-col cursor-pointer select-none"
                                     >
                                         {/* Poster Image Container */}
-                                        <div className="liquid-glass-card relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] transition-all duration-300 shadow-lg group-hover:shadow-2xl group-hover:scale-[1.03]">
+                                        <div className="liquid-poster-frame relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] transition-all duration-300 shadow-lg group-hover:shadow-2xl group-hover:scale-[1.03]">
                                             {item.poster_path ? (
                                                 <Image
-                                                    src={getImageUrl(item.poster_path, 'w500')}
+                                                    src={getImageUrl(item.poster_path, 'w342')}
                                                     alt={title}
                                                     fill
                                                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"

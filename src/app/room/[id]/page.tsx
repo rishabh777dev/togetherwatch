@@ -291,7 +291,22 @@ export default function RoomPage() {
         });
 
         return () => { sourceChannel.unsubscribe(); };
-    }, [roomCodeParam, setRoomId, setRoomName, setIsHost, setMedia, user]);
+    }, [
+        roomCodeParam,
+        isHostParam,
+        nameParam,
+        mediaIdParam,
+        mediaTypeParam,
+        mediaTitleParam,
+        senderKey,
+        setRoomId,
+        setRoomName,
+        setIsHost,
+        setMedia,
+        setIsIframeReady,
+        setSyncKey,
+        user,
+    ]);
 
     const handleNameSubmit = (e: React.FormEvent) => {
         e.preventDefault();

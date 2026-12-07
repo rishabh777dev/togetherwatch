@@ -148,7 +148,7 @@ export default function HeroCarousel({ movies }: HeroCarouselProps) {
     useEffect(() => {
         if (!movies.length) return;
         const interval = setInterval(() => {
-            nextSlide();
+            setActiveIndex((current) => (current + 1) % movies.length);
         }, 8000); // 8 seconds per slide
         return () => clearInterval(interval);
     }, [movies.length]);

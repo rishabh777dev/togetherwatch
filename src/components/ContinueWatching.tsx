@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/useAuthStore';
 import { getImageUrl, getMovieDetails, getTVDetails, Movie } from '@/lib/tmdb';
@@ -25,7 +25,7 @@ export default function ContinueWatching() {
     const rowRef = useRef<HTMLDivElement>(null);
     const router = useRouter();
 
-    const loadItems = async () => {
+    const loadItems = useCallback(async () => {
         try {
             // 1. Get local storage items immediately (works for both guests & logged in)
             const localItems = getContinueWatchingList();
@@ -118,7 +118,7 @@ export default function ContinueWatching() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [user]);
 
     useEffect(() => {
         loadItems();
@@ -129,7 +129,7 @@ export default function ContinueWatching() {
 
         window.addEventListener('togetherwatch:continue_watching_updated', handleUpdate);
         return () => window.removeEventListener('togetherwatch:continue_watching_updated', handleUpdate);
-    }, [user]);
+    }, [loadItems]);
 
     const handleRemove = (e: React.MouseEvent, mediaId: string, mediaType: 'movie' | 'tv' | 'anime') => {
         e.stopPropagation();

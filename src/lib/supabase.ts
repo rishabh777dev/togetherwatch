@@ -166,10 +166,11 @@ export async function sendMessage(data: {
     content: string;
     messageType?: 'message' | 'reaction' | 'system';
 }): Promise<{ message: ChatMessage | null; error: string | null }> {
+    const normalizedCode = data.roomCode.trim().toUpperCase();
     const { data: message, error } = await supabase
         .from('messages')
         .insert({
-            room_code: data.roomCode,
+            room_code: normalizedCode,
             user_id: data.userId,
             user_name: data.userName,
             content: data.content,
@@ -193,10 +194,11 @@ export async function sendMessage(data: {
 
 // Get messages for a room
 export async function getMessages(roomCode: string, limit: number = 50): Promise<ChatMessage[]> {
+    const normalizedCode = roomCode.trim().toUpperCase();
     const { data: messages, error } = await supabase
         .from('messages')
         .select('*')
-        .eq('room_code', roomCode)
+        .eq('room_code', normalizedCode)
         .order('created_at', { ascending: true })
         .limit(limit);
 
@@ -218,15 +220,16 @@ export function subscribeToMessages(
     roomCode: string,
     onNewMessage: (message: ChatMessage) => void
 ) {
+    const normalizedCode = roomCode.trim().toUpperCase();
     const channel = supabase
-        .channel(`messages:${roomCode}`)
+        .channel(`messages:${normalizedCode}`)
         .on(
             'postgres_changes',
             {
                 event: 'INSERT',
                 schema: 'public',
                 table: 'messages',
-                filter: `room_code=eq.${roomCode}`,
+                filter: `room_code=eq.${normalizedCode}`,
             },
             (payload) => {
                 onNewMessage(payload.new as ChatMessage);

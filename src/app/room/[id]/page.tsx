@@ -74,7 +74,8 @@ function appendEmbedParams(url: string, params: Record<string, string | number |
 export default function RoomPage() {
     const params = useParams();
     const router = useRouter();
-    const roomCodeParam = params.id as string;
+    const rawCode = Array.isArray(params.id) ? params.id[0] : (params.id as string);
+    const roomCodeParam = (rawCode || '').trim().toUpperCase();
     const { user } = useAuthStore();
 
     const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -95,6 +96,7 @@ export default function RoomPage() {
 
     const localUserId = useRef<string>('');
     const initialIframeTimeRef = useRef<number>(0);
+    const currentTimeRef = useRef<number>(0);
 
     if (!localUserId.current) {
         localUserId.current = getOrCreateUserId();
@@ -163,6 +165,10 @@ export default function RoomPage() {
         }
     });
 
+    useEffect(() => {
+        currentTimeRef.current = currentTime;
+    }, [currentTime]);
+
     // Capture stable initial timestamp for iframe URL
     useEffect(() => {
         if (currentTime > 2 && initialIframeTimeRef.current === 0) {
@@ -171,7 +177,7 @@ export default function RoomPage() {
     }, [currentTime]);
 
     useEffect(() => {
-        initialIframeTimeRef.current = currentTime > 2 ? Math.floor(currentTime) : 0;
+        initialIframeTimeRef.current = currentTimeRef.current > 2 ? Math.floor(currentTimeRef.current) : 0;
     }, [selectedSource]);
 
     const nameParam = searchParams?.get('name');

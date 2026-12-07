@@ -20,6 +20,19 @@ interface UseRoomSyncProps {
     onRoomDataReceived?: (room: Room) => void;
 }
 
+function createPresenceNonce(): string {
+    const cryptoApi = typeof crypto !== 'undefined' ? crypto : null;
+    if (cryptoApi?.randomUUID) {
+        return cryptoApi.randomUUID();
+    }
+    if (cryptoApi?.getRandomValues) {
+        const values = new Uint32Array(2);
+        cryptoApi.getRandomValues(values);
+        return Array.from(values, (v) => v.toString(36)).join('');
+    }
+    return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
 export function useRoomSync({
     roomCodeParam,
     roomData,
@@ -59,7 +72,7 @@ export function useRoomSync({
 
     const lastHostEmit = useRef<number>(0);
     const iframeRef = useRef<HTMLIFrameElement>(null);
-    const localPresenceKey = useRef<string>(`${senderKey}:${crypto.randomUUID()}`);
+    const localPresenceKey = useRef<string>(`${senderKey}:${createPresenceNonce()}`);
     const syncChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
     const playbackStateRef = useRef({
         currentTime: 0,
@@ -67,24 +80,44 @@ export function useRoomSync({
         isPlaying: false,
     });
     const pendingRemoteSyncRef = useRef<RemotePlaybackState | null>(null);
+    const isIframeReadyRef = useRef(isIframeReady);
+    const guestPlaybackActivatedRef = useRef(guestPlaybackActivated);
+
+    useEffect(() => {
+        isIframeReadyRef.current = isIframeReady;
+    }, [isIframeReady]);
+
+    useEffect(() => {
+        guestPlaybackActivatedRef.current = guestPlaybackActivated;
+    }, [guestPlaybackActivated]);
 
     const applyPlayerCommand = useCallback((action: PlaybackAction, targetTime?: number) => {
-        if (!iframeRef.current) return;
+        const iframe = iframeRef.current;
+        const src = iframe?.src;
+        if (!iframe || !src) return;
 
-        const targetOrigin = new URL(iframeRef.current.src).origin;
+        let targetOrigin = '';
+        try {
+            const parsed = new URL(src, typeof window !== 'undefined' ? window.location.href : 'http://localhost');
+            if (!parsed.origin || parsed.origin === 'null') return;
+            targetOrigin = parsed.origin;
+        } catch {
+            return;
+        }
+
         const message =
             action === 'seek' || action === 'resync'
                 ? { action: 'seek', type: 'seek', time: targetTime ?? playbackStateRef.current.currentTime }
                 : { action, type: action };
 
-        iframeRef.current.contentWindow?.postMessage(message, targetOrigin);
+        iframe.contentWindow?.postMessage(message, targetOrigin);
 
         if (action === 'play') {
-            iframeRef.current.contentWindow?.postMessage({ action: 'play', type: 'play' }, targetOrigin);
+            iframe.contentWindow?.postMessage({ action: 'play', type: 'play' }, targetOrigin);
         }
 
         if (action === 'pause') {
-            iframeRef.current.contentWindow?.postMessage({ action: 'pause', type: 'pause' }, targetOrigin);
+            iframe.contentWindow?.postMessage({ action: 'pause', type: 'pause' }, targetOrigin);
         }
     }, []);
 
@@ -160,7 +193,7 @@ export function useRoomSync({
                     playing: nextPlaying,
                 };
                 pendingRemoteSyncRef.current = remoteState;
-                if (isIframeReady) {
+                if (isIframeReadyRef.current) {
                     applyRemotePlaybackState(remoteState);
                 }
             }
@@ -188,7 +221,7 @@ export function useRoomSync({
                     playing: nextPlaying,
                 };
                 pendingRemoteSyncRef.current = remoteState;
-                if (isIframeReady) {
+                if (isIframeReadyRef.current) {
                     if (action === 'seek' || action === 'resync') {
                         applyRemotePlaybackState(remoteState);
                     } else {
@@ -198,7 +231,7 @@ export function useRoomSync({
             }
         } else if (event === 'source_ready_check') {
             const nextSenderKey = payload?.senderKey;
-            if (!isHost && nextSenderKey !== senderKey && isIframeReady) {
+            if (!isHost && nextSenderKey !== senderKey && isIframeReadyRef.current) {
                 const remoteState: RemotePlaybackState = {
                     action: 'resync',
                     time: playbackStateRef.current.currentTime,
@@ -238,7 +271,7 @@ export function useRoomSync({
                 }
             });
         }
-    }, [isHost, senderKey, isIframeReady, applyPlayerCommand, applyRemotePlaybackState, sendP2PBroadcast, onRoomDataReceived]);
+    }, [isHost, senderKey, applyPlayerCommand, applyRemotePlaybackState, sendP2PBroadcast, onRoomDataReceived]);
 
     const roomDataRef = useRef<Room | null>(null);
     useEffect(() => {
@@ -257,18 +290,28 @@ export function useRoomSync({
 
     const hasInitializedPeer = useRef(false);
 
+    const hasRoomData = Boolean(roomData);
+    const senderKeyRef = useRef(senderKey);
+    useEffect(() => {
+        senderKeyRef.current = senderKey;
+    }, [senderKey]);
+
+    const broadcastPlaybackRef = useRef<(time: number, playing: boolean, durationValue: number) => void>(() => {});
+
     // PeerJS Connection Lifecycle Management
     useEffect(() => {
         if (typeof window === 'undefined') return;
-        if (isHost && !roomData) return;
+        if (isHost && !hasRoomData) return;
         if (!roomCodeParam) return;
         if (hasInitializedPeer.current) return;
 
         hasInitializedPeer.current = true;
         let activePeer: any = null;
 
+        const normalizedCode = roomCodeParam.trim().toUpperCase();
+
         const connectToHost = (peerInstance: any) => {
-            const hostPeerId = `togetherwatch-room-${roomCodeParam}-host`;
+            const hostPeerId = `togetherwatch-room-${normalizedCode}-host`;
             console.log(`[P2P] Connecting to host: ${hostPeerId}`);
             
             const conn = peerInstance.connect(hostPeerId, {
@@ -317,7 +360,7 @@ export function useRoomSync({
         // Dynamically import PeerJS to prevent server-side rendering crashes
         import('peerjs').then(({ default: Peer }) => {
             const peerId = isHost 
-                ? `togetherwatch-room-${roomCodeParam}-host` 
+                ? `togetherwatch-room-${normalizedCode}-host` 
                 : undefined;
 
             const peer = new Peer(peerId || '', {
@@ -383,7 +426,7 @@ export function useRoomSync({
                                 time: playbackStateRef.current.currentTime,
                                 playing: playbackStateRef.current.isPlaying,
                                 duration: playbackStateRef.current.duration,
-                                senderKey,
+                                senderKey: senderKeyRef.current,
                             }
                         });
                     };
@@ -419,7 +462,7 @@ export function useRoomSync({
             setP2PActive(false);
             hasInitializedPeer.current = false;
         };
-    }, [!!roomData, roomCodeParam, isHost]);
+    }, [hasRoomData, roomCodeParam, isHost]);
 
     const broadcastPlayback = useCallback((time: number, playing: boolean, durationValue: number) => {
         sendHybridBroadcast('playback', {
@@ -431,6 +474,10 @@ export function useRoomSync({
         setLastSyncAt(Date.now());
         setSyncStatus('live');
     }, [senderKey, sendHybridBroadcast]);
+
+    useEffect(() => {
+        broadcastPlaybackRef.current = broadcastPlayback;
+    }, [broadcastPlayback]);
 
     const broadcastControl = useCallback((action: PlaybackAction, time: number, playing: boolean, durationValue: number) => {
         sendHybridBroadcast('control', {
@@ -494,11 +541,12 @@ export function useRoomSync({
     }, [roomData, selectedSource, isHost]);
 
     // Presence & Sync Engine subscription
+    const roomCodeForSync = roomData?.code?.trim().toUpperCase() || '';
     useEffect(() => {
-        if (!roomData) return;
+        if (!roomCodeForSync) return;
 
         // Presence Channel explicitly for Live Viewer Count
-        const presenceChannel = supabase.channel(`presence:${roomData.code}`, {
+        const presenceChannel = supabase.channel(`presence:${roomCodeForSync}`, {
             config: { presence: { key: localPresenceKey.current } }
         });
 
@@ -512,7 +560,7 @@ export function useRoomSync({
         });
 
         // Sync Broadcast Channel
-        const syncChannel = supabase.channel(`sync:${roomData.code}`);
+        const syncChannel = supabase.channel(`sync:${roomCodeForSync}`);
         syncChannelRef.current = syncChannel;
 
         // Listen for Party Sync Launches (Both Host AND Guest)
@@ -544,7 +592,7 @@ export function useRoomSync({
                     playing: nextPlaying,
                 };
                 pendingRemoteSyncRef.current = remoteState;
-                if (isIframeReady) {
+                if (isIframeReadyRef.current) {
                     applyRemotePlaybackState(remoteState);
                 }
             }
@@ -574,7 +622,7 @@ export function useRoomSync({
                     playing: nextPlaying,
                 };
                 pendingRemoteSyncRef.current = remoteState;
-                if (isIframeReady) {
+                if (isIframeReadyRef.current) {
                     if (action === 'seek' || action === 'resync') {
                         applyRemotePlaybackState(remoteState);
                     } else {
@@ -586,7 +634,7 @@ export function useRoomSync({
 
         syncChannel.on('broadcast', { event: 'source_ready_check' }, (payload) => {
             const nextSenderKey = payload.payload?.senderKey;
-            if (!isHost && nextSenderKey !== senderKey && isIframeReady) {
+            if (!isHost && nextSenderKey !== senderKey && isIframeReadyRef.current) {
                 const remoteState: RemotePlaybackState = {
                     action: 'resync',
                     time: playbackStateRef.current.currentTime,
@@ -600,7 +648,7 @@ export function useRoomSync({
         syncChannel.on('broadcast', { event: 'request_resync' }, (payload) => {
             const nextSenderKey = payload.payload?.senderKey;
             if (isHost && nextSenderKey !== senderKey) {
-                broadcastPlayback(
+                broadcastPlaybackRef.current(
                     playbackStateRef.current.currentTime,
                     playbackStateRef.current.isPlaying,
                     playbackStateRef.current.duration
@@ -636,7 +684,7 @@ export function useRoomSync({
 
                 if (nextTime !== null && !Number.isNaN(nextTime)) {
                     // Prevent un-seeked local iframe 0s updates from overwriting live room timestamp for joining guests
-                    if (!isHost && !guestPlaybackActivated && playbackStateRef.current.currentTime > 2 && nextTime < 2) {
+                    if (!isHost && !guestPlaybackActivatedRef.current && playbackStateRef.current.currentTime > 2 && nextTime < 2) {
                         return;
                     }
 
@@ -647,7 +695,7 @@ export function useRoomSync({
                     setIsIframeReady(true);
                     if (isHost && Math.abs(nextTime - lastHostEmit.current) > 2) {
                         lastHostEmit.current = nextTime;
-                        broadcastPlayback(nextTime, nextPlaying, nextDuration || playbackStateRef.current.duration);
+                        broadcastPlaybackRef.current(nextTime, nextPlaying, nextDuration || playbackStateRef.current.duration);
                     }
                 }
             } catch {
@@ -658,7 +706,7 @@ export function useRoomSync({
         window.addEventListener('message', handleMessage);
         
         syncChannel.subscribe((status) => {
-            console.log(`[Sync] Channel status for sync:${roomData.code}: ${status}`);
+            console.log(`[Sync] Channel status for sync:${roomCodeForSync}: ${status}`);
             if (status === 'CHANNEL_ERROR' || status === 'CLOSED') {
                 supabaseOnlineRef.current = false;
             } else if (status === 'SUBSCRIBED') {
@@ -674,7 +722,7 @@ export function useRoomSync({
                 syncChannelRef.current = null;
             }
         };
-    }, [roomData, isHost, senderKey, applyPlayerCommand, applyRemotePlaybackState, broadcastPlayback, isIframeReady]);
+    }, [roomCodeForSync, isHost, senderKey, applyPlayerCommand, applyRemotePlaybackState]);
 
     // Event listener for sending chat messages over PeerJS P2P
     useEffect(() => {

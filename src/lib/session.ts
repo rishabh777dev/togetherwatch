@@ -45,15 +45,19 @@ export function saveUserName(name: string) {
 export function markRoomAsHosted(roomCode: string) {
     if (typeof window === 'undefined') return;
 
+    const normalized = roomCode.trim().toUpperCase();
+    if (!normalized) return;
+
     const existing = getHostedRooms();
-    if (!existing.includes(roomCode)) {
-        localStorage.setItem(HOSTED_ROOMS_KEY, JSON.stringify([...existing, roomCode]));
+    if (!existing.includes(normalized)) {
+        localStorage.setItem(HOSTED_ROOMS_KEY, JSON.stringify([...existing, normalized]));
     }
 }
 
 export function isHostedRoom(roomCode: string): boolean {
     if (typeof window === 'undefined') return false;
-    return getHostedRooms().includes(roomCode);
+    const normalized = roomCode.trim().toUpperCase();
+    return getHostedRooms().includes(normalized);
 }
 
 function getHostedRooms(): string[] {
@@ -61,7 +65,10 @@ function getHostedRooms(): string[] {
 
     try {
         const stored = localStorage.getItem(HOSTED_ROOMS_KEY);
-        return stored ? JSON.parse(stored) : [];
+        const parsed = stored ? JSON.parse(stored) : [];
+        return Array.isArray(parsed)
+            ? parsed.map((c: unknown) => String(c).trim().toUpperCase())
+            : [];
     } catch {
         return [];
     }

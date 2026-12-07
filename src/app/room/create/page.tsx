@@ -115,13 +115,21 @@ function CreateRoomModal() {
 
     const generateCode = () => {
         const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        const values = new Uint8Array(8);
-        crypto.getRandomValues(values);
-        return Array.from(values, value => alphabet[value % alphabet.length]).join('');
+        const cryptoApi = typeof crypto !== 'undefined' ? crypto : null;
+        if (cryptoApi?.getRandomValues) {
+            const values = new Uint8Array(8);
+            cryptoApi.getRandomValues(values);
+            return Array.from(values, value => alphabet[value % alphabet.length]).join('');
+        }
+        return Array.from({ length: 8 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
     };
 
     const handleCreateRoom = async () => {
         setErrorMsg('');
+        if (!selectedMedia?.id && !preselectedId) {
+            setErrorMsg('Please search and select a movie or TV show first.');
+            return;
+        }
         if (!roomName.trim()) {
             setErrorMsg('Please enter a room name.');
             return;

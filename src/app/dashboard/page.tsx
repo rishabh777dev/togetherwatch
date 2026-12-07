@@ -2,6 +2,8 @@
 
 import Navbar from '@/components/Navbar';
 import { getPublicRooms, getUserSessions, Room } from '@/lib/supabase';
+import { useWatchlistStore } from '@/lib/store';
+import { getImageUrl } from '@/lib/tmdb';
 import { useAuthStore } from '@/store/useAuthStore';
 import {
     Bookmark,
@@ -30,11 +32,10 @@ import { useEffect, useState } from 'react';
 import { getPreferredServer, savePreferredServer } from '@/lib/watchProgress';
 import InstallAppButton from '@/components/InstallAppButton';
 
-// TMDB Image URL helper
-const getImageUrl = (path: string | null) => path ? `https://image.tmdb.org/t/p/w500${path}` : null;
-
 export default function DashboardPage() {
-    const { user, signOut } = useAuthStore();
+    const { user, isInitialized, signOut } = useAuthStore();
+    const { items: watchlistItems, removeFromWatchlist } = useWatchlistStore();
+    const watchlistCount = watchlistItems.length;
     const router = useRouter();
 
     const [activeTab, setActiveTab] = useState<'overview' | 'history' | 'watchlist' | 'settings'>('overview');
@@ -53,24 +54,16 @@ export default function DashboardPage() {
     // Stats
     const [totalWatchTime, setTotalWatchTime] = useState('0h');
     const [totalSessions, setTotalSessions] = useState(0);
-    const [watchlistCount, setWatchlistCount] = useState(0);
-    const [watchlistItems, setWatchlistItems] = useState<any[]>([]);
+
+    useEffect(() => {
+        if (isInitialized && !user) {
+            router.replace('/login');
+        }
+    }, [isInitialized, user, router]);
 
     useEffect(() => {
         if (user) {
             setDisplayName(user.user_metadata?.name || '');
-        }
-
-        // Load local watchlist items
-        try {
-            const saved = localStorage.getItem('togetherwatch_watchlist');
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                setWatchlistItems(parsed);
-                setWatchlistCount(parsed.length);
-            }
-        } catch (e) {
-            console.error('Failed to parse local watchlist', e);
         }
 
         // Load saved server preference
@@ -158,12 +151,7 @@ export default function DashboardPage() {
     };
 
     const handleRemoveWatchlistItem = (id: number | string) => {
-        const updated = watchlistItems.filter(item => item.id !== id);
-        setWatchlistItems(updated);
-        setWatchlistCount(updated.length);
-        try {
-            localStorage.setItem('togetherwatch_watchlist', JSON.stringify(updated));
-        } catch (e) {}
+        removeFromWatchlist(String(id));
     };
 
     // Filtered history list
@@ -175,10 +163,34 @@ export default function DashboardPage() {
         return matchesType && matchesQuery;
     });
 
-    if (!user) {
+    if (!isInitialized) {
         return (
             <main className="min-h-screen bg-[#0b0b0b] flex items-center justify-center">
                 <div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
+            </main>
+        );
+    }
+
+    if (!user) {
+        return (
+            <main className="min-h-screen bg-[#070709] text-white flex items-center justify-center p-4">
+                <div className="liquid-glass-panel rounded-3xl p-8 max-w-md w-full text-center shadow-2xl">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-full liquid-lens-avatar flex items-center justify-center text-accent">
+                        <Lock className="w-6 h-6" />
+                    </div>
+                    <h1 className="text-xl font-black text-white mb-2">Sign in required</h1>
+                    <p className="text-xs sm:text-sm text-white/60 mb-6 font-medium">
+                        Please sign in to access your watch history, saved rooms, and account settings.
+                    </p>
+                    <div className="flex gap-3 justify-center">
+                        <Link href="/login" className="liquid-btn-accent rounded-full px-6 py-2.5 text-xs font-bold text-white cursor-pointer">
+                            Sign In
+                        </Link>
+                        <Link href="/" className="liquid-glass-pill rounded-full px-6 py-2.5 text-xs font-bold text-white/80 hover:text-white cursor-pointer">
+                            Go Home
+                        </Link>
+                    </div>
+                </div>
             </main>
         );
     }
@@ -623,13 +635,14 @@ export default function DashboardPage() {
                             ) : (
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                                     {watchlistItems.map((item) => (
-                                        <div key={item.id} className="group relative liquid-glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                                        <div key={item.id} className="group relative liquid-poster-frame rounded-2xl overflow-hidden flex flex-col justify-between bg-[#101014]">
                                             <div className="aspect-[2/3] relative w-full overflow-hidden bg-black">
                                                 {item.poster_path ? (
                                                     <Image
-                                                        src={getImageUrl(item.poster_path)!}
-                                                        alt={item.title || item.name || ''}
+                                                        src={getImageUrl(item.poster_path, 'w342')}
+                                                        alt={item.title || ''}
                                                         fill
+                                                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                                                     />
                                                 ) : (
@@ -646,7 +659,7 @@ export default function DashboardPage() {
                                                 </button>
                                             </div>
                                             <div className="p-3">
-                                                <h4 className="font-bold text-xs text-white truncate">{item.title || item.name}</h4>
+                                                <h4 className="font-bold text-xs text-white truncate">{item.title}</h4>
                                                 <Link
                                                     href={`/watch/${item.media_type || 'movie'}/${item.id}`}
                                                     className="w-full mt-2 py-1.5 liquid-btn-accent rounded-full text-white text-[11px] font-bold flex items-center justify-center gap-1 transition-all"

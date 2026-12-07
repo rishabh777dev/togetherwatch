@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import { getAnimeDetails } from '@/lib/anilist';
+import { searchMulti } from '@/lib/tmdb';
 import { 
     getPreferredServer, 
     savePreferredServer, 
@@ -17,6 +18,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 
 interface AnimeDetails {
     id: number;
+    idMal?: number | null;
     title: {
         romaji: string;
         english: string | null;
@@ -28,6 +30,8 @@ interface AnimeDetails {
     episodes: number | null;
     format: string;
 }
+
+const ANIME_SOURCES = ['vidrift', 'autoembed', 'vidbolt', 'vidlink', 'vidout'] as const;
 
 function sanitizeHtml(html: string): string {
     return html
@@ -95,12 +99,13 @@ function AnimeWatchContent() {
     const urlEp = searchParams.get('e') || searchParams.get('ep');
 
     const [anime, setAnime] = useState<AnimeDetails | null>(null);
+    const [tmdbMatch, setTmdbMatch] = useState<{ id: number; mediaType: 'movie' | 'tv' } | null>(null);
 
     // Synchronous initial episode from URL param OR saved progress
     const [currentEpisode, setCurrentEpisode] = useState<number>(() => {
         if (urlEp && !isNaN(Number(urlEp))) return Number(urlEp);
         if (typeof window !== 'undefined') {
-            const saved = getContinueWatchingItem(animeId, 'tv');
+            const saved = getContinueWatchingItem(animeId, 'anime') || getContinueWatchingItem(animeId, 'tv');
             if (saved?.episode) return saved.episode;
         }
         return 1;
@@ -108,6 +113,7 @@ function AnimeWatchContent() {
 
     const [selectedSource, setSelectedSource] = useState('vidrift');
     const [loading, setLoading] = useState(true);
+    const lastSavedTime = useRef<number>(0);
 
     // Auto-Play Next Episode State & Refs
     const [autoPlayNext, setAutoPlayNext] = useState<boolean>(() => getAutoPlayNext());
@@ -140,7 +146,7 @@ function AnimeWatchContent() {
 
     useEffect(() => {
         const saved = getPreferredServer();
-        if (saved) {
+        if (saved && (ANIME_SOURCES as readonly string[]).includes(saved)) {
             setSelectedSource(saved);
         }
     }, []);
@@ -151,6 +157,7 @@ function AnimeWatchContent() {
 
     const handleEpisodeChange = useCallback((epNum: number) => {
         cancelCountdown();
+        lastSavedTime.current = 0;
         setCurrentEpisode(epNum);
         if (typeof window !== 'undefined') {
             window.history.replaceState(null, '', `/watch/anime/${animeId}?e=${epNum}`);
@@ -199,7 +206,7 @@ function AnimeWatchContent() {
         return () => clearTimeout(timer);
     }, [countdownActive, countdownSeconds, anime, currentEpisode, handleEpisodeChange]);
 
-    // Handle postMessage events from iframe for end-of-episode detection
+    // Handle postMessage events from iframe for progress tracking & end-of-episode detection
     useEffect(() => {
         const handleMessage = (event: MessageEvent) => {
             try {
@@ -207,6 +214,22 @@ function AnimeWatchContent() {
                 if (!parsed) return;
 
                 if (parsed.isEnded) {
+                    if (anime) {
+                        saveContinueWatchingItem({
+                            id: `anime:${animeId}:ep${currentEpisode}`,
+                            media_id: animeId,
+                            media_type: 'anime',
+                            title: anime.title.english || anime.title.romaji || 'Anime',
+                            poster_path: anime.coverImage?.large,
+                            backdrop_path: anime.coverImage?.large,
+                            season: 1,
+                            episode: currentEpisode,
+                            progress: 100,
+                            timestamp: 0,
+                            duration: 0,
+                            updated_at: new Date().toISOString()
+                        });
+                    }
                     if (autoPlayNextRef.current) {
                         startAutoPlayCountdown();
                     }
@@ -215,12 +238,30 @@ function AnimeWatchContent() {
                 if (parsed.currentTime !== null) {
                     const currentTime = parsed.currentTime;
                     const duration = parsed.duration ?? 0;
+                    const progressPercent = duration > 0 ? Math.min((currentTime / duration) * 100, 100) : 0;
 
                     if (duration > 60) {
-                        const progressPercent = (currentTime / duration) * 100;
                         if (autoPlayNextRef.current && (currentTime >= duration - 4 || progressPercent >= 98)) {
                             startAutoPlayCountdown();
                         }
+                    }
+
+                    if (anime && Math.abs(currentTime - lastSavedTime.current) > 3) {
+                        lastSavedTime.current = currentTime;
+                        saveContinueWatchingItem({
+                            id: `anime:${animeId}:ep${currentEpisode}`,
+                            media_id: animeId,
+                            media_type: 'anime',
+                            title: anime.title.english || anime.title.romaji || 'Anime',
+                            poster_path: anime.coverImage?.large,
+                            backdrop_path: anime.coverImage?.large,
+                            season: 1,
+                            episode: currentEpisode,
+                            progress: progressPercent,
+                            timestamp: Math.floor(currentTime),
+                            duration: Math.floor(duration),
+                            updated_at: new Date().toISOString()
+                        });
                     }
                 }
             } catch {
@@ -230,22 +271,24 @@ function AnimeWatchContent() {
 
         window.addEventListener('message', handleMessage);
         return () => window.removeEventListener('message', handleMessage);
-    }, [startAutoPlayCountdown]);
+    }, [anime, animeId, currentEpisode, startAutoPlayCountdown]);
 
     useEffect(() => {
         if (!anime) return;
+        const existing = getContinueWatchingItem(animeId, 'anime');
+        const isSameEp = existing && existing.episode === currentEpisode;
         saveContinueWatchingItem({
             id: `anime:${animeId}:ep${currentEpisode}`,
             media_id: animeId,
-            media_type: 'tv',
+            media_type: 'anime',
             title: anime.title.english || anime.title.romaji || 'Anime',
             poster_path: anime.coverImage?.large,
             backdrop_path: anime.coverImage?.large,
             season: 1,
             episode: currentEpisode,
-            progress: 0,
-            timestamp: 0,
-            duration: 0,
+            progress: isSameEp ? (existing.progress || 0) : 0,
+            timestamp: isSameEp ? (existing.timestamp || 0) : 0,
+            duration: isSameEp ? (existing.duration || 0) : 0,
             updated_at: new Date().toISOString()
         });
     }, [anime, currentEpisode, animeId]);
@@ -255,9 +298,25 @@ function AnimeWatchContent() {
             try {
                 const data = await getAnimeDetails(parseInt(animeId));
                 setAnime(data);
+                setLoading(false);
+
+                const searchTitle = data?.title?.english || data?.title?.romaji;
+                if (searchTitle) {
+                    const desiredType = data?.format === 'MOVIE' ? 'movie' : 'tv';
+                    const results = await searchMulti(searchTitle).catch(() => []);
+                    const best =
+                        results.find((r) => r.media_type === desiredType && r.original_language === 'ja') ||
+                        results.find((r) => r.media_type === desiredType) ||
+                        results[0];
+                    if (best?.id) {
+                        setTmdbMatch({
+                            id: best.id,
+                            mediaType: best.media_type === 'movie' ? 'movie' : 'tv',
+                        });
+                    }
+                }
             } catch (error) {
                 console.error('Error loading anime:', error);
-            } finally {
                 setLoading(false);
             }
         }
@@ -285,20 +344,30 @@ function AnimeWatchContent() {
 
     const totalEpisodes = anime.episodes || 12;
 
-    let embedUrl = '';
     const apParam = autoPlayNext ? '?autoplay=1' : '?autoplay=0';
-    if (selectedSource === 'vidrift') {
-        embedUrl = `https://embed.vidrift.net/embed/anilist/${animeId}/${currentEpisode}${apParam}`;
-    } else if (selectedSource === 'autoembed') {
-        embedUrl = `https://player.autoembed.cc/embed/tv/${animeId}/1/${currentEpisode}${apParam}`;
-    } else if (selectedSource === 'vidbolt') {
-        embedUrl = `https://vidbolt.xyz/tv/${animeId}/1/${currentEpisode}${apParam}`;
-    } else if (selectedSource === 'vidlink') {
-        embedUrl = `https://vidlink.pro/tv/${animeId}/1/${currentEpisode}?primaryColor=E50914&autoplay=${autoPlayNext ? 'true' : 'false'}&nextbutton=true`;
-    } else if (selectedSource === 'vidout') {
-        embedUrl = `https://vidout.pages.dev/tv/${animeId}/1/${currentEpisode}${apParam}`;
-    } else {
-        embedUrl = `https://embed.vidrift.net/embed/anilist/${animeId}/${currentEpisode}${apParam}`;
+    const fallbackVidriftUrl = `https://embed.vidrift.net/embed/anilist/${animeId}/${currentEpisode}${apParam}`;
+    let embedUrl = fallbackVidriftUrl;
+
+    if (selectedSource === 'vidlink') {
+        if (anime.idMal) {
+            embedUrl = `https://vidlink.pro/anime/${anime.idMal}/${currentEpisode}/sub?fallback=true&primaryColor=E50914&autoplay=${autoPlayNext ? 'true' : 'false'}&nextbutton=true`;
+        } else if (tmdbMatch) {
+            embedUrl = tmdbMatch.mediaType === 'movie'
+                ? `https://vidlink.pro/movie/${tmdbMatch.id}?primaryColor=E50914&autoplay=${autoPlayNext ? 'true' : 'false'}`
+                : `https://vidlink.pro/tv/${tmdbMatch.id}/1/${currentEpisode}?primaryColor=E50914&autoplay=${autoPlayNext ? 'true' : 'false'}&nextbutton=true`;
+        }
+    } else if (selectedSource === 'autoembed' && tmdbMatch) {
+        embedUrl = tmdbMatch.mediaType === 'movie'
+            ? `https://autoembed.co/movie/tmdb/${tmdbMatch.id}${apParam}`
+            : `https://autoembed.co/tv/tmdb/${tmdbMatch.id}-1-${currentEpisode}${apParam}`;
+    } else if (selectedSource === 'vidbolt' && tmdbMatch) {
+        embedUrl = tmdbMatch.mediaType === 'movie'
+            ? `https://vidbolt.xyz/movie/${tmdbMatch.id}${apParam}`
+            : `https://vidbolt.xyz/tv/${tmdbMatch.id}/1/${currentEpisode}${apParam}`;
+    } else if (selectedSource === 'vidout' && tmdbMatch) {
+        embedUrl = tmdbMatch.mediaType === 'movie'
+            ? `https://vidout.pages.dev/movie/${tmdbMatch.id}${apParam}`
+            : `https://vidout.pages.dev/tv/${tmdbMatch.id}/1/${currentEpisode}${apParam}`;
     }
 
     const sources = [
@@ -357,7 +426,7 @@ function AnimeWatchContent() {
                     {/* Video Player */}
                     <div className="liquid-glass-card relative aspect-video bg-black rounded-2xl overflow-hidden mb-6 shadow-2xl group">
                         <iframe
-                            key={`${selectedSource}-${animeId}-ep-${currentEpisode}`}
+                            key={`${selectedSource}-${tmdbMatch?.id || 'anilist'}-${animeId}-ep-${currentEpisode}`}
                             src={embedUrl}
                             className="w-full h-full border-0"
                             allowFullScreen

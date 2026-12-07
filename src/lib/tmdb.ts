@@ -126,6 +126,9 @@ export const getImageUrl = (path: string | null, size: string = 'original') => {
     if (!path) {
         return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23141414'/%3E%3Crect x='150' y='230' width='100' height='80' rx='8' fill='%236B6B6B'/%3E%3Ctext x='200' y='360' font-family='Arial' font-size='16' fill='%236B6B6B' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E`;
     }
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+        return path;
+    }
     // Size examples: 'w342', 'w500', 'w780', 'original'
     return `https://image.tmdb.org/t/p/${size}${path}`;
 };

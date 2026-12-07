@@ -5,6 +5,7 @@ const ANILIST_API = 'https://graphql.anilist.co';
 
 export interface Anime {
     id: number;
+    idMal?: number | null;
     title: {
         romaji: string;
         english: string | null;
@@ -135,6 +136,7 @@ export async function getAnimeDetails(id: number): Promise<Anime | null> {
             query ($id: Int) {
                 Media(id: $id, type: ANIME) {
                     id
+                    idMal
                     title {
                         romaji
                         english

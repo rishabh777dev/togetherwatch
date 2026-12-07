@@ -4,7 +4,7 @@
 export interface ContinueWatchingItem {
     id: string;
     media_id: string;
-    media_type: 'movie' | 'tv';
+    media_type: 'movie' | 'tv' | 'anime';
     title: string;
     poster_path?: string | null;
     backdrop_path?: string | null;
@@ -117,7 +117,7 @@ export function saveContinueWatchingItem(item: ContinueWatchingItem, alternateId
 /**
  * Remove an item from Continue Watching list in localStorage
  */
-export function removeContinueWatchingItem(mediaId: string, mediaType: 'movie' | 'tv', alternateId?: string | null): void {
+export function removeContinueWatchingItem(mediaId: string, mediaType: 'movie' | 'tv' | 'anime', alternateId?: string | null): void {
     if (typeof window === 'undefined' || !mediaId) return;
     try {
         const list = getContinueWatchingList();
@@ -143,7 +143,7 @@ export function removeContinueWatchingItem(mediaId: string, mediaType: 'movie' |
  */
 export function getContinueWatchingItem(
     mediaId: string, 
-    mediaType: 'movie' | 'tv', 
+    mediaType: 'movie' | 'tv' | 'anime', 
     alternateId?: string | null
 ): ContinueWatchingItem | undefined {
     if (typeof window === 'undefined' || !mediaId) return undefined;

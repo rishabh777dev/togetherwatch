@@ -1,16 +1,10 @@
 // TogetherWatch PWA Service Worker
-const CACHE_NAME = 'togetherwatch-pwa-v1';
+const CACHE_NAME = 'togetherwatch-pwa-v2';
 
 const STATIC_ASSETS = [
-    '/',
     '/manifest.json',
     '/favicon.ico',
-    '/logo.svg',
-    '/icon-192.png',
-    '/icon-512.png',
-    '/icon-maskable-192.png',
-    '/icon-maskable-512.png',
-    '/apple-touch-icon.png'
+    '/logo.webp'
 ];
 
 // Install: Pre-cache static assets

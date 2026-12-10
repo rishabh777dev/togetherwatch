@@ -76,7 +76,12 @@ export interface Episode {
     runtime: number;
 }
 
-// Fetch helper with timeout and fast retry logic for network resilience
+const clientResponseCache = new Map<string, { expiresAt: number; data: unknown }>();
+const clientInflightRequests = new Map<string, Promise<unknown>>();
+const CLIENT_CACHE_TTL_MS = 5 * 60 * 1000;
+const CLIENT_CACHE_MAX_ENTRIES = 60;
+
+// Fetch helper with timeout, deduplication, and fast retry logic for network resilience
 async function fetchTMDB(endpoint: string, params: Record<string, string> = {}, retries = 1) {
     const isServer = typeof window === 'undefined';
 
@@ -95,33 +100,66 @@ async function fetchTMDB(endpoint: string, params: Record<string, string> = {}, 
     } else {
         const qs = queryParams.toString();
         url = qs ? `/api/tmdb${endpoint}?${qs}` : `/api/tmdb${endpoint}`;
-    }
 
-    for (let attempt = 0; attempt <= retries; attempt++) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 7000);
-        try {
-            const res = await fetch(
-                url,
-                isServer
-                    ? { signal: controller.signal, next: { revalidate: 3600 } }
-                    : { signal: controller.signal }
-            );
-            if (!res.ok) {
-                return null;
-            }
-            return await res.json();
-        } catch (e: unknown) {
-            const isAbort = e instanceof Error && e.name === 'AbortError';
-            if (isAbort || attempt === retries) {
-                return null;
-            }
-            await new Promise((r) => setTimeout(r, 200 * (attempt + 1)));
-        } finally {
-            clearTimeout(timeoutId);
+        const cached = clientResponseCache.get(url);
+        if (cached && cached.expiresAt > Date.now()) {
+            return cached.data;
+        }
+
+        const inflight = clientInflightRequests.get(url);
+        if (inflight) {
+            return inflight;
         }
     }
-    return null;
+
+    const executeFetch = async () => {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 7000);
+            try {
+                const res = await fetch(
+                    url,
+                    isServer
+                        ? { signal: controller.signal, next: { revalidate: 3600 } }
+                        : { signal: controller.signal }
+                );
+                if (!res.ok) {
+                    return null;
+                }
+                const data = await res.json();
+                if (!isServer && data && !endpoint.startsWith('/search')) {
+                    if (clientResponseCache.size >= CLIENT_CACHE_MAX_ENTRIES) {
+                        const firstKey = clientResponseCache.keys().next().value;
+                        if (firstKey) clientResponseCache.delete(firstKey);
+                    }
+                    clientResponseCache.set(url, {
+                        expiresAt: Date.now() + CLIENT_CACHE_TTL_MS,
+                        data,
+                    });
+                }
+                return data;
+            } catch (e: unknown) {
+                const isAbort = e instanceof Error && e.name === 'AbortError';
+                if (isAbort || attempt === retries) {
+                    return null;
+                }
+                await new Promise((r) => setTimeout(r, 200 * (attempt + 1)));
+            } finally {
+                clearTimeout(timeoutId);
+            }
+        }
+        return null;
+    };
+
+    if (isServer) {
+        return executeFetch();
+    }
+
+    const promise = executeFetch().finally(() => {
+        clientInflightRequests.delete(url);
+    });
+    clientInflightRequests.set(url, promise);
+    return promise;
 }
 
 async function resolveTMDBIdFromImdb(imdbId: string, mediaType: 'movie' | 'tv'): Promise<number | null> {

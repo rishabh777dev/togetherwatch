@@ -76,37 +76,49 @@ export interface Episode {
     runtime: number;
 }
 
-// Fetch helper with retry logic for network resilience
-async function fetchTMDB(endpoint: string, params: Record<string, string> = {}, retries = 2) {
+// Fetch helper with timeout and fast retry logic for network resilience
+async function fetchTMDB(endpoint: string, params: Record<string, string> = {}, retries = 1) {
     const isServer = typeof window === 'undefined';
 
-    if (!TMDB_API_KEY) {
+    if (isServer && !TMDB_API_KEY) {
         if (process.env.NODE_ENV !== 'production') {
             console.warn('TMDB API key is not configured');
         }
         return null;
     }
-    
-    const queryParams = new URLSearchParams({
-        api_key: TMDB_API_KEY,
-        ...params
-    });
 
-    const url = `${TMDB_BASE_URL}${endpoint}?${queryParams.toString()}`;
-    
+    const queryParams = new URLSearchParams(params);
+    let url: string;
+    if (isServer) {
+        queryParams.set('api_key', TMDB_API_KEY!);
+        url = `${TMDB_BASE_URL}${endpoint}?${queryParams.toString()}`;
+    } else {
+        const qs = queryParams.toString();
+        url = qs ? `/api/tmdb${endpoint}?${qs}` : `/api/tmdb${endpoint}`;
+    }
+
     for (let attempt = 0; attempt <= retries; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
         try {
-            const res = await fetch(url, isServer ? { next: { revalidate: 3600 } } : undefined);
+            const res = await fetch(
+                url,
+                isServer
+                    ? { signal: controller.signal, next: { revalidate: 3600 } }
+                    : { signal: controller.signal }
+            );
             if (!res.ok) {
                 return null;
             }
             return await res.json();
-        } catch (e: any) {
-            // Network reset or timeout error - retry silently
-            if (attempt === retries) {
+        } catch (e: unknown) {
+            const isAbort = e instanceof Error && e.name === 'AbortError';
+            if (isAbort || attempt === retries) {
                 return null;
             }
             await new Promise((r) => setTimeout(r, 200 * (attempt + 1)));
+        } finally {
+            clearTimeout(timeoutId);
         }
     }
     return null;

@@ -3,6 +3,27 @@
 
 const ANILIST_API = 'https://graphql.anilist.co';
 
+async function fetchAniList(query: string, variables: Record<string, unknown>) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 7000);
+    try {
+        const response = await fetch(ANILIST_API, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+            },
+            body: JSON.stringify({ query, variables }),
+            signal: controller.signal,
+        });
+
+        if (!response.ok) return null;
+        return await response.json();
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 export interface Anime {
     id: number;
     idMal?: number | null;
@@ -65,19 +86,7 @@ export async function searchAnime(query: string, page: number = 1, perPage: numb
             }
         `;
 
-        const variables = { search: query, page, perPage };
-
-        const response = await fetch(ANILIST_API, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify({ query: graphqlQuery, variables }),
-        });
-
-        if (!response.ok) return [];
-        const data = await response.json();
+        const data = await fetchAniList(graphqlQuery, { search: query, page, perPage });
         return data?.data?.Page?.media || [];
     } catch (e) {
         console.error('searchAnime error:', e);
@@ -109,19 +118,7 @@ export async function getTrendingAnime(page: number = 1, perPage: number = 20): 
             }
         `;
 
-        const variables = { page, perPage };
-
-        const response = await fetch(ANILIST_API, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify({ query: graphqlQuery, variables }),
-        });
-
-        if (!response.ok) return [];
-        const data = await response.json();
+        const data = await fetchAniList(graphqlQuery, { page, perPage });
         return data?.data?.Page?.media || [];
     } catch (e) {
         console.error('getTrendingAnime error:', e);
@@ -159,19 +156,7 @@ export async function getAnimeDetails(id: number): Promise<Anime | null> {
             }
         `;
 
-        const variables = { id };
-
-        const response = await fetch(ANILIST_API, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify({ query: graphqlQuery, variables }),
-        });
-
-        if (!response.ok) return null;
-        const data = await response.json();
+        const data = await fetchAniList(graphqlQuery, { id });
         return data?.data?.Media || null;
     } catch (e) {
         console.error('getAnimeDetails error:', e);
@@ -207,19 +192,7 @@ export async function getSeasonalAnime(
             }
         `;
 
-        const variables = { season, year, page, perPage: 20 };
-
-        const response = await fetch(ANILIST_API, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json',
-            },
-            body: JSON.stringify({ query: graphqlQuery, variables }),
-        });
-
-        if (!response.ok) return [];
-        const data = await response.json();
+        const data = await fetchAniList(graphqlQuery, { season, year, page, perPage: 20 });
         return data?.data?.Page?.media || [];
     } catch (e) {
         console.error('getSeasonalAnime error:', e);

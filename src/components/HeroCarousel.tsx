@@ -9,10 +9,11 @@ import { useEffect, useState } from 'react';
 interface HeroSlideProps {
     movie: Movie;
     isActive: boolean;
+    shouldLoadImage: boolean;
     index: number;
 }
 
-function HeroSlide({ movie, isActive, index }: HeroSlideProps) {
+function HeroSlide({ movie, isActive, shouldLoadImage, index }: HeroSlideProps) {
     const title = movie.title || movie.name || '';
     const releaseYear = movie.release_date
         ? new Date(movie.release_date).getFullYear()
@@ -23,16 +24,17 @@ function HeroSlide({ movie, isActive, index }: HeroSlideProps) {
     return (
         <div className={`absolute inset-0 transition-opacity duration-700 ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
             {/* Background Image */}
-            <div className="absolute inset-0">
-                <Image
-                    src={getImageUrl(movie.backdrop_path, 'w1280')}
-                    alt={title}
-                    fill
-                    className="object-cover object-top sm:object-center"
-                    priority={index === 0}
-                    loading={index === 0 ? undefined : isActive ? 'eager' : 'lazy'}
-                    sizes="100vw"
-                />
+            <div className="absolute inset-0 bg-[#0b0b0b]">
+                {shouldLoadImage && (
+                    <Image
+                        src={getImageUrl(movie.backdrop_path, 'w1280')}
+                        alt={title}
+                        fill
+                        className="object-cover object-top sm:object-center"
+                        priority={index === 0}
+                        sizes="100vw"
+                    />
+                )}
                 {/* Gradient Overlays tuned for mobile & desktop readability */}
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0b] via-[#0b0b0b]/60 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/40 to-transparent" />
@@ -112,10 +114,15 @@ interface HeroCarouselProps {
 
 export default function HeroCarousel({ movies }: HeroCarouselProps) {
     const [activeIndex, setActiveIndex] = useState(0);
+    const [visitedIndices, setVisitedIndices] = useState<number[]>(() => [0]);
     const [touchStartX, setTouchStartX] = useState<number | null>(null);
     const [touchEndX, setTouchEndX] = useState<number | null>(null);
 
     const minSwipeDistance = 40;
+
+    useEffect(() => {
+        setVisitedIndices((prev) => (prev.includes(activeIndex) ? prev : [...prev, activeIndex]));
+    }, [activeIndex]);
 
     const nextSlide = () => {
         setActiveIndex((current) => (current + 1) % movies.length);
@@ -167,6 +174,7 @@ export default function HeroCarousel({ movies }: HeroCarouselProps) {
                     key={`${movie.media_type || 'movie'}:${movie.id}`}
                     movie={movie}
                     isActive={index === activeIndex}
+                    shouldLoadImage={index === activeIndex || visitedIndices.includes(index)}
                     index={index}
                 />
             ))}

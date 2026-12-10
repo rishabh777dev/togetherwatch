@@ -90,7 +90,7 @@ export default function WatchlistPage() {
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                             {items.map((item) => (
                                 <div key={item.id} className="group select-none">
-                                    <Link href={`/details/${item.media_type}/${item.id}`}>
+                                    <Link href={`/details/${item.media_type}/${item.id}`} prefetch={false}>
                                         <div className="liquid-poster-frame aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
                                             <Image
                                                 src={getImageUrl(item.poster_path, 'w342')}

@@ -422,6 +422,25 @@ body {
   .btn-primary {
     @apply px-6 py-3 text-white font-semibold rounded-full liquid-btn-accent;
   }
+
+  /* Keep full multi-pass optical blur on desktop, lighter GPU blur on mobile/touch */
+  @media (hover: none), (max-width: 768px) {
+    .liquid-glass-pill {
+      backdrop-filter: blur(8px) saturate(140%);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+    }
+
+    .liquid-glass-card {
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+    }
+
+    .liquid-glass-panel,
+    .liquid-navbar {
+      backdrop-filter: blur(16px) saturate(155%);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+    }
+  }
   
   /* Secondary/Ghost button - iOS Frosted Liquid Capsule */
   .btn-ghost {

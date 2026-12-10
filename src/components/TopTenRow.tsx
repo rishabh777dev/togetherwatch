@@ -54,6 +54,7 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
                         <Link 
                             key={`${type}:${movie.id}`}
                             href={`/details/${type}/${movie.id}`}
+                            prefetch={false}
                             className="flex-shrink-0 relative w-[140px] md:w-[180px] lg:w-[220px] group cursor-pointer block"
                         >
                             {/* Giant Number Behind */}

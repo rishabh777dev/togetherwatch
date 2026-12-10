@@ -53,7 +53,7 @@ export default function MovieRow({ title, movies, mediaType = 'movie' }: MovieRo
             </div>
 
             <div ref={rowRef} className="row-container max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 gap-3 sm:gap-4">
-                {movies.map((movie) => (
+                {movies.slice(0, 12).map((movie) => (
                     <MovieCard key={`${movie.media_type || mediaType}:${movie.id}`} movie={movie} mediaType={mediaType} />
                 ))}
             </div>
@@ -78,6 +78,7 @@ function MovieCard({ movie, mediaType }: { movie: Movie; mediaType: 'movie' | 't
     return (
         <Link 
             href={`/details/${type}/${movieId}`}
+            prefetch={false}
             className="flex-shrink-0 w-[140px] sm:w-[165px] md:w-[185px] lg:w-[205px] group cursor-pointer select-none"
         >
             {/* Poster Card (2:3 Portrait Aspect Ratio) with Liquid Glass Framing */}

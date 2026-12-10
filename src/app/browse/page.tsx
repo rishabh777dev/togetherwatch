@@ -547,6 +547,7 @@ function BrowseContent() {
                                             <Link
                                                 key={anime.id}
                                                 href={`/watch/anime/${anime.id}`}
+                                                prefetch={false}
                                                 className="group select-none"
                                             >
                                                 <div className="liquid-poster-frame aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">
@@ -595,6 +596,7 @@ function BrowseContent() {
                                             <Link
                                                 key={mediaKey(item)}
                                                 href={`/details/${item.media_type || 'movie'}/${item.imdbID || item.id}`}
+                                                prefetch={false}
                                                 className="group select-none"
                                             >
                                                 <div className="liquid-poster-frame aspect-[2/3] relative rounded-2xl overflow-hidden bg-[#101014] shadow-lg transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">

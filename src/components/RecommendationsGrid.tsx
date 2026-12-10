@@ -38,6 +38,7 @@ export default function RecommendationsGrid({ recommendations, currentType }: Re
                         <Link 
                             key={`${type}:${movie.id}`}
                             href={`/details/${type}/${movie.id}`}
+                            prefetch={false}
                             className="group cursor-pointer select-none block"
                         >
                             <div className="liquid-poster-frame relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-lg shadow-black/40 transition-all duration-300 group-hover:scale-[1.04] group-hover:shadow-[0_16px_36px_rgba(0,0,0,0.85)]">

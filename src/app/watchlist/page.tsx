@@ -105,7 +105,7 @@ export default function WatchlistPage() {
                                                           opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
                                                 <div className="flex items-center gap-1.5 mb-2.5">
                                                     <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
-                                                        {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                                                        {item.media_type === 'tv' ? 'TV' : item.media_type === 'anime' ? 'Anime' : 'Movie'}
                                                     </span>
                                                     {item.vote_average > 0 && (
                                                         <span className="liquid-glass-pill rounded-full flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-bold text-yellow-400">

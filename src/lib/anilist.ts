@@ -33,6 +33,7 @@ export interface Anime {
         native: string;
     };
     coverImage: {
+        extraLarge?: string;
         large: string;
         medium: string;
         color: string | null;
@@ -42,9 +43,22 @@ export interface Anime {
     genres: string[];
     averageScore: number | null;
     episodes: number | null;
+    duration?: number | null;
     status: string;
     seasonYear: number | null;
     format: string;
+    studios?: {
+        nodes: { id: number; name: string }[];
+    };
+    trailer?: {
+        id: string;
+        site: string;
+    } | null;
+    recommendations?: {
+        nodes: {
+            mediaRecommendation: AnimeSearchResult | null;
+        }[];
+    };
 }
 
 export interface AnimeSearchResult {
@@ -140,6 +154,7 @@ export async function getAnimeDetails(id: number): Promise<Anime | null> {
                         native
                     }
                     coverImage {
+                        extraLarge
                         large
                         medium
                         color
@@ -149,9 +164,38 @@ export async function getAnimeDetails(id: number): Promise<Anime | null> {
                     genres
                     averageScore
                     episodes
+                    duration
                     status
                     seasonYear
                     format
+                    studios(isMain: true) {
+                        nodes {
+                            id
+                            name
+                        }
+                    }
+                    trailer {
+                        id
+                        site
+                    }
+                    recommendations(perPage: 12, sort: RATING_DESC) {
+                        nodes {
+                            mediaRecommendation {
+                                id
+                                title {
+                                    romaji
+                                    english
+                                }
+                                coverImage {
+                                    large
+                                    medium
+                                }
+                                averageScore
+                                episodes
+                                format
+                            }
+                        }
+                    }
                 }
             }
         `;

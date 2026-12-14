@@ -546,7 +546,7 @@ function BrowseContent() {
                                         (displayContent as AnimeSearchResult[]).map((anime, index) => (
                                             <Link
                                                 key={anime.id}
-                                                href={`/watch/anime/${anime.id}`}
+                                                href={`/details/anime/${anime.id}`}
                                                 prefetch={false}
                                                 className="group select-none"
                                             >

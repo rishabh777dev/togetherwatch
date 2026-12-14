@@ -2,6 +2,7 @@
 
 import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
+import ShareButton from '@/components/ShareButton';
 import { getAnimeDetails } from '@/lib/anilist';
 import { searchMulti } from '@/lib/tmdb';
 import { 
@@ -399,8 +400,8 @@ function AnimeWatchContent() {
                             </div>
                         </div>
 
-                        {/* Auto-Play Next Toggle Switch in header */}
-                        <div className="flex items-center gap-2">
+                        {/* Auto-Play Next Toggle & Share in header */}
+                        <div className="flex flex-wrap items-center gap-2">
                             <button
                                 onClick={() => {
                                     const nextVal = !autoPlayNext;
@@ -420,6 +421,11 @@ function AnimeWatchContent() {
                                     {autoPlayNext ? 'ON' : 'OFF'}
                                 </span>
                             </button>
+
+                            <ShareButton
+                                title={`${anime.title.english || anime.title.romaji} (EP ${currentEpisode})`}
+                                variant="compact"
+                            />
                         </div>
                     </div>
 

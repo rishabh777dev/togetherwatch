@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import ActorsRow from '@/components/ActorsRow';
 import RecommendationsGrid from '@/components/RecommendationsGrid';
+import ShareButton from '@/components/ShareButton';
 import { getEpisodesForSeason, getImageUrl, getMovieDetails, getTVDetails, Movie, Episode } from '@/lib/tmdb';
 import { getEmbedUrl, videoSources } from '@/lib/videoSources';
 import { 
@@ -756,6 +757,13 @@ function WatchPageContent() {
                                 <Info className="w-3.5 h-3.5 text-accent" />
                                 <span>Details</span>
                             </Link>
+
+                            {/* Share Link Button */}
+                            <ShareButton
+                                title={type === 'tv' ? `${title || 'Series'} (S${selectedSeason} E${selectedEpisode})` : (title || 'TogetherWatch')}
+                                variant="compact"
+                                className="w-full sm:w-auto"
+                            />
                         </div>
                     </div>
 

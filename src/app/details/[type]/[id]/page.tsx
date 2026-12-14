@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
+import ShareButton from '@/components/ShareButton';
 import WatchlistButton from '@/components/WatchlistButton';
 import { 
     Movie, 
@@ -353,6 +354,9 @@ function DetailsContent() {
                                         <span>Trailer</span>
                                     </button>
                                 )}
+
+                                {/* Share Title Button */}
+                                <ShareButton title={title} variant="hero" />
                             </div>
 
                             {/* Liquid Glass Metadata Badges Row */}

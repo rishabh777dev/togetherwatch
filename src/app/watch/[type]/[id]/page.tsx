@@ -559,8 +559,8 @@ function WatchPageContent() {
             {media.backdrop_path && (
                 <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-all duration-1000">
                     <div 
-                        className="absolute inset-0 bg-cover bg-center scale-110 filter blur-[90px] opacity-25 brightness-50"
-                        style={{ backgroundImage: `url(${getImageUrl(media.backdrop_path, 'w780')})` }}
+                        className="absolute inset-0 bg-cover bg-center scale-110 filter blur-2xl opacity-25 brightness-50"
+                        style={{ backgroundImage: `url(${getImageUrl(media.backdrop_path, 'w300')})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0b0b0b]/80 via-[#0b0b0b]/95 to-[#0b0b0b]" />
                 </div>
@@ -974,9 +974,10 @@ function WatchPageContent() {
                                             <div className="relative w-28 sm:w-32 md:w-full aspect-video rounded-xl overflow-hidden bg-black/50 shrink-0">
                                                 {ep.still_path ? (
                                                     <Image
-                                                        src={getImageUrl(ep.still_path, 'w500')}
+                                                        src={getImageUrl(ep.still_path, 'w300')}
                                                         alt={ep.name}
                                                         fill
+                                                        decoding="async"
                                                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                                                         sizes="(max-width: 768px) 140px, 280px"
                                                     />

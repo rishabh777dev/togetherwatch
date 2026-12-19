@@ -96,6 +96,7 @@ export default function WatchlistPage() {
                                                 src={getImageUrl(item.poster_path, 'w342')}
                                                 alt={item.title}
                                                 fill
+                                                decoding="async"
                                                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                                             />

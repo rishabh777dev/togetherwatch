@@ -382,7 +382,7 @@ function AnimeWatchContent() {
             {backdropUrl && (
                 <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-all duration-1000">
                     <div
-                        className="absolute inset-0 bg-cover bg-center scale-110 filter blur-[90px] opacity-25 brightness-50"
+                        className="absolute inset-0 bg-cover bg-center scale-110 filter blur-2xl opacity-25 brightness-50"
                         style={{ backgroundImage: `url(${backdropUrl})` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-[#0b0b0b]/80 via-[#0b0b0b]/95 to-[#0b0b0b]" />

@@ -135,9 +135,9 @@ function AnimeDetailsContent() {
 
             {/* Ambient Liquid Glass Refraction Glow Blobs */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-                <div className="absolute -top-[10%] -left-[10%] w-[700px] h-[700px] rounded-full bg-accent/15 filter blur-[140px] opacity-60" />
-                <div className="absolute top-[20%] -right-[15%] w-[800px] h-[800px] rounded-full bg-cyan-500/10 filter blur-[160px] opacity-50" />
-                <div className="absolute bottom-[20%] left-[20%] w-[600px] h-[600px] rounded-full bg-amber-500/15 filter blur-[150px] opacity-40" />
+                <div className="absolute -top-[10%] -left-[10%] w-[880px] h-[880px] ambient-glow-red opacity-75" />
+                <div className="absolute top-[18%] -right-[12%] w-[920px] h-[920px] ambient-glow-cyan opacity-65" />
+                <div className="absolute bottom-[12%] left-[12%] w-[820px] h-[820px] ambient-glow-amber opacity-55" />
             </div>
 
             {/* HERO SECTION */}

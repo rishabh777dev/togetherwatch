@@ -204,7 +204,7 @@ export default function DashboardPage() {
                     
                     {/* Top Account Profile Header Banner */}
                     <div className="liquid-glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-                        <div className="absolute top-0 right-0 w-80 h-80 bg-accent/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+                        <div className="absolute -top-16 -right-16 w-[440px] h-[440px] ambient-glow-red pointer-events-none -z-10" />
                         
                         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                             <div className="flex items-center gap-4 sm:gap-5">

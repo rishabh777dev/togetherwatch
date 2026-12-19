@@ -4,13 +4,13 @@ import { getImageUrl, Movie } from '@/lib/tmdb';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 
 interface TopTenRowProps {
     movies: Movie[];
 }
 
-export default function TopTenRow({ movies }: TopTenRowProps) {
+function TopTenRow({ movies }: TopTenRowProps) {
     const rowRef = useRef<HTMLDivElement>(null);
 
     const scroll = (direction: 'left' | 'right') => {
@@ -70,6 +70,7 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
                                     src={getImageUrl(movie.poster_path, 'w342')}
                                     alt={title}
                                     fill
+                                    decoding="async"
                                     className="object-cover"
                                     sizes="(max-width: 768px) 140px, (max-width: 1200px) 180px, 220px"
                                 />
@@ -103,3 +104,5 @@ export default function TopTenRow({ movies }: TopTenRowProps) {
         </section>
     );
 }
+
+export default memo(TopTenRow);

@@ -59,8 +59,8 @@ export default function JoinRoomPage() {
             <Navbar />
 
             {/* Ambient liquid blobs */}
-            <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] rounded-full bg-accent/20 filter blur-[130px] pointer-events-none" />
-            <div className="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] rounded-full bg-cyan-500/15 filter blur-[130px] pointer-events-none" />
+            <div className="absolute top-[15%] left-[5%] w-[680px] h-[680px] ambient-glow-red pointer-events-none" />
+            <div className="absolute bottom-[15%] right-[5%] w-[680px] h-[680px] ambient-glow-cyan pointer-events-none" />
 
             <div className="pt-24 pb-12 min-h-screen flex items-center justify-center relative z-10">
                 <div className="w-full max-w-md px-4">

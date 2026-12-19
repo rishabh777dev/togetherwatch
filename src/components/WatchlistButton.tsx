@@ -2,7 +2,7 @@
 
 import { useWatchlistStore } from '@/lib/store';
 import { Bookmark, BookmarkCheck, Loader2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 
 interface WatchlistButtonProps {
     item: {
@@ -20,24 +20,32 @@ interface WatchlistButtonProps {
     className?: string;
 }
 
-export default function WatchlistButton({ item, variant = 'icon', className = '' }: WatchlistButtonProps) {
-    const { addToWatchlist, removeFromWatchlist, items } = useWatchlistStore();
-    const [mounted, setMounted] = useState(false);
+function WatchlistButton({ item, variant = 'icon', className = '' }: WatchlistButtonProps) {
+    const itemId = String(item.imdbID || item.id);
+    const isInitialized = useWatchlistStore((state) => state.isInitialized);
+    const isInWatchlist = useWatchlistStore((state) => state.items.some((i) => i.id === itemId));
+    const addToWatchlist = useWatchlistStore((state) => state.addToWatchlist);
+    const removeFromWatchlist = useWatchlistStore((state) => state.removeFromWatchlist);
     const [isAnimating, setIsAnimating] = useState(false);
+    const timerRef = useRef<number | null>(null);
 
     useEffect(() => {
-        setMounted(true);
+        return () => {
+            if (timerRef.current !== null) {
+                window.clearTimeout(timerRef.current);
+            }
+        };
     }, []);
-
-    const itemId = String(item.imdbID || item.id);
-    const isInWatchlist = items.some(i => i.id === itemId);
 
     const handleToggle = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
 
         setIsAnimating(true);
-        setTimeout(() => setIsAnimating(false), 300);
+        if (timerRef.current !== null) {
+            window.clearTimeout(timerRef.current);
+        }
+        timerRef.current = window.setTimeout(() => setIsAnimating(false), 300);
 
         if (isInWatchlist) {
             removeFromWatchlist(itemId);
@@ -54,11 +62,11 @@ export default function WatchlistButton({ item, variant = 'icon', className = ''
         }
     };
 
-    // Show loading until mounted (avoids hydration mismatch)
-    if (!mounted) {
+    // Show neutral placeholder until store initializes from localStorage (avoids hydration mismatch)
+    if (!isInitialized) {
         return variant === 'icon' ? (
-            <button className={`w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center ${className}`} disabled>
-                <Loader2 className="w-4 h-4 animate-spin text-white/50" />
+            <button className={`w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center ${className}`} disabled aria-label="Watchlist loading">
+                <Bookmark className="w-4 h-4 text-white/40" />
             </button>
         ) : (
             <button className={`liquid-glass-pill rounded-full px-5 py-3 text-sm sm:text-base font-bold flex items-center gap-2 text-white/70 ${className}`} disabled>
@@ -109,3 +117,5 @@ export default function WatchlistButton({ item, variant = 'icon', className = ''
         </button>
     );
 }
+
+export default memo(WatchlistButton);

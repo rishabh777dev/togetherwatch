@@ -344,7 +344,7 @@ function BrowseContent() {
             <div className="pt-20 pb-12">
                 {/* Hero Search Section */}
                 <div className="relative py-12 px-4 overflow-hidden">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-accent/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] ambient-glow-red pointer-events-none -z-10" />
                     <div className="max-w-4xl mx-auto text-center">
                         <div className="inline-flex items-center gap-2 liquid-glass-pill rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-accent mb-4">
                             <Sparkles className="w-3.5 h-3.5 text-accent" />
@@ -555,7 +555,8 @@ function BrowseContent() {
                                                         src={anime.coverImage.large}
                                                         alt={anime.title.english || anime.title.romaji}
                                                         fill
-                                                        priority={index < 6}
+                                                        priority={index < 4}
+                                                        decoding="async"
                                                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />
@@ -604,7 +605,8 @@ function BrowseContent() {
                                                         src={getImageUrl(item.poster_path, 'w342')}
                                                         alt={item.title || item.name || ''}
                                                         fill
-                                                        priority={index < 6}
+                                                        priority={index < 4}
+                                                        decoding="async"
                                                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
                                                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />

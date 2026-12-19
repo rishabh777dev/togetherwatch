@@ -54,16 +54,24 @@ export default function Navbar() {
             return;
         }
 
+        let active = true;
+
         const fetchResults = async () => {
             setIsSearching(true);
             try {
                 const results = await searchMulti(searchQuery);
-                setSearchResults(results.slice(0, 5) || []);
+                if (active) {
+                    setSearchResults(results.slice(0, 5) || []);
+                }
             } catch (err) {
                 console.error('Navbar search error:', err);
-                setSearchResults([]);
+                if (active) {
+                    setSearchResults([]);
+                }
             } finally {
-                setIsSearching(false);
+                if (active) {
+                    setIsSearching(false);
+                }
             }
         };
 
@@ -71,14 +79,19 @@ export default function Navbar() {
             fetchResults();
         }, 300);
 
-        return () => clearTimeout(timer);
+        return () => {
+            active = false;
+            clearTimeout(timer);
+        };
     }, [searchQuery]);
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
+            const scrolled = window.scrollY > 50;
+            setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
         };
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 

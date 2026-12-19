@@ -203,6 +203,7 @@ export default function ContinueWatching() {
                                     src={getImageUrl(imagePath || null, 'w342')}
                                     alt={title}
                                     fill
+                                    decoding="async"
                                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     sizes="(max-width: 640px) 220px, (max-width: 768px) 250px, 280px"
                                 />

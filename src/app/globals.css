@@ -482,6 +482,7 @@ body {
   .row-container {
     @apply flex gap-2 md:gap-3 overflow-x-auto pb-4;
     @apply scroll-smooth snap-x snap-mandatory;
+    overscroll-behavior-x: contain;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -595,9 +596,33 @@ body {
 
 .animate-liquid-blob-1 {
   animation: liquidBlobDrift 14s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-liquid-blob-2 {
   animation: liquidBlobDrift 18s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* Zero-GPU-filter radial atmospheric glow layers (replaces heavy blur-[140px] offscreen textures) */
+.ambient-glow-red {
+  background: radial-gradient(ellipse at center, rgba(229, 9, 20, 0.24) 0%, rgba(229, 9, 20, 0.08) 40%, transparent 72%);
+}
+
+.ambient-glow-cyan {
+  background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.06) 42%, transparent 72%);
+}
+
+.ambient-glow-amber {
+  background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.05) 40%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-liquid-blob-1,
+  .animate-liquid-blob-2,
+  .animate-float,
+  .animate-pulse {
+    animation: none;
+  }
 }
 

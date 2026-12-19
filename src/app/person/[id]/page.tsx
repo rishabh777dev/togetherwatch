@@ -195,7 +195,7 @@ function PersonPageContent() {
 
                 {/* Actor Profile Hero Card */}
                 <div className="liquid-glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl mb-10 relative overflow-hidden">
-                    <div className="absolute -top-20 -right-20 w-80 h-80 bg-accent/15 rounded-full blur-[130px] pointer-events-none -z-10" />
+                    <div className="absolute -top-28 -right-28 w-[460px] h-[460px] ambient-glow-red pointer-events-none -z-10" />
                     <div className="flex flex-col md:flex-row gap-6 lg:gap-10 items-start">
                         
                         {/* Profile Image with 3D Liquid Lens Framing */}

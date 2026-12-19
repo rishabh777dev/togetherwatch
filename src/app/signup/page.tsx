@@ -44,8 +44,8 @@ export default function SignupPage() {
     return (
         <div className="min-h-screen bg-[#070709] flex items-center justify-center p-4 relative overflow-hidden">
             {/* Ambient liquid refraction glows */}
-            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-accent/20 rounded-full blur-[140px] pointer-events-none -z-10" />
-            <div className="absolute bottom-1/4 left-1/3 w-[300px] h-[250px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[480px] ambient-glow-red pointer-events-none -z-10" />
+            <div className="absolute bottom-1/4 left-1/3 w-[460px] h-[380px] ambient-glow-cyan pointer-events-none -z-10" />
 
             <div className="w-full max-w-md liquid-glass-panel rounded-3xl p-8 sm:p-10 shadow-2xl relative z-10">
                 <div className="text-center mb-8">

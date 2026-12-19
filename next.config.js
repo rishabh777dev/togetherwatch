@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    poweredByHeader: false,
+    compress: true,
+    experimental: {
+        optimizePackageImports: ['lucide-react'],
+    },
     images: {
         // TMDB/CDN assets should load directly in the browser. In local dev,
         // the Next image optimizer can be blocked from outbound fetches.
@@ -74,6 +79,18 @@ const nextConfig = {
                 headers: [
                     { key: 'Content-Type', value: 'application/manifest+json; charset=utf-8' },
                     { key: 'Cache-Control', value: 'public, max-age=86400' },
+                ],
+            },
+            {
+                source: '/fonts/:path*',
+                headers: [
+                    { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+                ],
+            },
+            {
+                source: '/logo.webp',
+                headers: [
+                    { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
                 ],
             },
             {

@@ -389,8 +389,8 @@ export default function RoomPage() {
         return (
             <main className="h-screen flex items-center justify-center bg-[#070709] px-4 relative overflow-hidden">
                 {/* Ambient liquid blobs */}
-                <div className="absolute top-[20%] left-[10%] w-96 h-96 rounded-full bg-accent/20 filter blur-[120px] pointer-events-none" />
-                <div className="absolute bottom-[20%] right-[10%] w-96 h-96 rounded-full bg-cyan-500/15 filter blur-[120px] pointer-events-none" />
+                <div className="absolute top-[15%] left-[5%] w-[560px] h-[560px] ambient-glow-red pointer-events-none" />
+                <div className="absolute bottom-[15%] right-[5%] w-[560px] h-[560px] ambient-glow-cyan pointer-events-none" />
 
                 <div className="w-full max-w-md relative z-10">
                     <div className="liquid-glass-panel rounded-[2rem] p-8 text-center shadow-2xl">

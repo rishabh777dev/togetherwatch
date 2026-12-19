@@ -28,16 +28,60 @@ import {
 } from '@/lib/tmdb';
 import Link from 'next/link';
 
+export const revalidate = 3600;
+
+function toCardMovie(m: Movie): Movie {
+    return {
+        id: m.id,
+        title: m.title,
+        name: m.name,
+        poster_path: m.poster_path,
+        backdrop_path: m.backdrop_path,
+        overview: '',
+        vote_average: m.vote_average,
+        release_date: m.release_date,
+        first_air_date: m.first_air_date,
+        media_type: m.media_type,
+    };
+}
+
+function toHeroMovie(m: Movie): Movie {
+    return {
+        id: m.id,
+        title: m.title,
+        name: m.name,
+        poster_path: m.poster_path,
+        backdrop_path: m.backdrop_path,
+        overview: m.overview,
+        vote_average: m.vote_average,
+        release_date: m.release_date,
+        first_air_date: m.first_air_date,
+        media_type: m.media_type,
+        genres: m.genres,
+    };
+}
+
+function slimRow(items: Movie[], limit = 12): Movie[] {
+    return items.slice(0, limit).map(toCardMovie);
+}
+
 export default async function HomePage() {
-    // Fetch in small sequential batches to prevent connection resets / timeouts
-    const [trending, latestReleases, popularMovies, popularTV] = await Promise.all([
+    // Two balanced parallel batches halve cold SSR latency while avoiding socket saturation
+    const [
+        trending,
+        latestReleases,
+        popularMovies,
+        popularTV,
+        topRatedMovies,
+        topRatedTV,
+        netflix,
+        hbo,
+        bollywoodMovies,
+    ] = await Promise.all([
         getTrending().catch(() => []),
         getLatestReleases().catch(() => []),
         getPopularMovies().catch(() => []),
         getPopularTV().catch(() => []),
-    ]);
-
-    const [topRatedMovies, topRatedTV, netflix, hbo, bollywoodMovies] = await Promise.all([
         getTopRatedMovies().catch(() => []),
         getTopRatedTV().catch(() => []),
         getNetflixOriginals().catch(() => []),
@@ -45,32 +89,42 @@ export default async function HomePage() {
         getBollywoodMovies().catch(() => []),
     ]);
 
-    const [trendingMovies, trendingTV, actionMovies, animeShows, tollywoodSouthMovies, indianSeries] = await Promise.all([
+    const [
+        trendingMovies,
+        trendingTV,
+        actionMovies,
+        animeShows,
+        tollywoodSouthMovies,
+        indianSeries,
+        kDramas,
+        sciFiMovies,
+        horrorMovies,
+        comedyMovies,
+        upcomingMovies,
+        anilistAnime,
+    ] = await Promise.all([
         getTrendingMovies().catch(() => []),
         getTrendingTV().catch(() => []),
         getActionMovies().catch(() => []),
         getAnimeShows().catch(() => []),
         getTollywoodSouthMovies().catch(() => []),
         getIndianSeries().catch(() => []),
-    ]);
-
-    const [kDramas, sciFiMovies, horrorMovies, comedyMovies, upcomingMovies, anilistAnime] = await Promise.all([
         getKDramas().catch(() => []),
         getSciFiMovies().catch(() => []),
         getHorrorMovies().catch(() => []),
         getComedyMovies().catch(() => []),
         getUpcomingMovies().catch(() => []),
-        getTrendingAnime(1, 15).catch(() => []),
+        getTrendingAnime(1, 12).catch(() => []),
     ]);
 
     // Fallback/enrich anime shows with AniList data if needed
-    const finalAnimeShows: Movie[] = animeShows.length > 0 ? animeShows : (anilistAnime || []).map((a) => ({
+    const finalAnimeShows: Movie[] = animeShows.length > 0 ? slimRow(animeShows) : (anilistAnime || []).slice(0, 12).map((a) => ({
         id: a.id,
         title: a.title.english || a.title.romaji,
         name: a.title.english || a.title.romaji,
         poster_path: a.coverImage.large,
         backdrop_path: a.coverImage.large,
-        overview: `${a.format || 'Anime'} • ${a.episodes ? `${a.episodes} Episodes` : 'Series'} • Rating: ${a.averageScore ? (a.averageScore / 10).toFixed(1) : 'N/A'}`,
+        overview: '',
         vote_average: a.averageScore ? a.averageScore / 10 : 0,
         media_type: 'tv',
     }));
@@ -80,36 +134,36 @@ export default async function HomePage() {
             <Navbar />
 
             {/* Cineby-style Hero (Using Top Trending Items) */}
-            <HeroCarousel movies={trending.slice(0, 5)} />
+            <HeroCarousel movies={trending.slice(0, 5).map(toHeroMovie)} />
 
             {/* Comprehensive Content Rows & Category Filter Pills */}
             <HomeContentRows 
-                trending={trending}
-                latestReleases={latestReleases}
-                popularMovies={popularMovies}
-                popularTV={popularTV}
-                topRatedMovies={topRatedMovies}
-                topRatedTV={topRatedTV}
-                netflix={netflix}
-                hbo={hbo}
-                trendingMovies={trendingMovies}
-                trendingTV={trendingTV}
-                actionMovies={actionMovies}
+                trending={slimRow(trending, 10)}
+                latestReleases={slimRow(latestReleases)}
+                popularMovies={slimRow(popularMovies)}
+                popularTV={slimRow(popularTV)}
+                topRatedMovies={slimRow(topRatedMovies)}
+                topRatedTV={slimRow(topRatedTV)}
+                netflix={slimRow(netflix)}
+                hbo={slimRow(hbo)}
+                trendingMovies={slimRow(trendingMovies)}
+                trendingTV={slimRow(trendingTV)}
+                actionMovies={slimRow(actionMovies)}
                 animeShows={finalAnimeShows}
-                kDramas={kDramas}
-                bollywoodMovies={bollywoodMovies}
-                tollywoodSouthMovies={tollywoodSouthMovies}
-                indianSeries={indianSeries}
-                sciFiMovies={sciFiMovies}
-                horrorMovies={horrorMovies}
-                comedyMovies={comedyMovies}
-                upcomingMovies={upcomingMovies}
+                kDramas={slimRow(kDramas)}
+                bollywoodMovies={slimRow(bollywoodMovies)}
+                tollywoodSouthMovies={slimRow(tollywoodSouthMovies)}
+                indianSeries={slimRow(indianSeries)}
+                sciFiMovies={slimRow(sciFiMovies)}
+                horrorMovies={slimRow(horrorMovies)}
+                comedyMovies={slimRow(comedyMovies)}
+                upcomingMovies={slimRow(upcomingMovies)}
             />
 
             {/* Call to action section - Pure Liquid Glass Card */}
             <section className="py-20 mt-12 relative overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-accent/20 rounded-full blur-[140px] pointer-events-none -z-10" />
-                <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[350px] h-[250px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[420px] ambient-glow-red pointer-events-none -z-10" />
+                <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[480px] h-[360px] ambient-glow-cyan pointer-events-none -z-10" />
 
                 <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-12 text-center">
                     <div className="liquid-glass-panel rounded-3xl p-8 sm:p-14 relative z-10">

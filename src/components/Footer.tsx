@@ -4,10 +4,10 @@ import Link from 'next/link';
 
 export default function Footer() {
     return (
-        <footer className="relative mt-20 border-t border-white/10 bg-[#070709]/80 backdrop-blur-3xl overflow-hidden">
+        <footer className="relative mt-20 border-t border-white/10 bg-[#070709]/90 backdrop-blur-md overflow-hidden">
             {/* Ambient liquid glow in footer background */}
-            <div className="absolute top-0 left-1/4 w-[400px] h-[150px] bg-accent/10 rounded-full blur-[120px] pointer-events-none -z-10" />
-            <div className="absolute top-0 right-1/4 w-[300px] h-[150px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none -z-10" />
+            <div className="absolute -top-20 left-1/4 w-[520px] h-[260px] ambient-glow-red pointer-events-none -z-10" />
+            <div className="absolute -top-20 right-1/4 w-[420px] h-[260px] ambient-glow-cyan pointer-events-none -z-10" />
 
             <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 py-14 relative z-10">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">

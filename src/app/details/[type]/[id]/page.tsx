@@ -252,14 +252,11 @@ function DetailsContent() {
         <div className="min-h-screen bg-[#070709] text-white flex flex-col selection:bg-accent selection:text-white relative overflow-x-hidden">
             <Navbar />
 
-            {/* AMBIENT LIQUID REFRACTION LIGHT BLOBS (Physics Refraction Layer) */}
+            {/* AMBIENT LIQUID REFRACTION LIGHT BLOBS (Zero-filter radial gradient layers) */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-                {/* Crimson liquid light blob */}
-                <div className="absolute top-[10%] left-[5%] w-[550px] h-[550px] rounded-full bg-accent/25 filter blur-[130px] animate-liquid-blob-1 opacity-70" />
-                {/* Cyan liquid light blob (generates chromatic edge dispersion) */}
-                <div className="absolute top-[25%] right-[10%] w-[500px] h-[500px] rounded-full bg-cyan-500/20 filter blur-[140px] animate-liquid-blob-2 opacity-60" />
-                {/* Amber golden glass glow blob */}
-                <div className="absolute bottom-[20%] left-[20%] w-[600px] h-[600px] rounded-full bg-amber-500/15 filter blur-[150px] opacity-40" />
+                <div className="absolute top-[5%] left-[0%] w-[780px] h-[780px] ambient-glow-red animate-liquid-blob-1 opacity-80" />
+                <div className="absolute top-[18%] right-[2%] w-[740px] h-[740px] ambient-glow-cyan animate-liquid-blob-2 opacity-75" />
+                <div className="absolute bottom-[12%] left-[12%] w-[820px] h-[820px] ambient-glow-amber opacity-55" />
             </div>
 
             {/* HERO SECTION WITH BACKDROP & LIQUID VIGNETTE */}

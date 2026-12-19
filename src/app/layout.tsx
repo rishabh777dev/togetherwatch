@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { preload } from 'react-dom';
 import './globals.css';
 import AuthProvider from '@/components/AuthProvider';
 import PWAProvider from '@/components/PWAProvider';
@@ -50,9 +51,23 @@ export default function RootLayout({
 }: {
     children: React.ReactNode;
 }) {
+    preload('/fonts/JHCRasbora-Regular.woff2', {
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous',
+    });
+    preload('/fonts/JHCRasbora-Extrabold.woff2', {
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'anonymous',
+    });
+
     return (
         <html lang="en" suppressHydrationWarning>
             <head>
+                <link rel="preconnect" href="https://image.tmdb.org" crossOrigin="anonymous" />
+                <link rel="dns-prefetch" href="https://image.tmdb.org" />
+                <link rel="dns-prefetch" href="https://s4.anilist.co" />
                 <meta name="mobile-web-app-capable" content="yes" />
                 <meta name="apple-mobile-web-app-capable" content="yes" />
                 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

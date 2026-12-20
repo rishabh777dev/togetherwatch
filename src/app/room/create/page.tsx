@@ -9,7 +9,7 @@ import { getImageUrl, getMovieDetails, getTVDetails, Movie, searchMulti } from '
 import { getEmbedUrl } from '@/lib/videoSources';
 import { getPreferredServer } from '@/lib/watchProgress';
 import { useAuthStore } from '@/store/useAuthStore';
-import { ArrowLeft, Edit2, Film, Loader2, Search, Tv, X } from 'lucide-react';
+import { ArrowLeft, Check, Edit2, Film, Loader2, Search, Tv, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -262,7 +262,14 @@ function CreateRoomModal() {
                     <div className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse shadow-[0_0_8px_rgba(229,9,20,0.8)]" />
                     <h2 className="text-lg sm:text-xl font-black text-white tracking-wide">Create Watch Room</h2>
                 </div>
-                <button onClick={() => router.back()} className="p-2 liquid-glass-pill rounded-full text-white/50 hover:text-white transition-colors cursor-pointer">
+                <button
+                    onClick={() => {
+                        if (window.history.length > 1) router.back();
+                        else router.push('/watch-together');
+                    }}
+                    aria-label="Close"
+                    className="p-2 liquid-glass-pill rounded-full text-white/60 hover:text-white transition-colors cursor-pointer"
+                >
                     <X className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
             </div>
@@ -282,12 +289,13 @@ function CreateRoomModal() {
                 ) : selectedMedia ? (
                     <div className="flex items-center justify-between p-3 sm:p-4 liquid-glass-card rounded-2xl">
                         <div className="flex items-center gap-3 sm:gap-4">
-                            <div className="w-12 sm:w-16 h-16 sm:h-24 rounded-xl overflow-hidden bg-black relative border border-white/10 shrink-0">
+                            <div className="w-12 sm:w-16 h-16 sm:h-24 rounded-xl overflow-hidden bg-[#14141a] relative border border-white/10 shrink-0">
                                 {selectedMedia.poster_path ? (
                                     <Image
                                         src={getImageUrl(selectedMedia.poster_path, 'w185')!}
-                                        alt={selectedMedia.title || ''}
+                                        alt={selectedMedia.title || selectedMedia.name || ''}
                                         fill
+                                        decoding="async"
                                         sizes="64px"
                                         className="object-cover"
                                     />
@@ -330,19 +338,20 @@ function CreateRoomModal() {
 
                         {/* Search Results Dropdown */}
                         {searchResults.length > 0 && (
-                            <div ref={listRef} data-lenis-prevent className="absolute left-0 right-0 top-full mt-2 liquid-glass-panel rounded-2xl shadow-2xl max-h-80 overflow-y-auto z-50 p-2">
+                            <div ref={listRef} data-lenis-prevent className="absolute left-0 right-0 top-full mt-2 liquid-glass-popover rounded-2xl shadow-2xl max-h-80 overflow-y-auto z-50 p-2">
                                     {searchResults.map((result) => (
                                       <button
                                         key={`${result.media_type || 'movie'}:${result.id}`}
                                         onClick={() => handleSelectMedia(result)}
                                         className="w-full flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 hover:bg-white/10 rounded-xl transition-colors text-left group"
                                     >
-                                        <div className="w-10 sm:w-12 h-14 sm:h-16 bg-black rounded-lg overflow-hidden relative border border-white/10 flex-shrink-0">
+                                        <div className="w-10 sm:w-12 h-14 sm:h-16 bg-[#14141a] rounded-lg overflow-hidden relative border border-white/10 flex-shrink-0">
                                             {result.poster_path ? (
                                                 <Image
                                                     src={getImageUrl(result.poster_path, 'w92')!}
                                                     alt={result.title || result.name || ''}
                                                     fill
+                                                    decoding="async"
                                                     sizes="48px"
                                                     className="object-cover"
                                                 />
@@ -383,8 +392,8 @@ function CreateRoomModal() {
 
                     {/* Checkbox */}
                     <div className="flex items-center gap-3 p-3.5 sm:p-4 liquid-glass-card rounded-2xl cursor-pointer transition-all" onClick={() => setIsPublic(!isPublic)}>
-                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${isPublic ? 'bg-accent border-accent' : 'bg-transparent border-white/30'}`}>
-                            {isPublic && <div className="w-2.5 h-2.5 bg-white rounded-sm" />}
+                        <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${isPublic ? 'bg-accent border-accent text-white' : 'bg-transparent border-white/30'}`}>
+                            {isPublic && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
                         </div>
                         <div>
                             <h4 className="text-xs sm:text-sm font-bold text-white">List publicly on directory</h4>
@@ -393,7 +402,7 @@ function CreateRoomModal() {
                     </div>
 
                     {/* Room Password/Code */}
-                    <div className="relative pl-3 border-l-2 border-accent">
+                    <div>
                         <label className="block text-xs sm:text-sm font-bold text-white/60 mb-1.5 uppercase tracking-wide">Room Password / Code</label>
                         <input
                             type="text"

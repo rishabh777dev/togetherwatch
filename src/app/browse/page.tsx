@@ -390,17 +390,17 @@ function BrowseContent() {
                     <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
                         <div className="flex flex-wrap items-center gap-3">
                             {/* Type Filter Liquid Glass Track */}
-                            <div className="liquid-glass-track rounded-full p-1 flex flex-wrap items-center gap-1">
+                            <div className="liquid-glass-track rounded-full p-1 flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
                                 <button
                                     onClick={() => setMediaType('all')}
-                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer
+                                    className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap shrink-0
                                               ${mediaType === 'all' ? 'liquid-btn-accent' : 'text-white/70 hover:text-white'}`}
                                 >
                                     All
                                 </button>
                                 <button
                                     onClick={() => setMediaType('movie')}
-                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer
+                                    className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0
                                               ${mediaType === 'movie' ? 'liquid-btn-accent' : 'text-white/70 hover:text-white'}`}
                                 >
                                     <Film className="w-3.5 h-3.5" />
@@ -408,7 +408,7 @@ function BrowseContent() {
                                 </button>
                                 <button
                                     onClick={() => setMediaType('tv')}
-                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer
+                                    className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0
                                               ${mediaType === 'tv' ? 'liquid-btn-accent' : 'text-white/70 hover:text-white'}`}
                                 >
                                     <Tv className="w-3.5 h-3.5" />
@@ -416,7 +416,7 @@ function BrowseContent() {
                                 </button>
                                 <button
                                     onClick={() => setMediaType('anime')}
-                                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer
+                                    className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0
                                               ${mediaType === 'anime' ? 'liquid-btn-accent' : 'text-white/70 hover:text-white'}`}
                                 >
                                     <Sparkles className="w-3.5 h-3.5" />
@@ -565,11 +565,11 @@ function BrowseContent() {
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent 
                                                                   opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
                                                         <div className="flex items-center gap-1.5 mb-2.5">
-                                                            <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
+                                                            <span className="liquid-poster-badge rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
                                                                 {anime.format || 'Anime'}
                                                             </span>
                                                             {anime.averageScore && (
-                                                                <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-yellow-400">
+                                                                <span className="liquid-poster-badge rounded-full px-2.5 py-0.5 text-[10px] font-bold text-yellow-400">
                                                                     ★ {(anime.averageScore / 10).toFixed(1)}
                                                                 </span>
                                                             )}
@@ -615,11 +615,11 @@ function BrowseContent() {
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent 
                                                                   opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
                                                         <div className="flex items-center gap-1.5 mb-2.5">
-                                                            <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
+                                                            <span className="liquid-poster-badge rounded-full px-2.5 py-0.5 text-[10px] font-bold text-white">
                                                                 {item.media_type === 'tv' ? 'TV' : 'Movie'}
                                                             </span>
                                                             {item.vote_average > 0 && (
-                                                                <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-yellow-400">
+                                                                <span className="liquid-poster-badge rounded-full px-2.5 py-0.5 text-[10px] font-bold text-yellow-400">
                                                                     ★ {item.vote_average.toFixed(1)}
                                                                 </span>
                                                             )}
@@ -663,10 +663,112 @@ function BrowseContent() {
                                 </div>
                             </>
                         ) : (
-                            /* List View - Placeholder for now */
-                            <div className="text-center py-20">
-                                <p className="text-text-secondary">List view coming soon</p>
-                            </div>
+                            /* List View */
+                            <>
+                                <div className="space-y-3">
+                                    {mediaType === 'anime' ? (
+                                        (displayContent as AnimeSearchResult[]).map((anime) => (
+                                            <Link
+                                                key={anime.id}
+                                                href={`/details/anime/${anime.id}`}
+                                                prefetch={false}
+                                                className="liquid-glass-card flex items-center gap-4 p-3 rounded-2xl hover:bg-white/[0.06] transition-all group"
+                                            >
+                                                <div className="relative w-14 h-20 sm:w-16 sm:h-24 rounded-xl overflow-hidden bg-[#101014] shrink-0 border border-white/10">
+                                                    <Image
+                                                        src={anime.coverImage.large}
+                                                        alt={anime.title.english || anime.title.romaji}
+                                                        fill
+                                                        decoding="async"
+                                                        sizes="64px"
+                                                        className="object-cover"
+                                                    />
+                                                </div>
+                                                <div className="flex-1 min-w-0">
+                                                    <h3 className="text-sm sm:text-base font-bold text-white truncate group-hover:text-accent transition-colors">
+                                                        {anime.title.english || anime.title.romaji}
+                                                    </h3>
+                                                    <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-white/60 font-medium">
+                                                        <span className="liquid-poster-badge px-2 py-0.5 text-[10px] font-bold text-white uppercase">
+                                                            {anime.format || 'Anime'}
+                                                        </span>
+                                                        {anime.episodes && <span>{anime.episodes} {anime.episodes === 1 ? 'Episode' : 'Episodes'}</span>}
+                                                        {anime.averageScore && (
+                                                            <span className="text-yellow-400 font-bold">
+                                                                ★ {(anime.averageScore / 10).toFixed(1)}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <span className="liquid-btn-accent rounded-full px-4 py-2 text-xs font-bold text-white hidden sm:inline-flex items-center gap-1.5 shrink-0">
+                                                    <Play className="w-3.5 h-3.5 fill-white" />
+                                                    Details
+                                                </span>
+                                            </Link>
+                                        ))
+                                    ) : (
+                                        (displayContent as Movie[]).map((item) => {
+                                            const itemTitle = item.title || item.name || 'Untitled';
+                                            const itemYear = (item.release_date || item.first_air_date)?.slice(0, 4);
+                                            return (
+                                                <Link
+                                                    key={`${item.media_type || 'movie'}:${item.id}`}
+                                                    href={`/details/${item.media_type || 'movie'}/${item.imdbID || item.id}`}
+                                                    prefetch={false}
+                                                    className="liquid-glass-card flex items-center gap-4 p-3 rounded-2xl hover:bg-white/[0.06] transition-all group"
+                                                >
+                                                    <div className="relative w-14 h-20 sm:w-16 sm:h-24 rounded-xl overflow-hidden bg-[#101014] shrink-0 border border-white/10">
+                                                        <Image
+                                                            src={getImageUrl(item.poster_path, 'w185')}
+                                                            alt={itemTitle}
+                                                            fill
+                                                            decoding="async"
+                                                            sizes="64px"
+                                                            className="object-cover"
+                                                        />
+                                                    </div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <h3 className="text-sm sm:text-base font-bold text-white truncate group-hover:text-accent transition-colors">
+                                                            {itemTitle}
+                                                        </h3>
+                                                        <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-white/60 font-medium">
+                                                            <span className="liquid-poster-badge px-2 py-0.5 text-[10px] font-bold text-white uppercase">
+                                                                {item.media_type === 'tv' ? 'TV' : 'Movie'}
+                                                            </span>
+                                                            {itemYear && <span>{itemYear}</span>}
+                                                            {item.vote_average > 0 && (
+                                                                <span className="text-yellow-400 font-bold">
+                                                                    ★ {item.vote_average.toFixed(1)}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        {item.overview && (
+                                                            <p className="text-xs text-white/45 line-clamp-1 mt-1.5 hidden sm:block">
+                                                                {item.overview}
+                                                            </p>
+                                                        )}
+                                                    </div>
+                                                    <button
+                                                        onClick={(e) => handleWatchTogether(e, item)}
+                                                        title="Watch Party"
+                                                        className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white hover:text-white cursor-pointer shrink-0"
+                                                    >
+                                                        <Users className="w-4 h-4 text-accent" />
+                                                    </button>
+                                                </Link>
+                                            );
+                                        })
+                                    )}
+                                </div>
+                                <div ref={observerTargetRef} className="py-12 flex flex-col items-center justify-center min-h-[100px]">
+                                    {isLoadingMore && (
+                                        <div className="flex items-center gap-3 text-accent font-semibold liquid-glass-panel px-6 py-3 rounded-full shadow-lg">
+                                            <Loader2 className="w-4 h-4 animate-spin text-accent" />
+                                            <span className="text-sm">Loading more titles...</span>
+                                        </div>
+                                    )}
+                                </div>
+                            </>
                         )}
                     </div>
                 </div>

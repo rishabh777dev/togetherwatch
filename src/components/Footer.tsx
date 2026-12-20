@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Github, Instagram, Twitter } from 'lucide-react';
+import { Github } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Footer() {
@@ -31,14 +31,15 @@ export default function Footer() {
                             Experience movies and shows together with friends in ultra-low latency, fluid liquid glass.
                         </p>
                         <div className="flex items-center gap-2.5">
-                            <a href="#" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Twitter">
-                                <Twitter className="w-4 h-4" />
-                            </a>
-                            <a href="#" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer" aria-label="Instagram">
-                                <Instagram className="w-4 h-4" />
-                            </a>
-                            <a href="#" className="liquid-glass-pill rounded-full w-9 h-9 flex items-center justify-center text-white/60 hover:text-white transition-all cursor-pointer" aria-label="GitHub">
+                            <a
+                                href="https://github.com/rishabh777dev/togetherwatch"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="liquid-glass-pill rounded-full inline-flex items-center gap-2 px-3.5 h-9 text-xs font-semibold text-white/75 hover:text-white transition-all cursor-pointer"
+                                aria-label="GitHub repository"
+                            >
                                 <Github className="w-4 h-4" />
+                                <span>Source on GitHub</span>
                             </a>
                         </div>
                     </div>

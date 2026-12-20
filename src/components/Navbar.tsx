@@ -95,6 +95,19 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    useEffect(() => {
+        if (!isSearchOpen && !isMobileMenuOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setIsSearchOpen(false);
+                setSearchQuery('');
+                setIsMobileMenuOpen(false);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isSearchOpen, isMobileMenuOpen]);
+
     return (
         <header
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
@@ -140,7 +153,7 @@ export default function Navbar() {
                                 <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/genre:rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-48 opacity-0 invisible group-hover/genre:opacity-100 group-hover/genre:visible transition-all duration-200 z-50">
-                                <div className="liquid-glass-panel rounded-2xl p-2 shadow-2xl grid grid-cols-1 gap-0.5">
+                                <div className="liquid-glass-popover rounded-2xl p-2 shadow-2xl grid grid-cols-1 gap-0.5">
                                     {NAVBAR_GENRES.map((g) => (
                                         <Link
                                             key={g.id}
@@ -161,7 +174,7 @@ export default function Navbar() {
                                 <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/ott:rotate-180" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </button>
                             <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-48 opacity-0 invisible group-hover/ott:opacity-100 group-hover/ott:visible transition-all duration-200 z-50">
-                                <div className="liquid-glass-panel rounded-2xl p-2 shadow-2xl grid grid-cols-1 gap-0.5">
+                                <div className="liquid-glass-popover rounded-2xl p-2 shadow-2xl grid grid-cols-1 gap-0.5">
                                     {NAVBAR_PROVIDERS.map((p) => (
                                         <Link
                                             key={p.id}
@@ -221,9 +234,9 @@ export default function Navbar() {
                                                 setSearchQuery('');
                                             }
                                         }}
-                                        placeholder="Search movies, shows..."
-                                        className="w-44 md:w-64 px-4 py-1.5 liquid-glass-input rounded-full
-                             text-sm text-white placeholder:text-white/40 outline-none"
+                                        placeholder="Search titles..."
+                                        className="w-36 sm:w-44 lg:w-40 xl:w-48 px-4 py-1.5 liquid-glass-input rounded-full
+                             text-sm text-white placeholder:text-white/45 outline-none"
                                         autoFocus
                                     />
                                     <button
@@ -246,7 +259,7 @@ export default function Navbar() {
 
                             {/* Search Results Dropdown */}
                             {isSearchOpen && searchQuery.trim() && (
-                                <div className="absolute right-0 mt-2 w-80 md:w-96 liquid-glass-panel rounded-2xl shadow-2xl overflow-hidden z-50 animate-slide-up">
+                                <div className="absolute right-0 mt-2 w-80 md:w-96 liquid-glass-popover rounded-2xl shadow-2xl overflow-hidden z-50 animate-slide-up">
                                     {isSearching ? (
                                         <div className="flex items-center justify-center py-6 text-sm text-text-secondary">
                                             <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
@@ -274,11 +287,12 @@ export default function Navbar() {
                                                         }}
                                                         className="flex items-center gap-3 p-2 hover:bg-white/10 rounded-xl transition-all group text-left"
                                                     >
-                                                        <div className="relative w-10 h-14 bg-white/5 rounded-lg overflow-hidden flex-shrink-0 border border-white/10">
+                                                        <div className="relative w-10 h-14 bg-[#14141a] rounded-lg overflow-hidden flex-shrink-0 border border-white/10">
                                                             <Image
                                                                 src={getImageUrl(imgPath, 'w92')}
                                                                 alt={title}
                                                                 fill
+                                                                decoding="async"
                                                                 className="object-cover"
                                                                 sizes="40px"
                                                             />
@@ -395,7 +409,7 @@ export default function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden mx-3 mt-2 liquid-glass-panel rounded-3xl animate-slide-down overflow-hidden">
+                <div className="lg:hidden mx-3 mt-2 liquid-glass-popover rounded-3xl animate-slide-down overflow-hidden">
                     <div className="px-3 py-3 space-y-1">
                         <Link
                             href="/"

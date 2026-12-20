@@ -42,7 +42,7 @@ export default function SignupPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#070709] flex items-center justify-center p-4 relative overflow-hidden">
+        <main className="min-h-screen bg-[#070709] flex items-center justify-center p-4 relative overflow-hidden">
             {/* Ambient liquid refraction glows */}
             <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[480px] ambient-glow-red pointer-events-none -z-10" />
             <div className="absolute bottom-1/4 left-1/3 w-[460px] h-[380px] ambient-glow-cyan pointer-events-none -z-10" />
@@ -124,13 +124,13 @@ export default function SignupPage() {
                     </form>
                 )}
 
-                <p className="text-center text-white/40 text-xs sm:text-sm mt-6 font-medium">
-                    Already have an account?{' '}
-                    <Link href="/login" className="text-accent font-bold hover:underline hover:text-accent-light transition-colors">
+                <p className="text-center text-white/45 text-xs sm:text-sm mt-6 font-medium">
+                    Already have an account?
+                    <Link href="/login" className="ml-1.5 text-accent font-bold hover:underline hover:text-accent-light transition-colors">
                         Sign in
                     </Link>
                 </p>
             </div>
-        </div>
+        </main>
     );
 }

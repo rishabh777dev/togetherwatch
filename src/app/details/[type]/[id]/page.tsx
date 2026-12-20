@@ -65,6 +65,16 @@ function DetailsContent() {
 
     // Trailer modal state
     const [showTrailerModal, setShowTrailerModal] = useState(false);
+    const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
+
+    useEffect(() => {
+        if (!showTrailerModal) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setShowTrailerModal(false);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [showTrailerModal]);
 
     // TV Season state
     const [selectedSeason, setSelectedSeason] = useState(1);
@@ -284,6 +294,17 @@ function DetailsContent() {
 
                 {/* Hero Content Container */}
                 <div className="relative z-10 max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-12 w-full flex flex-col justify-end">
+                    <button
+                        onClick={() => {
+                            if (window.history.length > 1) router.back();
+                            else router.push('/');
+                        }}
+                        className="liquid-glass-pill rounded-full inline-flex items-center gap-2 mb-6 px-4 py-2 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer w-fit"
+                    >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Back</span>
+                    </button>
+
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-6">
                         
                         {/* LEFT COLUMN: Title, Badges, Actions, Synopsis */}
@@ -316,13 +337,13 @@ function DetailsContent() {
                             )}
 
                             {/* Action Buttons Bar with Liquid Pearl & Crimson Styling */}
-                            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
                                 {/* Liquid Primary Play Button */}
                                 <Link
                                     href={playUrl}
-                                    className="liquid-btn-primary flex items-center gap-2.5 px-8 sm:px-10 py-3.5 rounded-full font-black text-black text-sm sm:text-base group"
+                                    className="liquid-btn-primary flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full font-black text-black text-sm group whitespace-nowrap"
                                 >
-                                    <Play className="w-5 h-5 fill-black group-hover:scale-110 transition-transform" />
+                                    <Play className="w-4 h-4 fill-black group-hover:scale-110 transition-transform" />
                                     <span>Play</span>
                                 </Link>
 
@@ -334,10 +355,10 @@ function DetailsContent() {
                                 {/* Liquid Watch Together Button */}
                                 <Link
                                     href={watchTogetherUrl}
-                                    className="liquid-btn-accent flex items-center gap-2 text-white px-6 sm:px-8 py-3.5 rounded-full font-bold text-sm sm:text-base"
+                                    className="liquid-btn-accent flex items-center gap-2 text-white px-5 sm:px-6 py-3 rounded-full font-bold text-sm whitespace-nowrap"
                                     title="Host a synchronized watch party"
                                 >
-                                    <Users className="w-4 h-4 sm:w-5 sm:h-5" />
+                                    <Users className="w-4 h-4" />
                                     <span>Watch Together</span>
                                 </Link>
 
@@ -345,9 +366,9 @@ function DetailsContent() {
                                 {trailerVideo && (
                                     <button
                                         onClick={() => setShowTrailerModal(true)}
-                                        className="liquid-glass-pill flex items-center gap-2 text-white px-5 sm:px-6 py-3.5 rounded-full font-bold text-sm sm:text-base cursor-pointer"
+                                        className="liquid-glass-pill flex items-center gap-2 text-white px-5 py-3 rounded-full font-bold text-sm cursor-pointer whitespace-nowrap"
                                     >
-                                        <Film className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
+                                        <Film className="w-4 h-4 text-accent" />
                                         <span>Trailer</span>
                                     </button>
                                 )}
@@ -500,7 +521,7 @@ function DetailsContent() {
                             </div>
 
                             {/* Circular Cast Scroller with 3D Spherical Liquid Lens Avatars */}
-                            <div className="flex items-start gap-4 sm:gap-6 overflow-x-auto pb-2 scrollbar-none scroll-smooth">
+                            <div className="flex items-start gap-4 sm:gap-6 overflow-x-auto pb-2 no-scrollbar scroll-smooth">
                                 {castMembers.map((actor) => (
                                     <Link
                                         key={actor.id}
@@ -736,9 +757,18 @@ function DetailsContent() {
                                             </div>
                                         )}
                                     </div>
-                                    <p className="text-xs sm:text-sm text-white/75 line-clamp-4 leading-relaxed italic">
+                                    <p className={`text-xs sm:text-sm text-white/75 leading-relaxed italic ${expandedReviews[rev.id] ? '' : 'line-clamp-4'}`}>
                                         &ldquo;{rev.content}&rdquo;
                                     </p>
+                                    {rev.content && rev.content.length > 260 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setExpandedReviews((prev) => ({ ...prev, [rev.id]: !prev[rev.id] }))}
+                                            className="mt-2 self-start text-xs font-bold text-accent hover:text-accent-light transition-colors cursor-pointer"
+                                        >
+                                            {expandedReviews[rev.id] ? 'Show less' : 'Read more'}
+                                        </button>
+                                    )}
                                 </div>
                             ))}
                         </div>
@@ -766,14 +796,16 @@ function DetailsContent() {
                                     <Link
                                         key={rec.id}
                                         href={`/details/${recType}/${rec.id}`}
+                                        prefetch={false}
                                         className="group flex flex-col cursor-pointer select-none"
                                     >
-                                        <div className="liquid-glass-card relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-md group-hover:scale-[1.04]">
+                                        <div className="liquid-poster-frame relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] shadow-md group-hover:scale-[1.04]">
                                             {recImage ? (
                                                 <Image
-                                                    src={getImageUrl(recImage, 'w500')}
+                                                    src={getImageUrl(recImage, 'w342')}
                                                     alt={recTitle}
                                                     fill
+                                                    decoding="async"
                                                     sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 250px"
                                                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                                                 />
@@ -785,7 +817,7 @@ function DetailsContent() {
 
                                             {/* Rating pill */}
                                             {rec.vote_average > 0 && (
-                                                <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2 py-0.5 rounded-lg liquid-glass-pill text-[10px] font-black text-white">
+                                                <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2.5 py-0.5 rounded-full liquid-poster-badge text-[10px] font-black text-white">
                                                     <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
                                                     <span>{rec.vote_average.toFixed(1)}</span>
                                                 </div>
@@ -830,7 +862,7 @@ function DetailsContent() {
                     >
                         <button
                             onClick={() => setShowTrailerModal(false)}
-                            className="absolute top-4 right-4 z-10 p-2.5 rounded-full liquid-glass-pill text-white hover:text-white transition-all cursor-pointer"
+                            className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/80 hover:bg-black border border-white/30 flex items-center justify-center text-white shadow-xl transition-all cursor-pointer"
                             aria-label="Close trailer"
                         >
                             <X className="w-5 h-5" />

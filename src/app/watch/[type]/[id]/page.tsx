@@ -567,7 +567,7 @@ function WatchPageContent() {
             )}
 
             {/* Main Stage: Theater Mode Cinema Player & Integrated Meta Bar */}
-            <div className="relative z-10 pt-16 sm:pt-20 px-2 sm:px-4 md:px-6 lg:px-8 max-w-[1700px] mx-auto">
+            <div className="relative z-10 pt-[72px] sm:pt-24 px-2 sm:px-4 md:px-6 lg:px-8 max-w-[1700px] mx-auto">
                 
                 {/* 1. Large Cinema Video Player */}
                 <div className="liquid-glass-card w-full aspect-video bg-black/95 relative rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden z-10 group">
@@ -775,7 +775,7 @@ function WatchPageContent() {
                                 <span className="text-xs font-black uppercase tracking-[0.15em] text-white/80 whitespace-nowrap">
                                     <span className="hidden sm:inline">Streaming </span>Servers
                                 </span>
-                                <span className="liquid-glass-pill rounded-full text-[11px] font-bold text-accent px-2.5 py-0.5 truncate max-w-[110px] sm:max-w-none">
+                                <span className="rounded-full bg-accent/15 border border-accent/40 text-[11px] font-bold text-red-300 px-2.5 py-0.5 truncate max-w-[115px] sm:max-w-none">
                                     {videoSources.find(s => s.id === selectedSource)?.name || selectedSource}
                                 </span>
                             </div>
@@ -792,7 +792,8 @@ function WatchPageContent() {
 
                         {/* Collapsed view: Horizontal scrollable server pills */}
                         {!isServerListExpanded ? (
-                            <div className="flex items-center gap-2 overflow-x-auto py-1.5 px-1 -mx-1 no-scrollbar scroll-smooth">
+                            <div className="relative">
+                                <div className="flex items-center gap-2 overflow-x-auto py-1.5 pl-1 pr-8 -mx-1 no-scrollbar scroll-smooth">
                                 {videoSources.map(source => {
                                     const isSelected = selectedSource === source.id;
                                     return (
@@ -822,6 +823,8 @@ function WatchPageContent() {
                                         </button>
                                     );
                                 })}
+                                </div>
+                                <div className="pointer-events-none absolute inset-y-0 -right-1 w-8 bg-gradient-to-l from-[#101016]/95 to-transparent sm:hidden" />
                             </div>
                         ) : (
                             /* Expanded view: Clean grid of all servers */

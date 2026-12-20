@@ -106,10 +106,10 @@ export default function ShareButton({
 
     const baseClasses =
         variant === 'hero'
-            ? 'liquid-glass-pill flex items-center justify-center gap-2 text-white px-5 sm:px-6 py-3.5 rounded-full font-bold text-sm sm:text-base cursor-pointer'
-            : 'liquid-glass-pill rounded-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-white cursor-pointer';
+            ? 'liquid-glass-pill flex items-center justify-center gap-2 text-white px-4 sm:px-5 py-3 rounded-full font-bold text-sm cursor-pointer whitespace-nowrap'
+            : 'liquid-glass-pill rounded-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:text-white cursor-pointer whitespace-nowrap';
 
-    const iconSize = variant === 'hero' ? 'w-4 h-4 sm:w-5 sm:h-5' : 'w-3.5 h-3.5';
+    const iconSize = variant === 'hero' ? 'w-4 h-4' : 'w-3.5 h-3.5';
 
     return (
         <button

@@ -1,6 +1,7 @@
 'use client';
 
 import { Suspense, useEffect, useState, useMemo } from 'react';
+import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { getImageUrl, getPersonDetails, getPersonCredits, PersonDetails, PersonCredit } from '@/lib/tmdb';
 import { Calendar, Film, Heart, Loader2, MapPin, Play, Sparkles, Star, TrendingUp, Tv, User, ArrowLeft } from 'lucide-react';
@@ -382,40 +383,26 @@ function PersonPageContent() {
                                         prefetch={false}
                                         className="group flex flex-col cursor-pointer select-none"
                                     >
-                                        {/* Poster Image Container */}
-                                        <div className="liquid-poster-frame relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] transition-all duration-300 shadow-lg group-hover:shadow-2xl group-hover:scale-[1.03]">
-                                            {item.poster_path ? (
-                                                <Image
-                                                    src={getImageUrl(item.poster_path, 'w342')}
-                                                    alt={title}
-                                                    fill
-                                                    decoding="async"
-                                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-black/60 text-white/40">
-                                                    <Film className="w-8 h-8 mb-2 opacity-40" />
-                                                    <span className="text-[10px] font-bold line-clamp-2">{title}</span>
+                                            {/* Poster Image Container */}
+                                            <div className="liquid-poster-frame relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-[#101014] transition-all duration-300 shadow-lg group-hover:shadow-2xl group-hover:scale-[1.03]">
+                                                <CreditPoster path={item.poster_path} title={title} />
+
+                                                {/* Gradient Overlay */}
+                                                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none" />
+
+                                                {/* Top Badges */}
+                                                <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
+                                                    <span className="liquid-poster-badge rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white/95">
+                                                        {mediaType === 'tv' ? 'TV' : 'MOVIE'}
+                                                    </span>
                                                 </div>
-                                            )}
 
-                                            {/* Gradient Overlay */}
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-80 group-hover:opacity-60 transition-opacity pointer-events-none" />
-
-                                            {/* Top Badges */}
-                                            <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-                                                <span className="liquid-glass-pill rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white/90">
-                                                    {mediaType === 'tv' ? 'TV' : 'MOVIE'}
-                                                </span>
-                                            </div>
-
-                                            {rating && (
-                                                <div className="absolute top-2.5 right-2.5 flex items-center gap-1 liquid-glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-black text-yellow-400 z-10">
-                                                    <Star className="w-3 h-3 fill-yellow-400" />
-                                                    {rating}
-                                                </div>
-                                            )}
+                                                {rating && (
+                                                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 liquid-poster-badge rounded-full px-2.5 py-0.5 text-[10px] font-black text-yellow-400 z-10">
+                                                        <Star className="w-3 h-3 fill-yellow-400" />
+                                                        {rating}
+                                                    </div>
+                                                )}
 
                                             {/* Hover Play Button */}
                                             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 pointer-events-none z-10">
@@ -446,7 +433,33 @@ function PersonPageContent() {
                     )}
                 </div>
             </div>
+            <Footer />
         </main>
+    );
+}
+
+function CreditPoster({ path, title }: { path: string | null; title: string }) {
+    const [failed, setFailed] = useState(false);
+
+    if (!path || failed) {
+        return (
+            <div className="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-[#14141a] text-white/50">
+                <Film className="w-8 h-8 mb-2 opacity-60" />
+                <span className="text-[10px] font-bold line-clamp-2">{title}</span>
+            </div>
+        );
+    }
+
+    return (
+        <Image
+            src={getImageUrl(path, 'w342')}
+            alt={title}
+            fill
+            decoding="async"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={() => setFailed(true)}
+        />
     );
 }
 

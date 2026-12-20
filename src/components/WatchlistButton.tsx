@@ -69,7 +69,7 @@ function WatchlistButton({ item, variant = 'icon', className = '' }: WatchlistBu
                 <Bookmark className="w-4 h-4 text-white/40" />
             </button>
         ) : (
-            <button className={`liquid-glass-pill rounded-full px-5 py-3 text-sm sm:text-base font-bold flex items-center gap-2 text-white/70 ${className}`} disabled>
+            <button className={`liquid-glass-pill rounded-full px-4 sm:px-5 py-3 text-sm font-bold flex items-center gap-2 text-white/70 whitespace-nowrap ${className}`} disabled>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 <span>Loading...</span>
             </button>
@@ -98,20 +98,22 @@ function WatchlistButton({ item, variant = 'icon', className = '' }: WatchlistBu
     return (
         <button
             onClick={handleToggle}
-            className={`flex items-center gap-2 px-5 sm:px-6 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all cursor-pointer ${isInWatchlist
+            title={isInWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
+            aria-label={isInWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'}
+            className={`flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full font-bold text-sm transition-all cursor-pointer whitespace-nowrap ${isInWatchlist
                     ? 'liquid-btn-accent text-white'
                     : 'liquid-glass-pill text-white hover:text-white'
                 } ${isAnimating ? 'scale-105' : ''} ${className}`}
         >
             {isInWatchlist ? (
                 <>
-                    <BookmarkCheck className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <BookmarkCheck className="w-4 h-4" />
                     <span>In Watchlist</span>
                 </>
             ) : (
                 <>
-                    <Bookmark className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
-                    <span>Add to Watchlist</span>
+                    <Bookmark className="w-4 h-4 text-accent" />
+                    <span>Watchlist</span>
                 </>
             )}
         </button>

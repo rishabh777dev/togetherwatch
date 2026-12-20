@@ -99,14 +99,14 @@ const MovieCard = memo(function MovieCard({ movie, mediaType }: { movie: Movie; 
 
                 {/* Rating Badge (Top Left) */}
                 {movie.vote_average > 0 && (
-                    <span className="absolute top-2.5 left-2.5 liquid-glass-pill rounded-full inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black text-white shadow-md z-10">
+                    <span className="absolute top-2.5 left-2.5 liquid-poster-badge rounded-full inline-flex items-center gap-1 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black text-white z-10">
                         <span aria-hidden="true" className="text-yellow-400 leading-none">★</span>
                         {movie.vote_average.toFixed(1)}
                     </span>
                 )}
 
                 {/* Type Pill (Top Right) */}
-                <span className="absolute top-2.5 right-2.5 z-10 liquid-glass-pill rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/90">
+                <span className="absolute top-2.5 right-2.5 z-10 liquid-poster-badge rounded-full px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white/95">
                     {type === 'movie' ? 'Movie' : 'Series'}
                 </span>
 

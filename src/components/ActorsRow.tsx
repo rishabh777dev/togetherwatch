@@ -15,9 +15,10 @@ interface CastMember {
 
 interface ActorsRowProps {
     cast?: CastMember[];
+    title?: string;
 }
 
-export default function ActorsRow({ cast }: ActorsRowProps) {
+export default function ActorsRow({ cast, title = 'Actors & Cast' }: ActorsRowProps) {
     if (!cast || cast.length === 0) return null;
 
     // Show top 12 cast members
@@ -28,7 +29,7 @@ export default function ActorsRow({ cast }: ActorsRowProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div className="flex items-center gap-3">
                     <div className="w-[3px] h-6 bg-accent rounded-full"></div>
-                    <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white">Actors & Cast</h2>
+                    <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white">{title}</h2>
                 </div>
                 <span className="text-xs font-semibold text-white/40 uppercase tracking-wider">
                     Click any actor to explore their filmography

@@ -41,6 +41,15 @@ function AnimeDetailsContent() {
     const [showTrailerModal, setShowTrailerModal] = useState(false);
 
     useEffect(() => {
+        if (!showTrailerModal) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setShowTrailerModal(false);
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [showTrailerModal]);
+
+    useEffect(() => {
         let isMounted = true;
         async function loadAnime() {
             setLoading(true);
@@ -197,12 +206,12 @@ function AnimeDetailsContent() {
                             )}
 
                             {/* Action Buttons Bar */}
-                            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
+                            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
                                 <Link
                                     href={watchUrl}
-                                    className="liquid-btn-primary flex items-center gap-2.5 px-8 sm:px-10 py-3.5 rounded-full font-black text-black text-sm sm:text-base group"
+                                    className="liquid-btn-primary flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full font-black text-black text-sm group whitespace-nowrap"
                                 >
-                                    <Play className="w-5 h-5 fill-black group-hover:scale-110 transition-transform" />
+                                    <Play className="w-4 h-4 fill-black group-hover:scale-110 transition-transform" />
                                     <span>Play</span>
                                 </Link>
 
@@ -222,19 +231,19 @@ function AnimeDetailsContent() {
 
                                 <Link
                                     href={watchTogetherUrl}
-                                    className="liquid-btn-accent flex items-center gap-2 text-white px-6 sm:px-8 py-3.5 rounded-full font-bold text-sm sm:text-base"
+                                    className="liquid-btn-accent flex items-center gap-2 text-white px-5 sm:px-6 py-3 rounded-full font-bold text-sm whitespace-nowrap"
                                     title="Host a synchronized watch party"
                                 >
-                                    <Users className="w-4 h-4 sm:w-5 sm:h-5" />
+                                    <Users className="w-4 h-4" />
                                     <span>Watch Together</span>
                                 </Link>
 
                                 {trailerId && (
                                     <button
                                         onClick={() => setShowTrailerModal(true)}
-                                        className="liquid-glass-pill flex items-center gap-2 text-white px-5 sm:px-6 py-3.5 rounded-full font-bold text-sm sm:text-base cursor-pointer"
+                                        className="liquid-glass-pill flex items-center gap-2 text-white px-5 py-3 rounded-full font-bold text-sm cursor-pointer whitespace-nowrap"
                                     >
-                                        <Film className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
+                                        <Film className="w-4 h-4 text-accent" />
                                         <span>Trailer</span>
                                     </button>
                                 )}
@@ -353,13 +362,7 @@ function AnimeDetailsContent() {
             <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 pb-20 space-y-14 mt-4">
                 {/* Cast from TMDB enrichment if available */}
                 {tmdbDetails?.credits?.cast && tmdbDetails.credits.cast.length > 0 && (
-                    <section>
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="w-[3px] h-6 bg-accent rounded-full" />
-                            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">Voice Cast</h2>
-                        </div>
-                        <ActorsRow cast={tmdbDetails.credits.cast} />
-                    </section>
+                    <ActorsRow cast={tmdbDetails.credits.cast} title="Voice Cast" />
                 )}
 
                 {/* Episodes Quick-Play Grid */}
@@ -419,7 +422,7 @@ function AnimeDetailsContent() {
                                                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
                                             {rec.averageScore && (
-                                                <div className="absolute top-2.5 left-2.5 liquid-glass-pill rounded-full flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-black text-white z-10">
+                                                <div className="absolute top-2.5 left-2.5 liquid-poster-badge rounded-full flex items-center gap-1 px-2.5 py-0.5 text-[10px] font-black text-white z-10">
                                                     <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
                                                     <span>{(rec.averageScore / 10).toFixed(1)}</span>
                                                 </div>
@@ -449,7 +452,7 @@ function AnimeDetailsContent() {
                     >
                         <button
                             onClick={() => setShowTrailerModal(false)}
-                            className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full liquid-glass-pill flex items-center justify-center text-white hover:bg-white/20 transition-all cursor-pointer"
+                            className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/80 hover:bg-black border border-white/30 flex items-center justify-center text-white shadow-xl transition-all cursor-pointer"
                             aria-label="Close trailer"
                         >
                             <X className="w-5 h-5" />
